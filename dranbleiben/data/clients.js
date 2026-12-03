@@ -23,8 +23,8 @@ window.CLIENTS = {
   demo: {
     demo: true,
     demoCurrentWeek: 1,            // رقم الأسبوع اللي يظهر على إنه "الأسبوع الحالي" (من 0)
-    name: "سارة",
-    emoji: "🦊",
+    name: "تجريبية",
+    emoji: "📘",
     level: "A2",
     target: "B1",
     goal: "تعدّي امتحان Goethe B1 وتبدأ إجراءات الـ Ausbildung",
