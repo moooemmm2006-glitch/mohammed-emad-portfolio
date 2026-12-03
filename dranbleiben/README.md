@@ -22,11 +22,21 @@ dranbleiben/
 └── assets/           ← صورتك والأيقونة
 ```
 
-## الروابط (بعد الرفع على Vercel)
+## النشر على Vercel كموقع مستقل
 
-- الصفحة الرئيسية: `/dranbleiben/`
-- صفحة العميل التجريبية: `/dranbleiben/client.html?c=demo`
-- لوحة المدرب: `/dranbleiben/coach.html`
+الفولدر ده جاهز يتنشر لوحده كمشروع منفصل عن البورتفوليو، وليه ملف `vercel.json` خاص بيه:
+
+1. ادخل Vercel ← **Add New… ← Project** ← اختار الريبو `mohammed-emad-portfolio`.
+2. اكتب اسم المشروع، مثلًا `dranbleiben`.
+3. في **Root Directory** دوس Edit واختار فولدر `dranbleiben`.
+4. خلّي Framework Preset على **Other**، وسيب أوامر الـ Build فاضية.
+5. دوس **Deploy**. الموقع هيبقى على `dranbleiben.vercel.app` (أو أي اسم تختاره)، ولو اشتريت دومين تقدر تربطه من Settings ← Domains.
+
+## الروابط (لما يتنشر كمشروع مستقل)
+
+- الصفحة الرئيسية: `/`
+- صفحة العميل التجريبية: `/client.html?c=demo`
+- لوحة المدرب: `/coach.html`
 
 ## إزاي تضيف عميل جديد أو أسبوع جديد
 
