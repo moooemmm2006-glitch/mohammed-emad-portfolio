@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة المدرب — Dranbleiben</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="data/config.js"></script>
+  <script src="data/clients.js"></script>
+</head>
+<body class="app">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="8" fill="#ffe066" stroke="#111" stroke-width="2.5"/><path d="M9.5 17.5l5 5 10-11" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-brand>Dranbleiben</span></a>
+    <span class="chip" style="background:var(--lilac)">🧑‍🏫 لوحة المدرب</span>
+  </div>
+</header>
+
+<main class="coach-wrap">
+  <div class="section-head" style="margin-bottom:26px">
+    <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">أهلًا <span data-coach>محمد</span> 👋 <mark>جهّز أسبوع جديد</mark></h1>
+    <p class="lead">اكتب تاسكات الأسبوع هنا، وشوف المعاينة، وانسخ الكود والصقه في <code dir="ltr">dranbleiben/data/clients.js</code>. الصفحة دي للمعاينة والتجهيز بس، ومش بتحفظ حاجة على السيرفر.</p>
+  </div>
+
+  <div class="coach-grid">
+    <div style="display:grid;gap:22px">
+      <section class="card">
+        <h3>👥 عملاءك</h3>
+        <ul class="client-list" id="clientList"></ul>
+      </section>
+
+      <form class="card" id="builder" autocomplete="off">
+        <h3>🛠️ صانع الأسبوع</h3>
+        <label class="f-lbl" for="b-client">العميل</label>
+        <select class="f-in" id="b-client" name="client"></select>
+
+        <div id="newClient" hidden>
+          <div class="f-row">
+            <div><label class="f-lbl" for="b-id">المعرّف (إنجليزي، يظهر في اللينك)</label><input class="f-in inp" id="b-id" name="id" dir="ltr" placeholder="ahmed"></div>
+            <div><label class="f-lbl" for="b-name">الاسم</label><input class="f-in inp" id="b-name" name="name" placeholder="أحمد"></div>
+          </div>
+          <div class="f-row">
+            <div><label class="f-lbl" for="b-level">المستوى الحالي</label><input class="f-in inp" id="b-level" name="level" dir="ltr" placeholder="A1"></div>
+            <div><label class="f-lbl" for="b-target">الهدف</label><input class="f-in inp" id="b-target" name="target" dir="ltr" placeholder="A2"></div>
+          </div>
+          <label class="f-lbl" for="b-goal">🎯 الهدف الكبير</label><input class="f-in inp" id="b-goal" name="goal" placeholder="يسافر ألمانيا للـ Ausbildung">
+          <div class="f-row">
+            <div><label class="f-lbl" for="b-time">⏰ وقت المذاكرة</label><input class="f-in inp" id="b-time" name="dailyTime" placeholder="ساعة يوميًا"></div>
+            <div><label class="f-lbl" for="b-emoji">إيموجي</label><input class="f-in inp" id="b-emoji" name="emoji" placeholder="🐻" maxlength="4"></div>
+          </div>
+          <label class="f-lbl" for="b-blockers">🧱 اللي بيوقّفه (سطر لكل حاجة)</label><textarea class="f-in" id="b-blockers" name="blockers" rows="3"></textarea>
+          <label class="f-lbl" for="b-res">📚 المصادر (سطر لكل مصدر: الاسم | النوع | اللينك)</label><textarea class="f-in" id="b-res" name="resources" rows="3" placeholder="Menschen A1 | كتاب"></textarea>
+        </div>
+
+        <div class="f-row">
+          <div><label class="f-lbl" for="b-wtitle">عنوان الأسبوع</label><input class="f-in inp" id="b-wtitle" name="wtitle" placeholder="الأسبوع ٣ — نركّز على السمع"></div>
+          <div><label class="f-lbl" for="b-start">يبدأ يوم (أحد)</label><input class="f-in inp" id="b-start" name="start" type="date" dir="ltr"></div>
+        </div>
+        <label class="f-lbl" for="b-focus">🎯 تركيز الأسبوع</label><input class="f-in inp" id="b-focus" name="focus" placeholder="جملة واحدة: هدف الأسبوع ده إيه؟">
+        <label class="f-lbl" for="b-note">💡 ملاحظتك للعميل</label><textarea class="f-in" id="b-note" name="note" rows="2"></textarea>
+
+        <p class="hint">✍️ تاسك في كل سطر، بالشكل ده: <b>نص التاسك | الدقايق | النوع</b>. مثال: <span dir="ltr">Nicos Weg Folge 5 | 30 | Hören</span>. الأنواع: Hören، Lesen، Schreiben، Sprechen، Grammatik، Wortschatz، Review.</p>
+        <div id="dayInputs"></div>
+      </form>
+    </div>
+
+    <div style="display:grid;gap:22px;position:sticky;top:84px">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3>📋 الكود الجاهز</h3>
+          <button type="button" class="btn btn-primary btn-sm" id="copyCode">نسخ الكود</button>
+        </div>
+        <p class="hint" id="codeHint"></p>
+        <textarea class="code-out" id="codeOut" readonly spellcheck="false"></textarea>
+      </section>
+      <section class="card coach-preview">
+        <h3 style="margin-bottom:12px">👀 معاينة اللي العميل هيشوفه</h3>
+        <div id="preview"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/coach.js"></script>
+</body>
+</html>
