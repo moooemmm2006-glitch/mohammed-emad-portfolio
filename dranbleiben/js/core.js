@@ -126,7 +126,12 @@ window.DB = (function () {
     doc.querySelectorAll("[data-tagline]").forEach(function (el) { el.textContent = CFG.tagline || el.textContent; });
     doc.querySelectorAll("[data-coach]").forEach(function (el) { el.textContent = CFG.coachName || el.textContent; });
     doc.querySelectorAll("[data-price]").forEach(function (el) {
-      var v = CFG.price && CFG.price[el.dataset.price];
+      var P = CFG.price || {};
+      var v = el.dataset.price === "save" ? (P.monthFull && P.month ? P.monthFull - P.month : null) : P[el.dataset.price];
+      if (el.dataset.price === "save" || el.dataset.price === "monthFull") {
+        var wrap = el.closest("s, .save");
+        if (wrap && (!P.monthFull || P.monthFull <= P.month)) { wrap.style.display = "none"; return; }
+      }
       if (v != null) el.textContent = fmtNum(v);
     });
     doc.querySelectorAll("[data-currency]").forEach(function (el) { el.textContent = (CFG.price && CFG.price.currency) || el.textContent; });

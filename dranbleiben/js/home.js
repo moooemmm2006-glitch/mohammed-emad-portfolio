@@ -8,6 +8,10 @@
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 
+  // cutting-mat ruler numbers
+  var rn = document.getElementById("rulerNums");
+  if (rn) { var out = ""; for (var r = 0; r < 20; r++) out += "<span>" + r + "</span>"; rn.innerHTML = out; }
+
   // decorative hero checkboxes
   document.querySelectorAll("#heroTasks .check").forEach(function (c) { c.innerHTML = D.CHECK_SVG; });
   var anim = document.querySelector(".hero-anim");

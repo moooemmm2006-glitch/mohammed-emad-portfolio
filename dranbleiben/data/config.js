@@ -22,9 +22,11 @@ window.DB_CONFIG = {
   },
 
   // الأسعار بالجنيه
+  // month = سعر الشهر بعد الخصم، monthFull = السعر قبل الخصم (بيظهر عليه شطب)
   price: {
-    month: 1000,
     week: 250,
+    month: 900,
+    monthFull: 1000,
     currency: "ج.م"
   },
 
