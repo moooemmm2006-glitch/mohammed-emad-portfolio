@@ -12,18 +12,6 @@
   var rn = document.getElementById("rulerNums");
   if (rn) { var out = ""; for (var r = 0; r < 20; r++) out += "<span>" + r + "</span>"; rn.innerHTML = out; }
 
-  // decorative hero checkboxes
-  document.querySelectorAll("#heroTasks .check").forEach(function (c) { c.innerHTML = D.CHECK_SVG; });
-  var anim = document.querySelector(".hero-anim");
-  var bar = document.getElementById("heroBar");
-  if (anim && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(function () {
-      var done = anim.dataset.state === "done";
-      anim.dataset.state = done ? "todo" : "done";
-      bar.style.width = done ? "58%" : "79%";
-    }, 2200);
-  }
-
   // interactive demo (kept in memory only)
   var tasks = [
     { day: "الأحد", items: [{ t: "Menschen A2 — Lektion 2", min: 40, tag: "Lesen" }, { t: "٢٠ كلمة جديدة على Anki", min: 15, tag: "Wortschatz" }] },
