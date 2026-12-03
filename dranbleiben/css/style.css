@@ -611,3 +611,7 @@ section { position: relative; }
 .c3-stage svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 22px rgba(11,58,44,.16)); }
 .c3-note { display: block; text-align: left; font-size: .72rem; color: var(--faint); margin-top: -4px; }
 @media (max-width: 960px) { .hero-visual .chart3d { margin-top: 120px; } }
+
+/* about: story pills */
+.about-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 26px; }
+.about-pills span { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: 3px 3px 0 var(--forest); font-family: var(--font-head); font-weight: 600; font-size: .95rem; color: var(--ink); }
