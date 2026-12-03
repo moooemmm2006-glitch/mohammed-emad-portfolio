@@ -611,3 +611,18 @@ section { position: relative; }
 .c3-stage svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 22px rgba(11,58,44,.16)); }
 .c3-note { display: block; text-align: left; font-size: .72rem; color: var(--faint); margin-top: -4px; }
 @media (max-width: 960px) { .hero-visual .chart3d { margin-top: 120px; } }
+
+/* about: story pills */
+.about-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 26px; }
+.about-pills span { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); box-shadow: 3px 3px 0 var(--forest); font-family: var(--font-head); font-weight: 600; font-size: .95rem; color: var(--ink); }
+
+/* about: video thumbnail instead of photo */
+.video-card { position: relative; display: block; align-self: center; border-radius: 18px; overflow: hidden; border: 3px solid #0c0d0c; box-shadow: 8px 8px 0 var(--forest); transform: rotate(-1.5deg); transition: transform .25s, box-shadow .25s; background: #000; }
+.video-card img { display: block; width: 100%; height: auto; aspect-ratio: 1078 / 570; object-fit: cover; transition: transform .4s; }
+.video-card:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 12px 12px 0 var(--gold); }
+.video-card:hover img { transform: scale(1.03); }
+.video-card .play { position: absolute; top: 50%; left: 50%; width: 76px; height: 54px; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 16px; background: #ff0033; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.video-card .play svg { width: 30px; height: 30px; }
+.video-card .video-tag { position: absolute; bottom: 12px; inset-inline-start: 12px; background: #fff; color: #0c0d0c; font-family: var(--font-head); font-weight: 700; font-size: .85rem; padding: 6px 12px; border-radius: 999px; }
+.video-card .play { top: auto; left: auto; bottom: 12px; inset-inline-end: 12px; width: 58px; height: 40px; transform: none; border-radius: 12px; }
+.video-card .play svg { width: 24px; height: 24px; }
