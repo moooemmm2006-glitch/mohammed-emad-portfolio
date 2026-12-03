@@ -580,3 +580,20 @@ section { position: relative; }
 .formula ~ .hero-note, .hero-visual:has(.formula) .hero-note { top: 44px; right: 6px; }
 @media (max-width: 960px) { .hero-visual .coach-card { margin-top: 120px; } }
 @media (max-width: 560px) { .hero-visual .hero-note { display: none; } }
+
+/* ===== Hero value card (replaces coach card) ===== */
+.hero-visual .value-card { position: relative; z-index: 2; padding: 28px 26px 22px; box-shadow: var(--shadow-lg); border: 0; margin-top: 128px; }
+.value-quote { font-family: var(--font-head); font-weight: 800; font-size: 1.55rem; line-height: 1.45; color: var(--ink); margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px dashed var(--line); }
+.value-k { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .02em; background: var(--forest); color: var(--gold); padding: 3px 12px; border-radius: 999px; margin-bottom: 12px; }
+.value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.value { padding: 12px 13px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; }
+.value .vi { font-size: 1.25rem; }
+.value b { font-family: var(--font-head); font-size: .98rem; color: var(--ink); }
+.value span:not(.vi) { font-size: .82rem; line-height: 1.55; color: var(--muted); }
+.value-shift { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: .88rem; font-weight: 600; }
+.value-shift .from { padding: 6px 12px; border-radius: 999px; background: var(--red-soft); color: var(--red); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.value-shift .to { padding: 6px 12px; border-radius: 999px; background: var(--forest); color: var(--gold); }
+.value-shift .arrow { color: var(--muted); }
+@media (max-width: 960px) { .hero-visual .value-card { margin-top: 120px; } }
+@media (max-width: 420px) { .value-grid { grid-template-columns: 1fr; } .value-quote { font-size: 1.3rem; } }
+.value-quote mark { color: var(--forest); background: linear-gradient(180deg, transparent 55%, rgba(242,193,78,.7) 55%, rgba(242,193,78,.7) 92%, transparent 92%); }
