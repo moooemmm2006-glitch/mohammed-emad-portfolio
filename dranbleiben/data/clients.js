@@ -112,8 +112,8 @@ window.CLIENTS = {
    وكل عميل صفحته مقفولة بكود خاص بيه (٨ أرقام).
 
    عشان تضيف عميل جديد (مثلًا حامد):
-     ١) انسخ ملف data/clients/anwar.js وسمّيه hamed.js
-        وغيّر جواه CLIENTS.anwar لـ CLIENTS.hamed وعدّل بياناته
+     ١) انسخ ملف data/clients/amir.js وسمّيه hamed.js
+        وغيّر جواه CLIENTS.amir لـ CLIENTS.hamed وعدّل بياناته
      ٢) زوّده في القايمة دي تحت: { id: "hamed", name: "حامد" }
      ٣) في Vercel → Settings → Environment Variables ضيف:
           PASS_HAMED = الكود بتاعه (٨ أرقام)
@@ -122,7 +122,7 @@ window.CLIENTS = {
    ⚠ الكود عمره ما يتكتب هنا — مكانه Vercel بس.
    ========================================================================= */
 window.CLIENT_LIST = [
-  { id: "anwar", name: "أنور", badge: "العميل الأول" }
+  { id: "amir", name: "أمير", badge: "العميل الأول" }
 ];
 
 /* بيحمّل ملف العميل بتاعه بس في صفحته (والسيرفر مش بيديه غير لو الكود صح) */

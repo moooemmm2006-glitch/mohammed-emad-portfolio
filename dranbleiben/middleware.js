@@ -1,6 +1,6 @@
 /* Vercel Routing Middleware — every real client's page is locked with their own code.
    The codes live ONLY in Vercel → Settings → Environment Variables, one per client:
-     PASS_ANWAR = 8 digits
+     PASS_AMIR = 8 digits
    (the name is PASS_ + the client id in capitals). Never put a code in this repo.
    Without the right code nobody can open client.html?c=<id> or data/clients/<id>.js.
    The demo page stays open for everyone. */
