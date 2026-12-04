@@ -5,15 +5,42 @@
   ui.bindConfig();
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-  document.getElementById("pkgs").innerHTML = (CFG.packages || []).map(function (p) {
-    var price = p.price ? '<div class="price">' + esc(p.price) + ' <small>' + esc(CFG.currency || "") + "</small></div>"
-      : '<div class="price ask">اسأل عن السعر</div>';
-    return '<div class="pkg reveal' + (p.featured ? " featured" : "") + '">' + (p.featured ? '<span class="tag">الأكثر طلبًا</span>' : "") +
-      "<h3>" + esc(p.name) + '</h3><div class="dur">' + esc(p.months) + (p.months > 2 ? " شهور" : " شهر") + "</div>" + price + "<hr>" +
-      "<ul>" + (p.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
-      '<a class="btn ' + (p.featured ? "btn-primary" : "btn-ghost") + '" target="_blank" rel="noopener" href="' +
-      esc(ui.wa("أهلًا كوتش فتحي، مهتم بـ " + p.name)) + '">اشترك</a></div>';
-  }).join("");
+  // Packages: duration switch + plan cards
+  (function () {
+    var box = document.getElementById("pkgs"), durs = CFG.durations || [{ months: 1, label: "شهر" }], cur = CFG.currency || "ج.م";
+    var sel = durs[durs.length - 1].months;
+    function money(n) { return Number(n).toLocaleString("en-US"); }
+    function render() {
+      var d = durs.filter(function (x) { return x.months === sel; })[0];
+      box.innerHTML =
+        '<div class="dur-switch" role="tablist" aria-label="مدة الاشتراك">' + durs.map(function (x) {
+          return '<button type="button" role="tab" data-m="' + x.months + '" aria-selected="' + (x.months === sel) + '">' + esc(x.label) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="plans">' + (CFG.packages || []).map(function (p) {
+          var price = p.prices && p.prices[sel], base = p.prices && p.prices[1];
+          var save = base && price && sel > 1 ? base * sel - price : 0;
+          var priceHTML = price
+            ? '<div class="plan-price"><b class="num">' + money(price) + '</b><small>' + esc(cur) + "</small></div>" +
+              '<div class="plan-sub">' + (sel > 1 ? "يعني حوالي " + money(Math.round(price / sel)) + " " + esc(cur) + " في الشهر" : "اشتراك شهر واحد") +
+              (save > 0 ? '<span class="save">وفّر ' + money(save) + " " + esc(cur) + "</span>" : "") + "</div>"
+            : '<div class="plan-price ask">اسأل عن السعر</div>';
+          return '<article class="plan reveal in' + (p.featured ? " featured" : "") + '">' +
+            '<div class="plan-head"><div><h3>' + esc(p.name) + '</h3><span class="plan-tag">' + esc(p.tagline || "") + "</span></div>" +
+            (p.badge ? '<span class="badge">' + esc(p.badge) + "</span>" : "") + "</div>" + priceHTML + "<hr>" +
+            (p.includes ? '<p class="plan-inc">' + esc(p.includes) + "</p>" : "") +
+            "<ul>" + (p.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+            '<a class="btn ' + (p.featured ? "btn-primary" : "btn-ghost") + '" target="_blank" rel="noopener" href="' +
+            esc(ui.wa("أهلًا كوتش فتحي، حابب أشترك في " + p.name + " لمدة " + d.label + (price ? " (" + money(price) + " " + cur + ")" : ""))) +
+            '">اشترك في ' + esc(p.name) + "</a></article>";
+        }).join("") + "</div>";
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-m]"); if (!b) return;
+      sel = +b.getAttribute("data-m"); render();
+      var t = box.querySelector('[data-m="' + sel + '"]'); if (t) t.focus();
+    });
+    render();
+  })();
 
   // Illustrative dashboard preview (sample numbers, not a real client)
   var sample = { start_weight: 98, target_weight: 85, height_cm: 178, start_date: "", months: 5 };
