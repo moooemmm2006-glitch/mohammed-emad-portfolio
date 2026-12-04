@@ -35,6 +35,67 @@
   }, { threshold: 0.12 }) : null;
   document.querySelectorAll(".reveal").forEach(function (el) { io ? io.observe(el) : el.classList.add("in"); });
 
+  // Hero: before -> after transformation chart (illustrative numbers)
+  (function () {
+    var svg = document.getElementById("tfChart"), stage = document.getElementById("stage");
+    if (!svg) return;
+    var W = 400, H = 170, P = { t: 22, b: 14, l: 6, r: 6 }, N = 21, start = 98, end = 82;
+    var pts = [];
+    for (var i = 0; i < N; i++) {
+      var t = i / (N - 1), eased = 1 - Math.pow(1 - t, 1.6);
+      var y = start - (start - end) * eased + (i && i < N - 1 ? Math.sin(i * 1.9) * 0.35 : 0);
+      pts.push([P.l + t * (W - P.l - P.r), y]);
+    }
+    var minY = end - 3, maxY = start + 2;
+    function Y(v) { return P.t + (1 - (v - minY) / (maxY - minY)) * (H - P.t - P.b); }
+    pts = pts.map(function (p) { return [p[0], Y(p[1])]; });
+    var d = "M" + pts[0][0] + " " + pts[0][1];
+    for (var k = 0; k < pts.length - 1; k++) {
+      var p0 = pts[k - 1] || pts[k], p1 = pts[k], p2 = pts[k + 1], p3 = pts[k + 2] || p2;
+      d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " +
+        (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+    }
+    var last = pts[pts.length - 1], first = pts[0], ty = Y(end);
+    var grid = "";
+    [0.25, 0.5, 0.75].forEach(function (f) { var gy = P.t + f * (H - P.t - P.b); grid += '<line x1="0" x2="' + W + '" y1="' + gy + '" y2="' + gy + '"/>'; });
+    svg.innerHTML =
+      '<defs><linearGradient id="tfA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9f73a" stop-opacity=".28"/><stop offset="1" stop-color="#c9f73a" stop-opacity="0"/></linearGradient></defs>' +
+      '<g class="grid">' + grid + "</g>" +
+      '<line class="target" x1="0" x2="' + W + '" y1="' + ty + '" y2="' + ty + '"/>' +
+      '<path class="area" d="' + d + " L" + last[0] + " " + H + " L" + first[0] + " " + H + ' Z" fill="url(#tfA)"/>' +
+      '<path class="line" d="' + d + '"/>' +
+      '<circle class="pt pt-start" cx="' + first[0] + '" cy="' + first[1] + '" r="5"/>' +
+      '<text class="pt" x="' + (first[0] + 2) + '" y="' + (first[1] - 11) + '" text-anchor="start">قبل</text>' +
+      '<circle class="halo" cx="' + last[0] + '" cy="' + last[1] + '" r="5"/>' +
+      '<circle class="pt pt-end" cx="' + last[0] + '" cy="' + last[1] + '" r="5.5"/>' +
+      '<text class="pt lbl-end" x="' + (last[0] - 2) + '" y="' + (last[1] - 12) + '" text-anchor="end" style="fill:#c9f73a">بعد</text>';
+    var line = svg.querySelector(".line");
+    svg.style.setProperty("--len", Math.ceil(line.getTotalLength()) + 1);
+    // count-up numbers + start animations once visible
+    var played = false;
+    function play() {
+      if (played) return; played = true; stage.classList.add("play");
+      stage.querySelectorAll("[data-count]").forEach(function (el) {
+        var to = +el.getAttribute("data-count"), from = to === end ? start : to, t0 = performance.now(), dur = 2200;
+        if (from === to) return;
+        (function tick(now) {
+          var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(from + (to - from) * e);
+          if (k < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    }
+    if (io) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { play(); o.disconnect(); } }).observe(stage); else play();
+    // gentle 3D follow on mouse
+    var scene = document.getElementById("tfScene");
+    if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+      window.addEventListener("pointermove", function (e) {
+        var x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
+        scene.style.transform = "rotateY(" + (-10 + x * 10).toFixed(2) + "deg) rotateX(" + (6 - y * 8).toFixed(2) + "deg)";
+      }, { passive: true });
+    }
+  })();
+
   // Subtle 3D tilt + spotlight on service cards (mouse devices only)
   if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
     document.querySelectorAll(".tilt").forEach(function (card) {

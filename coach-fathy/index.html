@@ -13,12 +13,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="modulepreload" href="js/vendor/three.module.min.js">
 </head>
 <body>
   <header class="nav">
     <div class="wrap">
-      <a href="#" class="logo"><span class="logo-mark">FK</span><span>كوتش فتحي خالد<small>ONLINE COACHING</small></span></a>
+      <a href="#" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.8 13.2h6.1L9.8 22l9.4-12h-6.3L13.5 2z" fill="currentColor"/></svg></span><span>كوتش فتحي خالد<small>ONLINE COACHING</small></span></a>
       <nav class="nav-links">
         <a href="#services">الخدمات</a>
         <a href="#about">عن الكوتش</a>
@@ -48,10 +47,38 @@
           <div><b>7/7</b><span>دعم طول الأسبوع</span></div>
         </div>
       </div>
-      <div class="stage" aria-hidden="true">
-        <div id="hero3d"></div>
-        <div class="stage-card s1"><small>متابعة الأسبوع</small><b class="lime">✓</b> اتسجلت</div>
-        <div class="stage-card s2"><small>الوصول للهدف</small><b>64%</b><div class="mini-bar"><i></i></div></div>
+      <div class="stage" id="stage" aria-label="مثال توضيحي لرحلة تحوّل عميل">
+        <svg class="bolt-bg" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.8 13.2h6.1L9.8 22l9.4-12h-6.3L13.5 2z"/></svg>
+        <div class="tf-scene" id="tfScene">
+          <div class="tf-main">
+            <div class="tf-head">
+              <span class="tf-title"><i class="bolt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.8 13.2h6.1L9.8 22l9.4-12h-6.3L13.5 2z" fill="currentColor"/></svg></i>رحلة التحوّل</span>
+              <span class="tf-tag">5 شهور</span>
+            </div>
+            <div class="tf-ba">
+              <div class="tf-side"><small>قبل</small><b class="num" data-count="98">98</b><span>كجم</span></div>
+              <div class="tf-arrow"><svg viewBox="0 0 60 12" width="60" height="12"><path d="M2 6h54M51 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tf-delta num"><bdi dir="ltr">-16</bdi> كجم</span></div>
+              <div class="tf-side after"><small>بعد</small><b class="num" data-count="82">82</b><span>كجم</span></div>
+            </div>
+            <svg class="tf-chart" id="tfChart" viewBox="0 0 400 170" preserveAspectRatio="none"></svg>
+            <div class="tf-months"><span>شهر 1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+            <div class="tf-note">مثال توضيحي</div>
+          </div>
+          <div class="tf-card c1">
+            <small>نسبة الدهون</small>
+            <div class="tf-bars">
+              <div><i style="--h:100%"></i><span>28%</span><em>قبل</em></div>
+              <div class="after"><i style="--h:57%"></i><span>16%</span><em>بعد</em></div>
+            </div>
+          </div>
+          <div class="tf-card c2">
+            <small>محيط الوسط</small>
+            <b class="num">&lrm;-14 <span>سم</span></b>
+            <div class="mini-bar"><i></i></div>
+            <div class="tf-row"><span>102</span><span>88</span></div>
+          </div>
+        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -86,10 +113,10 @@
   <section class="sec" id="about" style="padding-top:0">
     <div class="wrap about">
       <div class="portrait reveal">
-        <!-- صورة الكوتش: حطها في assets/coach.jpg وشيل التعليق من السطر اللي تحت وامسح سطر FK -->
+        <!-- صورة الكوتش: حطها في assets/coach.jpg وشيل التعليق من السطر اللي تحت وامسح سطر الـ svg اللي فيه class="mono" -->
         <!-- <img src="assets/coach.jpg" alt="كوتش فتحي خالد"> -->
-        <span class="mono">FK</span>
-        <div class="tag"><span><small>Head Coach</small><b>فتحي خالد</b></span><span class="logo-mark" style="width:32px;height:32px;font-size:.8rem">FK</span></div>
+        <svg class="mono" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.8 13.2h6.1L9.8 22l9.4-12h-6.3L13.5 2z"/></svg>
+        <div class="tag"><span><small>Head Coach</small><b>فتحي خالد</b></span><span class="logo-mark" style="width:32px;height:32px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.8 13.2h6.1L9.8 22l9.4-12h-6.3L13.5 2z" fill="currentColor"/></svg></span></div>
       </div>
       <div class="reveal">
         <span class="kicker">About the coach</span>
@@ -190,6 +217,5 @@
   <script src="js/store.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/home.js"></script>
-  <script type="module" src="js/hero3d.js"></script>
 </body>
 </html>
