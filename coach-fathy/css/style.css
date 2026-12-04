@@ -520,3 +520,14 @@ input[type=range] { padding: 0; accent-color: var(--lime); background: transpare
   .nav, .actions, .tabs, .demo-bar, .btn { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* floating WhatsApp button */
+.wa-float { position: fixed; bottom: 22px; left: 22px; z-index: 60; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 10px 30px rgba(37, 211, 102, .35), 0 0 0 0 rgba(37, 211, 102, .5); animation: wa-pulse 2.6s infinite; transition: transform .2s; }
+.wa-float:hover { transform: scale(1.07); }
+.wa-tip { position: absolute; left: 70px; white-space: nowrap; background: #15171a; border: 1px solid var(--line2); color: var(--text); font-size: .85rem; font-weight: 600; padding: .45rem .8rem; border-radius: 10px; opacity: 0; transform: translateX(-6px); transition: .2s; pointer-events: none; }
+.wa-float:hover .wa-tip { opacity: 1; transform: none; }
+@keyframes wa-pulse { 0% { box-shadow: 0 10px 30px rgba(37, 211, 102, .35), 0 0 0 0 rgba(37, 211, 102, .45); } 70% { box-shadow: 0 10px 30px rgba(37, 211, 102, .35), 0 0 0 16px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 10px 30px rgba(37, 211, 102, .35), 0 0 0 0 rgba(37, 211, 102, 0); } }
+@media (max-width: 600px) { .wa-float { width: 52px; height: 52px; bottom: 16px; left: 16px; } }
+@media print { .wa-float { display: none; } }
+.wa-num { display: block; width: fit-content; margin: 1rem auto 0; color: var(--muted); font-size: .95rem; letter-spacing: .5px; }
+.wa-num:hover { color: var(--lime); }
