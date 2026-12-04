@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة الكوتش | كوتش فتحي خالد</title>
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app">
+  <div class="demo-bar hide" id="demoBar">⚠ وضع تجريبي: البيانات محفوظة على الجهاز ده بس. اربط قاعدة البيانات (شوف README) عشان العملاء يشوفوا بياناتهم من موبايلاتهم.</div>
+  <header class="nav">
+    <div class="wrap">
+      <a href="#/" class="logo"><span class="logo-mark"><span>FK</span></span><span>لوحة الكوتش<small>COACH FATHY KHALED</small></span></a>
+      <div class="nav-cta">
+        <a href="index.html" class="btn btn-ghost btn-sm">الموقع</a>
+        <button class="btn btn-ghost btn-sm hide" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- login -->
+  <main id="loginView" class="login hide">
+    <form class="login-box" id="loginForm">
+      <span class="logo-mark"><span>FK</span></span>
+      <h1>أهلًا يا كوتش 💪</h1>
+      <p id="loginHint">سجّل دخول عشان تدير عملاءك.</p>
+      <input type="email" id="lEmail" placeholder="الإيميل" autocomplete="username" dir="ltr">
+      <input type="password" id="lPass" placeholder="الباسورد" autocomplete="current-password" dir="ltr">
+      <div class="err" id="lErr"></div>
+      <button class="btn btn-fire" type="submit" id="lBtn">دخول</button>
+    </form>
+  </main>
+
+  <!-- dashboard -->
+  <main id="dashView" class="app-main hide">
+    <div class="wrap">
+      <div class="page-title">
+        <div><h1>عملائي <span class="grad-text" id="greet"></span></h1><p id="today"></p></div>
+        <button class="btn btn-fire" id="newClientBtn">➕ عميل جديد</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="toolbar">
+        <input id="search" placeholder="🔍 دوّر بالاسم أو الموبايل">
+        <div class="chips" id="filters">
+          <button class="chip on" data-f="all">الكل</button>
+          <button class="chip" data-f="wait">مستني متابعة</button>
+          <button class="chip" data-f="active">نشط</button>
+          <button class="chip" data-f="paused">متوقف</button>
+        </div>
+      </div>
+      <div class="clients" id="clientsGrid"></div>
+      <div class="panel hide" id="demoTools" style="margin-top:2rem">
+        <h3>🗂 بيانات الوضع التجريبي</h3>
+        <div class="toolbar" style="margin:0">
+          <button class="btn btn-ghost btn-sm" id="exportBtn">⬇ تنزيل نسخة احتياطية</button>
+          <label class="btn btn-ghost btn-sm">⬆ استرجاع نسخة<input type="file" id="importFile" accept="application/json" hidden></label>
+          <button class="btn btn-danger btn-sm" id="resetBtn">مسح كل البيانات والرجوع للأمثلة</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- client detail -->
+  <main id="detailView" class="app-main hide">
+    <div class="wrap" id="detail"></div>
+  </main>
+
+  <!-- client form modal -->
+  <div class="modal" id="clientModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <form class="modal-box" id="clientForm">
+      <div class="modal-head"><h2 id="cmTitle">عميل جديد</h2><button type="button" class="x" data-close>✕</button></div>
+
+      <div class="fsec">👤 البيانات الأساسية</div>
+      <div class="fgrid">
+        <label class="f" style="grid-column:span 2">الاسم<input name="name" required></label>
+        <label class="f">الموبايل (واتساب)<input name="phone" dir="ltr" placeholder="2010xxxxxxxx"></label>
+        <label class="f">النوع<select name="gender"><option value="m">ذكر</option><option value="f">أنثى</option></select></label>
+        <label class="f">السن<input name="age" type="number" min="10" max="90"></label>
+        <label class="f">الطول (سم)<input name="height_cm" type="number" step="0.5" required></label>
+        <label class="f">النشاط اليومي<select name="activity"><option value="low">قليل (مكتب)</option><option value="med" selected>متوسط</option><option value="high">عالي</option></select></label>
+        <label class="f">الحالة<select name="status"><option value="active">نشط</option><option value="paused">متوقف</option></select></label>
+      </div>
+
+      <div class="fsec">🎯 الهدف</div>
+      <div class="fgrid">
+        <label class="f">الهدف<select name="goal"><option value="cut">🔥 تنشيف وخسارة دهون</option><option value="bulk">💪 تضخيم وبناء عضل</option><option value="recomp">⚡ ظبط الفورمة</option><option value="fit">🏃 لياقة وصحة عامة</option></select></label>
+        <label class="f">تاريخ البداية<input name="start_date" type="date" required></label>
+        <label class="f">المدة (شهور)<input name="months" type="number" min="1" max="24" value="5"></label>
+        <label class="f">الوزن الحالي (كجم)<input name="start_weight" type="number" step="0.1" required></label>
+        <label class="f">الوزن المستهدف (كجم)<input name="target_weight" type="number" step="0.1" required></label>
+      </div>
+
+      <div class="fsec">📏 القياسات وقت البداية <small style="color:var(--muted);font-weight:600">(اختياري)</small></div>
+      <div class="fgrid">
+        <label class="f">الوسط (سم)<input name="start_waist" type="number" step="0.1"></label>
+        <label class="f">الصدر (سم)<input name="start_chest" type="number" step="0.1"></label>
+        <label class="f">الدراع (سم)<input name="start_arm" type="number" step="0.1"></label>
+        <label class="f">الوسط السفلي/الهيب (سم)<input name="start_hips" type="number" step="0.1"></label>
+        <label class="f">نسبة الدهون %<input name="start_fat" type="number" step="0.1"></label>
+      </div>
+
+      <div class="fsec">🥗 النظام الغذائي</div>
+      <div class="fgrid">
+        <label class="f">السعرات<input name="calories" type="number"></label>
+        <label class="f">بروتين (جم)<input name="protein" type="number"></label>
+        <label class="f">كارب (جم)<input name="carbs" type="number"></label>
+        <label class="f">دهون (جم)<input name="fats" type="number"></label>
+      </div>
+      <p class="hint"><button type="button" class="btn btn-ghost btn-sm" id="calcBtn">🧮 احسبها لي من البيانات</button> <span id="calcOut"></span></p>
+      <label class="f" style="margin-top:.8rem">الوجبات
+        <textarea name="meals_plan" rows="7"></textarea>
+        <small>كل وجبة تبدأ بـ <code>#</code> واسمها، وتحتها الأكل سطر سطر.</small>
+      </label>
+      <label class="f" style="margin-top:.8rem">قواعد ثابتة (ميه، نوم، خطوات…)<textarea name="tips" rows="3"></textarea></label>
+
+      <div class="fsec">🏋️ خطة التمرين</div>
+      <p class="hint" style="margin-top:0">خطة جاهزة: <span class="chips" id="tplChips" style="display:inline-flex"></span></p>
+      <label class="f" style="margin-top:.6rem">
+        <textarea name="training_plan" rows="10" dir="auto"></textarea>
+        <small>كل يوم يبدأ بـ <code># السبت — صدر</code>، وكل تمرين في سطر: <code>اسم التمرين | الجولات | العدّات | ملاحظة</code>. اليوم اللي مفيهوش تمارين بيظهر يوم راحة.</small>
+      </label>
+
+      <div class="fsec">🔒 ملاحظات خاصة <small style="color:var(--muted);font-weight:600">(العميل مش بيشوفها)</small></div>
+      <textarea name="private_notes" rows="3" placeholder="إصابات، أمراض، أكل مش بيحبه، مواعيد شغله…"></textarea>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-fire">💾 حفظ</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- check-in modal -->
+  <div class="modal" id="ciModal" role="dialog" aria-modal="true" aria-labelledby="ciTitle">
+    <form class="modal-box" id="ciForm">
+      <div class="modal-head"><h2 id="ciTitle">متابعة أسبوعية</h2><button type="button" class="x" data-close>✕</button></div>
+      <div class="fgrid">
+        <label class="f">رقم الأسبوع<input name="week_no" type="number" min="1" required></label>
+        <label class="f">التاريخ<input name="date" type="date" required></label>
+        <label class="f">الوزن (كجم)<input name="weight" type="number" step="0.1"></label>
+        <label class="f">الوسط (سم)<input name="waist" type="number" step="0.1"></label>
+        <label class="f">الصدر (سم)<input name="chest" type="number" step="0.1"></label>
+        <label class="f">الدراع (سم)<input name="arm" type="number" step="0.1"></label>
+        <label class="f">الهيب (سم)<input name="hips" type="number" step="0.1"></label>
+        <label class="f">نسبة الدهون %<input name="body_fat" type="number" step="0.1"></label>
+        <label class="f">أيام التمرين<input name="workouts" type="number" min="0" max="7"></label>
+        <label class="f">الالتزام بالأكل /10<input name="adherence" type="number" min="1" max="10"></label>
+        <label class="f">الطاقة /10<input name="energy" type="number" min="1" max="10"></label>
+        <label class="f">النوم (ساعات)<input name="sleep" type="number" step="0.5" min="0" max="14"></label>
+      </div>
+      <label class="f" style="margin-top:.9rem">كلام العميل<textarea name="client_note" rows="2"></textarea></label>
+      <label class="f" style="margin-top:.9rem">💬 ملاحظة الكوتش (العميل بيشوفها)<textarea name="coach_note" rows="3" placeholder="ممتاز الأسبوع ده… زوّد الميه… هنغيّر يوم الرجل…"></textarea></label>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-danger hide" id="ciDelete">حذف</button>
+        <span style="flex:1"></span>
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-fire">💾 حفظ المتابعة</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/coach.js"></script>
+</body>
+</html>
