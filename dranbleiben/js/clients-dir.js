@@ -19,6 +19,10 @@
     return null;
   }
 
+  // public cards (name only) for locked clients + any loaded, non-hidden client
+  (window.CLIENT_LIST || []).forEach(function (x) {
+    if (!all[x.id]) all[x.id] = { name: x.name, badge: x.badge, emoji: x.emoji || "", locked: true };
+  });
   var ids = Object.keys(all).filter(function (id) { return !all[id].hidden; });
   // real clients first, demo last
   ids.sort(function (a, b) { return (all[a].demo ? 1 : 0) - (all[b].demo ? 1 : 0); });
@@ -42,6 +46,7 @@
       (chips.length ? '<div class="cc-chips">' + chips.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "") +
       (c.goal ? '<p class="cc-goal">🎯 ' + esc(c.goal) + "</p>" : "") +
       (ph ? '<div class="cc-phase"><span>المرحلة الحالية</span><b>' + esc(ph.title || "") + "</b></div>" : "") +
+      (c.locked ? '<p class="cc-lock">🔒 صفحة خاصة — بتفتح بالكود بتاعك بس</p>' : "") +
       '<span class="cc-open">افتح البروفايل ←</span>' +
       "</a>";
   }).join("") || '<div class="empty-state">لسه مفيش عملاء.</div>';
