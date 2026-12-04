@@ -96,6 +96,16 @@
     }
   })();
 
+  // Results: open WhatsApp screenshots in a lightbox
+  var lb = document.getElementById("lightbox");
+  if (lb && lb.showModal) {
+    var lbImg = lb.querySelector("img");
+    document.querySelectorAll(".chat-img").forEach(function (b) {
+      b.addEventListener("click", function () { var im = b.querySelector("img"); lbImg.src = im.src; lbImg.alt = im.alt; lb.showModal(); });
+    });
+    lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("lb-close")) lb.close(); });
+  }
+
   // Subtle 3D tilt + spotlight on service cards (mouse devices only)
   if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
     document.querySelectorAll(".tilt").forEach(function (card) {

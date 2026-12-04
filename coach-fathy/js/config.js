@@ -3,7 +3,7 @@
    ========================================================================= */
 window.FK_CONFIG = {
   coachName: "فتحي خالد",
-  coachNameEn: "FATHY KHALED",
+  coachNameEn: "Coach Fathy Khaled",
   title: "كوتش تغذية وتدريب أونلاين",
   yearsExperience: 3,
 

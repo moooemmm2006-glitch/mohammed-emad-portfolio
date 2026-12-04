@@ -38,7 +38,7 @@
       state.code = c; state.client = r.client; state.checkins = (r.checkins || []).sort(function (a, b) { return a.week_no - b.week_no; });
       localStorage.setItem(REM, c);
       if (!urlCode) history.replaceState(null, "", "client.html?code=" + encodeURIComponent(c));
-      document.title = state.client.name + " | كوتش فتحي خالد";
+      document.title = state.client.name + " | Coach Fathy Khaled";
       render(); show("portal");
     }).catch(function (e) { show("code"); $("codeErr").textContent = e.message; });
   }
