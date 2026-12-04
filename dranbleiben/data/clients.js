@@ -109,19 +109,30 @@ window.CLIENTS = {
 
 /* =========================================================================
    📁 العملاء الحقيقيين — كل عميل في ملف لوحده جوه فولدر data/clients/
-   عشان تضيف عميل جديد:
-     ١) انسخ ملف data/clients/anwar.js وسمّيه باسم العميل بالإنجليزي (مثلًا: sara.js)
-     ٢) غيّر السطر اللي فيه CLIENTS.anwar لـ CLIENTS.sara وعدّل البيانات
-     ٣) زوّد اسمه في القايمة دي تحت
-   لينك صفحته هيبقى:  client.html?c=sara
+   وكل عميل صفحته مقفولة بكود خاص بيه (٨ أرقام).
+
+   عشان تضيف عميل جديد (مثلًا حامد):
+     ١) انسخ ملف data/clients/anwar.js وسمّيه hamed.js
+        وغيّر جواه CLIENTS.anwar لـ CLIENTS.hamed وعدّل بياناته
+     ٢) زوّده في القايمة دي تحت: { id: "hamed", name: "حامد" }
+     ٣) في Vercel → Settings → Environment Variables ضيف:
+          PASS_HAMED = الكود بتاعه (٨ أرقام)
+        وبعدها اعمل Redeploy.
+   لينك صفحته:  client.html?c=hamed
+   ⚠ الكود عمره ما يتكتب هنا — مكانه Vercel بس.
    ========================================================================= */
-window.CLIENT_FILES = [
-  "anwar"
+window.CLIENT_LIST = [
+  { id: "anwar", name: "أنور", badge: "العميل الأول" }
 ];
 
+/* بيحمّل ملف العميل بتاعه بس في صفحته (والسيرفر مش بيديه غير لو الكود صح) */
 (function () {
-  for (var i = 0; i < window.CLIENT_FILES.length; i++) {
-    var id = String(window.CLIENT_FILES[i]).replace(/[^a-z0-9_-]/gi, "");
-    if (id) document.write('<script src="data/clients/' + id + '.js"><\/script>');
+  var ids = window.CLIENT_LIST.map(function (x) { return String(x.id).replace(/[^a-z0-9_-]/gi, ""); });
+  var want = [];
+  if (/coach/.test(location.pathname)) want = ids;
+  else if (/client(\.html)?$/.test(location.pathname)) {
+    var c = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
+    if (ids.indexOf(c) > -1) want = [c];
   }
+  want.forEach(function (id) { document.write('<script src="data/clients/' + id + '.js"><\/script>'); });
 })();

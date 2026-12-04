@@ -723,3 +723,4 @@ section { position: relative; }
 .cal-ev.ev-exam { background: var(--red-soft); }
 .cal-ev.ev-call { background: var(--peach-soft); }
 .page-icon-space { height: 28px; }
+.cc-lock { margin: 0; font-size: .85rem; color: var(--muted); }
