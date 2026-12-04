@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="data/config.js"></script>
+  <script src="data/clients.js"></script>
 </head>
 <body>
 
@@ -323,6 +324,33 @@
   </div>
 </section>
 
+<!-- ============================== CALENDAR ============================== -->
+<section class="section mat" id="calendar">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <figure class="cal-quote">
+        <blockquote lang="de" dir="ltr">„Morgen, morgen, nur nicht heute, sagen alle faulen Leute.“</blockquote>
+        <figcaption>«بكرة بكرة، بس مش النهارده»… دي جملة كل اللي بيأجّلوا. <span>مثل ألماني</span></figcaption>
+      </figure>
+      <h2>الخطة مش بتبدأ «من أول الشهر». <mark>بتبدأ النهارده</mark>.</h2>
+      <p class="lead">كل يوم في الكالندر ده هو يوم في خطتك. المربع المعلّم هو النهارده، وهو أحسن يوم تبدأ فيه.</p>
+    </div>
+    <div class="card cal reveal" id="cal">
+      <div class="cal-top">
+        <div class="cal-title"><b id="calMonth"></b><span id="calMonthDe" lang="de" dir="ltr"></span></div>
+        <div class="cal-nav">
+          <button type="button" class="cal-btn" id="calPrev" aria-label="الشهر اللي فات">→</button>
+          <button type="button" class="cal-btn cal-today-btn" id="calToday">النهارده</button>
+          <button type="button" class="cal-btn" id="calNext" aria-label="الشهر اللي جاي">←</button>
+        </div>
+      </div>
+      <div class="cal-head" aria-hidden="true"><span>الأحد</span><span>الاتنين</span><span>التلات</span><span>الأربع</span><span>الخميس</span><span>الجمعة</span><span>السبت</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend"><span><i class="lg-today"></i>النهارده: يوم ١</span><span><i class="lg-day"></i>أيام خطتك</span><span><i class="lg-review"></i>مراجعة أسبوعية</span><span><i class="lg-month"></i>مراجعة شهرية</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================== TRACKER DEMO ============================== -->
 <section class="section" id="tracker">
   <div class="wrap demo-grid">
@@ -350,6 +378,17 @@
         <div id="demoTasks"></div>
       </div>
     </div>
+  </div>
+  <div class="wrap tracker-clients reveal">
+    <div class="tracker-clients-head">
+      <div>
+        <span class="eyebrow">👥 صفحات العملاء</span>
+        <h3>كل عميل ليه بروفايل خاص بيه.</h3>
+        <p>بياناته، خطته الكاملة، وتراكر أسبوعه — في صفحة واحدة. دوس على اسمك وادخل.</p>
+      </div>
+      <a class="btn" href="clients.html">كل العملاء ←</a>
+    </div>
+    <div id="clientsGrid" class="clients-grid"></div>
   </div>
 </section>
 
@@ -501,5 +540,7 @@
 <script src="js/core.js"></script>
 <script src="js/home.js"></script>
 <script src="js/chart3d.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/clients-dir.js"></script>
 </body>
 </html>
