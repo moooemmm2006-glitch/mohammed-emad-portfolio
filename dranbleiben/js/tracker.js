@@ -45,7 +45,7 @@
   var sel = Math.min(Math.max(parseInt(params.get("w"), 10) || CUR, 0), Math.max(weeks.length - 1, 0));
   if (params.get("w") === "0") sel = 0;
   var tab = (location.hash || (weeks.length ? "#week" : "#plan")).slice(1);
-  if (["week", "review", "month", "plan"].indexOf(tab) === -1) tab = "week";
+  if (["week", "review", "month", "plan", "cal"].indexOf(tab) === -1) tab = weeks.length ? "week" : "plan";
 
   /* ---------------- state ---------------- */
   var KEY = "dranbleiben:" + cid + ":v1";
@@ -152,7 +152,7 @@
     app.innerHTML =
       '<div class="cover" aria-hidden="true"><span class="cover-word" lang="de">Dranbleiben · Woche ' + (sel + 1) + "</span></div>" +
       '<div class="page-inner">' +
-        '<div class="page-icon" aria-hidden="true">' + esc(C.emoji || "📘") + "</div>" +
+        (C.emoji ? '<div class="page-icon" aria-hidden="true">' + esc(C.emoji) + "</div>" : '<div class="page-icon-space"></div>') +
         (C.demo ? '<div class="demo-flag">👀 دي صفحة تجريبية للعرض، أي حاجة تعلّم عليها بتتحفظ على جهازك بس. <button type="button" id="resetDemo" class="link-btn">رجّعها زي ما كانت</button></div>' : "") +
         '<div class="page-head">' +
           '<div><h1 class="page-title">صفحة ' + esc(C.name) + "</h1>" +
@@ -167,7 +167,7 @@
         }).join("") + "</div>" +
         (C.coachNote ? '<div class="callout"><span class="ic">💡</span><div><b>ملاحظة من ' + esc(CFG.coachName || "المدرب") + "</b>" + esc(C.coachNote) + "</div></div>" : "") +
         '<nav class="tabs" role="tablist">' +
-          tabBtn("week", "📅", "الأسبوع") + tabBtn("review", "🔁", "المراجعة الأسبوعية") + tabBtn("month", "🗺️", "الشهر") + tabBtn("plan", "🎯", "الخطة والمصادر") +
+          tabBtn("week", "📅", "الأسبوع") + tabBtn("review", "🔁", "المراجعة الأسبوعية") + tabBtn("month", "🗺️", "الشهر") + tabBtn("cal", "📆", "الكالندر") + tabBtn("plan", "🎯", "الخطة والمصادر") +
         "</nav>" +
         '<div id="tabBody" class="tab-body"></div>' +
       "</div>";
@@ -185,7 +185,7 @@
 
   function renderTab() {
     var body = document.getElementById("tabBody");
-    if (!weeks.length && tab !== "plan") {
+    if (!weeks.length && tab !== "plan" && tab !== "cal") {
       body.innerHTML = '<div class="empty-state">🕐 محمد لسه بيجهّز خطة أسبوعك الأول. هتظهر هنا قريب!<br><button type="button" class="btn btn-sm" style="margin-top:14px" id="goPlan">🎯 شوف خطتك الكاملة</button></div>';
       document.getElementById("goPlan").addEventListener("click", function () { tab = "plan"; history.replaceState(null, "", location.search + "#plan"); render(); });
       return;
@@ -193,6 +193,7 @@
     if (tab === "week") renderWeek(body);
     else if (tab === "review") renderReview(body);
     else if (tab === "month") renderMonth(body);
+    else if (tab === "cal") renderCal(body);
     else renderPlan(body);
   }
 
@@ -366,6 +367,68 @@
       lines.push("");
       [["best", "🏆 أحسن أسبوع"], ["block", "🧱 أكبر عائق"], ["level", "📈 التقدّم"], ["change", "🔧 التغيير"]].forEach(function (p) { if (S.month[p[0]]) lines.push(p[1] + ": " + S.month[p[0]]); });
       openWA(lines.join("\n"));
+    });
+  }
+
+  /* ---- calendar tab ---- */
+  var calView = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+  var MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  var EV_IC = { call: "📞", exam: "📝", review: "🔁", goal: "🎯" };
+  function calEvents() {
+    var map = {};
+    function add(d, html) { var k = D.iso(d); (map[k] = map[k] || []).push(html); }
+    var st = C.demo ? (weeks[0] && weeks[0].start) : D.parseDate(C.startDate);
+    if (st) {
+      add(st, '<span class="cal-ev ev-start">🚀 أول يوم</span>');
+      ((C.plan || {}).phases || []).forEach(function (ph) {
+        if (ph.from > 1) add(D.addDays(D.startOfWeek(st), 7 * (ph.from - 1)), '<span class="cal-ev ev-phase">🧭 ' + esc(ph.title || "") + "</span>");
+      });
+    }
+    weeks.forEach(function (w) {
+      w.days.forEach(function (dd) {
+        if (!dd.tasks.length) return;
+        var ds = dayStats(w, dd);
+        add(dd.date, '<span class="cal-ev ev-day' + (ds.done === ds.total ? " ev-done" : "") + '">' + (ds.done === ds.total ? "✓ " : "") + ds.done + "/" + ds.total + " تاسك</span>");
+      });
+      add(w.end, '<span class="cal-ev ev-review">🔁 مراجعة</span>');
+    });
+    (C.calendar || []).forEach(function (e) {
+      var d = D.parseDate(e.date);
+      if (d && e.title) add(d, '<span class="cal-ev ev-custom ev-' + esc(e.type || "x") + '">' + (EV_IC[e.type] || "📌") + " " + esc(e.title) + "</span>");
+    });
+    return map;
+  }
+  function renderCal(body) {
+    var y = calView.getFullYear(), m = calView.getMonth(), ev = calEvents();
+    var title;
+    try { title = calView.toLocaleDateString("ar-EG", { month: "long", year: "numeric" }); } catch (e) { title = (m + 1) + "/" + y; }
+    var ws = (CFG && CFG.weekStartsOn) || 0;
+    var first = new Date(y, m, 1), start = D.addDays(first, -((first.getDay() - ws + 7) % 7));
+    var cells = "";
+    for (var i = 0; i < 42; i++) {
+      var d = D.addDays(start, i);
+      if (i === 35 && d.getMonth() !== m) break;
+      var diff = Math.round((d - TODAY) / 864e5), cls = ["cal-day"];
+      if (d.getMonth() !== m) cls.push("out");
+      if (diff < 0) cls.push("past");
+      if (diff === 0) cls.push("today");
+      cells += '<div class="' + cls.join(" ") + '"><span class="cal-num">' + d.getDate() + "</span>" + (ev[D.iso(d)] || []).join("") + "</div>";
+    }
+    var empty = !Object.keys(ev).length;
+    body.innerHTML = '<div class="card cal client-cal">' +
+      '<div class="cal-top"><div class="cal-title"><b>' + esc(title) + '</b><span lang="de" dir="ltr">' + MONTHS_DE[m] + " " + y + "</span></div>" +
+      '<div class="cal-nav"><button type="button" class="cal-btn" data-cm="-1" aria-label="الشهر اللي فات">→</button>' +
+      '<button type="button" class="cal-btn cal-today-btn" data-cm="0"' + (y === TODAY.getFullYear() && m === TODAY.getMonth() ? " disabled" : "") + '>النهارده</button>' +
+      '<button type="button" class="cal-btn" data-cm="1" aria-label="الشهر اللي جاي">←</button></div></div>' +
+      '<div class="cal-head" aria-hidden="true"><span>الأحد</span><span>الاتنين</span><span>التلات</span><span>الأربع</span><span>الخميس</span><span>الجمعة</span><span>السبت</span></div>' +
+      '<div class="cal-grid">' + cells + "</div></div>" +
+      (empty ? '<p class="muted" style="text-align:center;margin-top:14px">🕐 مواعيدك ومحطات خطتك هتظهر هنا أول ما محمد يحطها.</p>' : "");
+    body.querySelectorAll("[data-cm]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = +b.dataset.cm;
+        calView = k ? new Date(calView.getFullYear(), calView.getMonth() + k, 1) : new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+        renderCal(body);
+      });
     });
   }
 

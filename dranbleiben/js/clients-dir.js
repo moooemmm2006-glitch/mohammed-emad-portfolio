@@ -23,18 +23,20 @@
   // real clients first, demo last
   ids.sort(function (a, b) { return (all[a].demo ? 1 : 0) - (all[b].demo ? 1 : 0); });
 
+  var count = document.getElementById("clientsCount");
+  if (count) count.textContent = ids.length === 1 ? "عميل واحد" : ids.length + " عملاء";
   grid.innerHTML = ids.map(function (id) {
     var c = all[id], wn = weekNo(c), ph = phase(c, wn);
     var st = D.parseDate(c.startDate);
-    var status = c.demo ? "مثال للعرض" : (wn > 0 ? "الأسبوع " + wn : (st ? "بيبدأ " + D.fmtDay(st) : "قريب"));
+    var status = c.badge ? c.badge : c.demo ? "مثال للعرض" : (wn > 0 ? "الأسبوع " + wn : (st ? "بيبدأ " + D.fmtDay(st) : "قريب"));
     var chips = [
       c.age ? "🎂 " + esc(String(c.age)) + (/^\d+$/.test(String(c.age)) ? " سنة" : "") : "",
       c.city ? "📍 " + esc(c.city) : "",
       c.job ? "💼 " + esc(c.job) : ""
     ].filter(Boolean);
     return '<a class="client-card' + (c.demo ? " is-demo" : "") + '" href="client.html?c=' + encodeURIComponent(id) + '">' +
-      '<div class="cc-top"><span class="cc-emoji">' + esc(c.emoji || "📘") + "</span>" +
-        '<span class="cc-status' + (wn > 0 && !c.demo ? " live" : "") + '">' + esc(status) + "</span></div>" +
+      '<div class="cc-top">' + (c.emoji ? '<span class="cc-emoji">' + esc(c.emoji) + "</span>" : "") +
+        '<span class="cc-status' + (c.badge ? " badge" : (wn > 0 && !c.demo ? " live" : "")) + '">' + esc(status) + "</span></div>" +
       '<h3 class="cc-name">' + esc(c.name || id) + "</h3>" +
       (c.level ? '<div class="cc-level" dir="ltr">' + esc(c.level) + (c.target ? " → " + esc(c.target) : "") + "</div>" : "") +
       (chips.length ? '<div class="cc-chips">' + chips.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "") +

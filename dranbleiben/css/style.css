@@ -710,3 +710,16 @@ section { position: relative; }
 #calendar.mat .cal-quote figcaption { color: rgba(244,239,225,.75); }
 #calendar.mat .eyebrow { background: #fff; color: var(--forest); border-color: #fff; }
 #calendar.mat .cal { box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+.cc-status.badge { background: var(--forest); color: var(--gold); }
+.clients-count { margin-top: 8px !important; font-weight: 600; color: var(--forest) !important; }
+.clients-grid:has(> .client-card:only-child) { grid-template-columns: minmax(260px, 380px); }
+.clients-head .clients-count { text-align: center; }
+.clients-page .clients-grid:has(> .client-card:only-child) { justify-content: center; }
+/* client calendar events */
+.cal-ev.ev-start { background: var(--forest); color: var(--gold); border-color: var(--forest); }
+.cal-ev.ev-phase { background: var(--lilac-soft); color: var(--ink); }
+.cal-ev.ev-done { background: var(--mint-soft); color: var(--forest); }
+.cal-ev.ev-custom { background: var(--sky-soft); color: var(--ink); }
+.cal-ev.ev-exam { background: var(--red-soft); }
+.cal-ev.ev-call { background: var(--peach-soft); }
+.page-icon-space { height: 28px; }
