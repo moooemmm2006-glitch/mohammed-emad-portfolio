@@ -520,3 +520,4 @@ input[type=range] { padding: 0; accent-color: var(--lime); background: transpare
   .nav, .actions, .tabs, .demo-bar, .btn { display: none !important; }
   body { background: #fff; color: #000; }
 }
+

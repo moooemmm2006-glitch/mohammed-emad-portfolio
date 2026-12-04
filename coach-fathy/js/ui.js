@@ -174,7 +174,7 @@ window.FK = window.FK || {};
     setTimeout(function () { t.classList.remove("show"); setTimeout(function () { t.remove(); }, 300); }, 2600);
   }
   function wa(text, phone) {
-    return "https://wa.me/" + String(phone || CFG.whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(text || "");
+    return "https://wa.me/" + String(phone != null ? phone : CFG.whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(text || "");
   }
   function portalURL(code) {
     var base = location.href.replace(/[^/]*([?#].*)?$/, "");

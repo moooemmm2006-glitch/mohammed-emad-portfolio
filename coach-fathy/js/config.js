@@ -8,7 +8,7 @@ window.FK_CONFIG = {
   yearsExperience: 3,
 
   // رقم الواتساب بالصيغة الدولية من غير + ولا مسافات (غيّره لرقم الكوتش)
-  whatsapp: "201000000000",
+  whatsapp: "201094529338",
 
   social: {
     instagram: "",
