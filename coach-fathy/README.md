@@ -79,6 +79,7 @@ coach-fathy/
 ├── js/config.js        ★ الإعدادات
 ├── js/store.js         حفظ البيانات (تجريبي / Supabase) + الخطط الجاهزة
 ├── js/ui.js            الجراف والحسابات وعرض الخطط
+├── js/hero3d.js        المجسم الـ 3D في أول الصفحة (Three.js في js/vendor)
 ├── js/coach.js, client.js, home.js
 ├── supabase/schema.sql قاعدة البيانات
 └── vercel.json         إعدادات الأمان للنشر

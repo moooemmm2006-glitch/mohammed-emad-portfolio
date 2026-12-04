@@ -21,10 +21,10 @@ window.FK = window.FK || {};
   }
 
   var GOALS = {
-    cut: { label: "تنشيف وخسارة دهون", short: "تنشيف", icon: "🔥" },
-    bulk: { label: "تضخيم وبناء عضل", short: "تضخيم", icon: "💪" },
-    recomp: { label: "ظبط الفورمة", short: "فورمة", icon: "⚡" },
-    fit: { label: "لياقة وصحة عامة", short: "لياقة", icon: "🏃" }
+    cut: { label: "تنشيف وخسارة دهون", short: "تنشيف", icon: "" },
+    bulk: { label: "تضخيم وبناء عضل", short: "تضخيم", icon: "" },
+    recomp: { label: "ظبط الفورمة", short: "فورمة", icon: "" },
+    fit: { label: "لياقة وصحة عامة", short: "لياقة", icon: "" }
   };
   var ACTIVITY = { low: 1.3, med: 1.5, high: 1.7 };
 
@@ -93,7 +93,7 @@ window.FK = window.FK || {};
     return '<div class="plan-grid">' + blocks.map(function (b, i) {
       var rest = !b.items.length;
       return '<div class="plan-day' + (rest ? " rest" : "") + '"><div class="plan-day-h"><span class="plan-num">' + (i + 1) + "</span>" + esc(b.title) + "</div>" +
-        (rest ? '<div class="plan-rest">يوم استشفاء 🧘</div>' :
+        (rest ? '<div class="plan-rest">يوم راحة واستشفاء</div>' :
           '<ul class="ex-list">' + b.items.map(function (it) {
             return '<li><span class="ex-name">' + esc(it[0]) + "</span>" +
               (it[1] ? '<span class="ex-meta"><b>' + esc(it[1]) + "</b> × " + esc(it[2] || "") + "</span>" : "") +
@@ -109,11 +109,11 @@ window.FK = window.FK || {};
     }).join("") + "</div>";
     var blocks = parsePlan(c.meals_plan);
     var meals = blocks.length ? '<div class="meals">' + blocks.map(function (b) {
-      return '<div class="meal"><div class="meal-h">🍽 ' + esc(b.title || "وجبة") + "</div><ul>" +
+      return '<div class="meal"><div class="meal-h">' + esc(b.title || "وجبة") + "</div><ul>" +
         b.items.map(function (it) { return "<li>" + esc(it.join(" — ")) + "</li>"; }).join("") + "</ul></div>";
     }).join("") + "</div>" : '<p class="empty">لسه مفيش نظام غذائي.</p>';
     var tips = String(c.tips || "").split(/\r?\n/).filter(function (s) { return s.trim(); });
-    var tipsH = tips.length ? '<div class="tips"><h4>⚡ قواعد ثابتة</h4><ul>' + tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>" : "";
+    var tipsH = tips.length ? '<div class="tips"><h4>قواعد ثابتة</h4><ul>' + tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>" : "";
     return macros + meals + tipsH;
   }
 
@@ -125,7 +125,7 @@ window.FK = window.FK || {};
     var pts = [];
     if (startVal !== null) pts.push({ x: 0, y: startVal });
     checkins.forEach(function (c) { var v = num(c[field]); if (v !== null) pts.push({ x: c.week_no, y: v }); });
-    if (pts.length < 2) return '<div class="chart-empty">الجراف هيظهر بعد أول متابعة أسبوعية 📈</div>';
+    if (pts.length < 2) return '<div class="chart-empty">الجراف هيظهر بعد أول متابعة أسبوعية </div>';
     var target = field === "weight" ? num(client.target_weight) : null;
     var W = 640, H = 260, P = { l: 44, r: 16, t: 18, b: 34 };
     var maxX = Math.max(pts[pts.length - 1].x, 4);
@@ -140,12 +140,12 @@ window.FK = window.FK || {};
     }
     var xstep = Math.max(1, Math.ceil(maxX / 8));
     for (var gx = 0; gx <= maxX; gx += xstep) {
-      grid += '<text x="' + X(gx) + '" y="' + (H - 10) + '" class="ch-lbl" text-anchor="middle">' + (gx === 0 ? "البداية" : "أ" + gx) + "</text>";
+      grid += '<text x="' + X(gx) + '" y="' + (H - 10) + '" class="ch-lbl" text-anchor="middle">' + (gx === 0 ? "البداية" : "W" + gx) + "</text>";
     }
     var line = pts.map(function (p, i) { return (i ? "L" : "M") + X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1); }).join(" ");
     var area = line + " L" + X(pts[pts.length - 1].x).toFixed(1) + " " + (H - P.b) + " L" + X(0) + " " + (H - P.b) + " Z";
     var tgt = target !== null ? '<line x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + Y(target) + '" y2="' + Y(target) + '" class="ch-target"/>' +
-      '<text x="' + (W - P.r - 4) + '" y="' + (Y(target) - 6) + '" class="ch-tlbl" text-anchor="end">🎯 الهدف ' + target + "</text>" : "";
+      '<text x="' + (W - P.r - 4) + '" y="' + (Y(target) - 6) + '" class="ch-tlbl" text-anchor="end">الهدف ' + target + "</text>" : "";
     var dots = pts.map(function (p, i) {
       var last = i === pts.length - 1;
       return '<circle cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="' + (last ? 6 : 3.5) + '" class="' + (last ? "ch-dot-last" : "ch-dot") + '"><title>' +
@@ -153,14 +153,14 @@ window.FK = window.FK || {};
     }).join("");
     var gid = "g" + Math.random().toString(36).slice(2, 7);
     return '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(opts.label || "جراف التقدم") + '">' +
-      '<defs><linearGradient id="' + gid + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient>' +
-      '<linearGradient id="' + gid + 'l" x1="0" x2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff2d55"/></linearGradient></defs>' +
-      grid + tgt + '<path d="' + area + '" fill="url(#' + gid + ')"/><path d="' + line + '" class="ch-line" stroke="url(#' + gid + 'l)"/>' + dots + "</svg>";
+      '<defs><linearGradient id="' + gid + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9f73a" stop-opacity=".22"/><stop offset="1" stop-color="#c9f73a" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      grid + tgt + '<path d="' + area + '" fill="url(#' + gid + ')"/><path d="' + line + '" class="ch-line"/>' + dots + "</svg>";
   }
 
   function ring(pct, label) {
     var r = 52, c = 2 * Math.PI * r, off = c * (1 - pct / 100);
-    return '<div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset=".5" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff2d55"/></linearGradient></defs>' +
+    return '<div class="ring"><svg viewBox="0 0 120 120">' +
       '<circle cx="60" cy="60" r="' + r + '" class="ring-bg"/><circle cx="60" cy="60" r="' + r + '" class="ring-fg" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>' +
       '<div class="ring-txt"><b>' + pct + "%</b><span>" + esc(label || "من الهدف") + "</span></div></div>";
   }

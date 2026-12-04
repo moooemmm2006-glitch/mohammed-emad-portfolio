@@ -52,21 +52,21 @@
 
     $("portal").innerHTML =
       '<section class="hello">' + ui.ring(st.pct) +
-      '<div style="flex:1;min-width:220px"><span class="week-badge">🔥 الأسبوع ' + st.week + " من " + st.totalWeeks + "</span>" +
-      "<h1>أهلًا يا " + esc(first) + " 💪</h1><p>" + g.icon + " هدفك: " + g.label + " — من " + fmt(st.startWeight, 1) + " لـ " + fmt(st.targetWeight, 1) + " كجم</p>" +
-      '<p style="color:var(--text);font-weight:700;margin-top:.6rem">' + msg + "</p></div></section>" +
+      '<div style="flex:1;min-width:220px"><span class="week-badge">الأسبوع ' + st.week + " من " + st.totalWeeks + "</span>" +
+      "<h1>أهلًا يا " + esc(first) + "</h1><p>" + g.icon + " هدفك: " + g.label + " — من " + fmt(st.startWeight, 1) + " لـ " + fmt(st.targetWeight, 1) + " كجم</p>" +
+      '<p class="motto">' + msg + "</p></div></section>" +
 
       '<div class="kpis">' +
       kpi("", "وزنك دلوقتي", fmt(st.currentWeight, 1), "كجم") +
-      kpi("volt", c.goal === "bulk" ? "زودت" : "نزلت", st.change === null ? "—" : fmt(Math.abs(st.change), 1), good(st.change) || st.change === 0 ? "كجم من البداية 🔥" : "كجم من البداية") +
+      kpi("volt", c.goal === "bulk" ? "زودت" : "نزلت", st.change === null ? "—" : fmt(Math.abs(st.change), 1), good(st.change) || st.change === 0 ? "كجم من البداية" : "كجم من البداية") +
       kpi("gold", "فاضل للهدف", st.remaining === null ? "—" : fmt(Math.abs(st.remaining), 1), "كجم") +
       kpi("blue", "الوسط", ui.signed(st.waistChange), "سم من البداية") +
       "</div>" +
 
       checkinBlock(st) +
-      (lastCoach ? '<div class="panel" style="margin-bottom:1.2rem"><h3>💬 آخر رسالة من الكوتش <small style="color:var(--muted);font-weight:600">أسبوع ' + esc(lastCoach.week_no) + '</small></h3><div class="tl-note coach" style="margin:0;font-size:1rem">' + esc(lastCoach.coach_note) + "</div></div>" : "") +
+      (lastCoach ? '<div class="panel" style="margin-bottom:1.2rem"><h3>آخر رسالة من الكوتش <small style="color:var(--muted);font-weight:600">أسبوع ' + esc(lastCoach.week_no) + '</small></h3><div class="tl-note coach" style="margin:0;font-size:1rem">' + esc(lastCoach.coach_note) + "</div></div>" : "") +
 
-      '<div class="tabs" id="tabs">' + [["progress", "📈 تقدمي"], ["training", "🏋️ تمريني"], ["nutrition", "🥗 أكلي"], ["history", "📋 متابعاتي"]].map(function (t) {
+      '<div class="tabs" id="tabs">' + [["progress", "تقدمي"], ["training", "تمريني"], ["nutrition", "أكلي"], ["history", "متابعاتي"]].map(function (t) {
         return '<button class="tab' + (state.tab === t[0] ? " on" : "") + '" data-t="' + t[0] + '">' + t[1] + "</button>";
       }).join("") + "</div>" +
       '<div class="panel" id="tabBody"></div>';
@@ -84,11 +84,11 @@
     return '<div class="kpi ' + cls + '"><span>' + esc(label) + "</span><b>" + esc(val) + "</b><small>" + esc(sub) + "</small></div>";
   }
   function motivation(p) {
-    if (p >= 100) return "🏆 وصلت للهدف! فخور بيك جدًا.";
-    if (p >= 75) return "⚡ خلاص قربت جدًا، ماتفصلش دلوقتي.";
-    if (p >= 50) return "🔥 عدّيت نص الطريق، كمّل بنفس القوة.";
-    if (p >= 20) return "💪 البداية حلوة والنتايج باينة، استمر.";
-    return "🚀 كل أسبوع بتلتزم فيه بيقرّبك. يلا بينا.";
+    if (p >= 100) return "وصلت للهدف! فخور بيك جدًا.";
+    if (p >= 75) return "خلاص قربت جدًا، ماتفصلش دلوقتي.";
+    if (p >= 50) return "عدّيت نص الطريق، كمّل بنفس القوة.";
+    if (p >= 20) return "البداية حلوة والنتايج باينة، استمر.";
+    return "كل أسبوع بتلتزم فيه بيقرّبك. يلا بينا.";
   }
 
   /* ---------------- weekly check-in ---------------- */
@@ -104,12 +104,12 @@
       return '<label class="f range-f">' + label + ' <span class="rv" data-for="' + name + '">' + val + "/" + max + '</span><input type="range" name="' + name + '" min="1" max="' + max + '" value="' + val + '"></label>';
     }
     return '<form class="panel checkin-cta" id="ciForm" style="margin-bottom:1.2rem">' +
-      "<h3>📝 متابعة الأسبوع " + st.week + ' <small style="color:var(--muted);font-weight:600">اتوزن الصبح على الريق</small></h3>' +
+      "<h3>متابعة الأسبوع " + st.week + ' <small style="color:var(--muted);font-weight:600">اتوزن الصبح على الريق</small></h3>' +
       '<div class="fgrid">' +
-      '<label class="f">⚖️ الوزن (كجم)<input name="weight" type="number" step="0.1" required value="' + esc(v.weight == null ? "" : v.weight) + '"></label>' +
-      '<label class="f">📏 الوسط (سم)<input name="waist" type="number" step="0.1" value="' + esc(v.waist == null ? "" : v.waist) + '"></label>' +
-      '<label class="f">🏋️ اتمرنت كام يوم؟<input name="workouts" type="number" min="0" max="7" value="' + esc(v.workouts == null ? "" : v.workouts) + '"></label>' +
-      '<label class="f">😴 متوسط النوم (ساعات)<input name="sleep" type="number" step="0.5" min="0" max="14" value="' + esc(v.sleep == null ? "" : v.sleep) + '"></label>' +
+      '<label class="f">الوزن (كجم)<input name="weight" type="number" step="0.1" required value="' + esc(v.weight == null ? "" : v.weight) + '"></label>' +
+      '<label class="f">الوسط (سم)<input name="waist" type="number" step="0.1" value="' + esc(v.waist == null ? "" : v.waist) + '"></label>' +
+      '<label class="f">اتمرنت كام يوم؟<input name="workouts" type="number" min="0" max="7" value="' + esc(v.workouts == null ? "" : v.workouts) + '"></label>' +
+      '<label class="f">متوسط النوم (ساعات)<input name="sleep" type="number" step="0.5" min="0" max="14" value="' + esc(v.sleep == null ? "" : v.sleep) + '"></label>' +
       "</div>" +
       '<details style="margin-top:.8rem"><summary style="cursor:pointer;color:var(--muted);font-weight:700">قياسات زيادة (اختياري)</summary><div class="fgrid" style="margin-top:.7rem">' +
       '<label class="f">الصدر (سم)<input name="chest" type="number" step="0.1" value="' + esc(v.chest == null ? "" : v.chest) + '"></label>' +
@@ -117,9 +117,9 @@
       '<label class="f">الهيب (سم)<input name="hips" type="number" step="0.1" value="' + esc(v.hips == null ? "" : v.hips) + '"></label>' +
       '<label class="f">نسبة الدهون %<input name="body_fat" type="number" step="0.1" value="' + esc(v.body_fat == null ? "" : v.body_fat) + '"></label>' +
       "</div></details>" +
-      '<div class="fgrid" style="margin-top:.9rem">' + rng("adherence", "🥗 التزامك بالأكل", v.adherence || 8, 10) + rng("energy", "⚡ طاقتك", v.energy || 7, 10) + "</div>" +
-      '<label class="f" style="margin-top:.9rem">💭 عايز تقول حاجة للكوتش؟<textarea name="client_note" rows="2" placeholder="الأسبوع كان عامل إزاي؟ في حاجة صعبة؟">' + esc(v.client_note || "") + "</textarea></label>" +
-      '<div class="modal-foot" style="margin-top:1rem">' + (done ? '<button type="button" class="btn btn-ghost" id="cancelCi">إلغاء</button>' : "") + '<button class="btn btn-fire" type="submit">ابعت المتابعة 🔥</button></div></form>';
+      '<div class="fgrid" style="margin-top:.9rem">' + rng("adherence", "التزامك بالأكل", v.adherence || 8, 10) + rng("energy", "طاقتك", v.energy || 7, 10) + "</div>" +
+      '<label class="f" style="margin-top:.9rem">عايز تقول حاجة للكوتش؟<textarea name="client_note" rows="2" placeholder="الأسبوع كان عامل إزاي؟ في حاجة صعبة؟">' + esc(v.client_note || "") + "</textarea></label>" +
+      '<div class="modal-foot" style="margin-top:1rem">' + (done ? '<button type="button" class="btn btn-ghost" id="cancelCi">إلغاء</button>' : "") + '<button class="btn btn-primary" type="submit">ابعت المتابعة </button></div></form>';
   }
   function bindCheckin() {
     var e1 = $("editCi"); if (e1) e1.onclick = function () { state.editCi = true; render(); };
@@ -138,7 +138,7 @@
       });
       var btn = f.querySelector("[type=submit]"); btn.disabled = true;
       store.portalCheckin(state.code, d).then(function () {
-        state.editCi = false; ui.toast("المتابعة وصلت للكوتش ✓ 💪");
+        state.editCi = false; ui.toast("المتابعة وصلت للكوتش ✓");
         return open(state.code);
       }).catch(function (err) { ui.toast(err.message, true); btn.disabled = false; });
     });
@@ -147,18 +147,18 @@
   /* ---------------- tabs ---------------- */
   function renderTab() {
     var c = state.client, ci = state.checkins, body = $("tabBody");
-    if (state.tab === "training") { body.innerHTML = "<h3>🏋️ خطة التمرين</h3>" + ui.trainingHTML(c.training_plan); return; }
-    if (state.tab === "nutrition") { body.innerHTML = "<h3>🥗 النظام الغذائي</h3>" + ui.mealsHTML(c); return; }
+    if (state.tab === "training") { body.innerHTML = "<h3>خطة التمرين</h3>" + ui.trainingHTML(c.training_plan); return; }
+    if (state.tab === "nutrition") { body.innerHTML = "<h3>النظام الغذائي</h3>" + ui.mealsHTML(c); return; }
     if (state.tab === "history") {
-      body.innerHTML = "<h3>📋 كل متابعاتي</h3>" + (ci.length ? '<div class="timeline">' + ci.slice().reverse().map(function (x) {
+      body.innerHTML = "<h3>كل متابعاتي</h3>" + (ci.length ? '<div class="timeline">' + ci.slice().reverse().map(function (x) {
         return '<div class="tl-item"><div class="tl-wk"><small>أسبوع</small><b>' + esc(x.week_no) + '</b></div><div class="tl-body"><div class="row">' +
-          "<span>⚖️ <b>" + fmt(x.weight, 1) + "</b> كجم</span><span>📏 وسط <b>" + fmt(x.waist, 1) + "</b></span><span>🏋️ <b>" + fmt(x.workouts) + "</b> أيام</span><span>🥗 <b>" + fmt(x.adherence) + "</b>/10</span><span>📅 " + ui.fmtDate(x.date) + "</span></div>" +
-          (x.client_note ? '<div class="tl-note client">🗣 ' + esc(x.client_note) + "</div>" : "") +
-          (x.coach_note ? '<div class="tl-note coach">💬 الكوتش: ' + esc(x.coach_note) + "</div>" : "") + "</div></div>";
-      }).join("") + "</div>" : '<p class="empty">لسه مفيش متابعات. سجّل أول متابعة من فوق 👆</p>');
+          "<span>الوزن <b>" + fmt(x.weight, 1) + "</b> كجم</span><span>الوسط <b>" + fmt(x.waist, 1) + "</b></span><span>تمرين <b>" + fmt(x.workouts) + "</b> أيام</span><span>الأكل <b>" + fmt(x.adherence) + "</b>/10</span><span>" + ui.fmtDate(x.date) + "</span></div>" +
+          (x.client_note ? '<div class="tl-note client"><span class="who">العميل</span>' + esc(x.client_note) + "</div>" : "") +
+          (x.coach_note ? '<div class="tl-note coach"><span class="who">الكوتش</span>' + esc(x.coach_note) + "</div>" : "") + "</div></div>";
+      }).join("") + "</div>" : '<p class="empty">لسه مفيش متابعات. سجّل أول متابعة من فوق</p>');
       return;
     }
-    body.innerHTML = "<h3>📈 جراف وزني</h3>" + ui.chartSVG(c, ci, "weight") +
-      (c.start_waist ? '<h3 style="margin-top:1.4rem">📏 جراف الوسط</h3>' + ui.chartSVG(c, ci, "waist") : "");
+    body.innerHTML = "<h3>جراف وزني</h3>" + ui.chartSVG(c, ci, "weight") +
+      (c.start_waist ? '<h3 style="margin-top:1.4rem">جراف الوسط</h3>' + ui.chartSVG(c, ci, "waist") : "");
   }
 })();

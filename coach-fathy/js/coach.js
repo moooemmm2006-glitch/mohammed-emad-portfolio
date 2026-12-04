@@ -72,7 +72,7 @@
     var avgPct = activeRows.length ? Math.round(activeRows.reduce(function (s, r) { return s + r.st.pct; }, 0) / activeRows.length) : 0;
     $("kpis").innerHTML =
       kpi("", "عملاء نشطين", active.length, "من " + state.clients.length + " عميل") +
-      kpi("gold", "مستنيين متابعة الأسبوع", waiting, waiting ? "ابعتلهم فكّرهم 📲" : "الكل اتابع 🔥") +
+      kpi("gold", "مستنيين متابعة الأسبوع", waiting, waiting ? "ابعتلهم فكّرهم" : "الكل اتابع") +
       kpi("volt", "متوسط الوصول للهدف", avgPct + "%", "لكل العملاء النشطين") +
       kpi("blue", "كيلوهات نزلت (تنشيف)", fmt(totalLost, 1), "مجموع كل العملاء");
 
@@ -97,7 +97,7 @@
         '<div class="ccard-nums"><div><b>' + fmt(st.currentWeight, 1) + '</b><small>الوزن الحالي</small></div><div><b class="' + (ch ? (good ? "down" : "upc") : "") + '">' + ui.signed(ch) + '</b><small>التغيير</small></div><div><b>' + fmt(st.targetWeight, 1) + "</b><small>الهدف</small></div></div>" +
         '<div><div class="bar-row"><span>الوصول للهدف</span><span>' + st.pct + '%</span></div><div class="bar"><i style="width:' + st.pct + '%"></i></div></div>' +
         "</button>";
-    }).join("") : '<div class="panel empty" style="grid-column:1/-1">' + (state.clients.length ? "مفيش عملاء بالفلتر ده." : "لسه مفيش عملاء. دوس «➕ عميل جديد» وابدأ.") + "</div>";
+    }).join("") : '<div class="panel empty" style="grid-column:1/-1">' + (state.clients.length ? "مفيش عملاء بالفلتر ده." : "لسه مفيش عملاء. دوس «عميل جديد» وابدأ.") + "</div>";
   }
   function kpi(cls, label, val, sub) {
     return '<div class="kpi ' + cls + '"><span>' + esc(label) + "</span><b>" + esc(val) + "</b><small>" + esc(sub) + "</small></div>";
@@ -122,8 +122,8 @@
     var html =
       '<a href="#/" class="btn btn-ghost btn-sm" style="margin-bottom:1.2rem">→ كل العملاء</a>' +
       '<div class="detail-head"><span class="avatar lg">' + esc(initials(c.name)) + "</span><div><h1>" + esc(c.name) + "</h1>" +
-      '<div class="meta"><span>' + g.icon + " " + g.label + "</span><span>📅 من " + ui.fmtDate(c.start_date) + "</span><span>⏱ أسبوع " + st.week + " من " + st.totalWeeks + '</span><span class="status ' + s.cls + '">' + s.txt + "</span></div></div>" +
-      '<div class="actions"><button class="btn btn-fire" id="addCi">➕ متابعة الأسبوع</button><button class="btn btn-ghost" id="editC">✏️ تعديل</button></div></div>' +
+      '<div class="meta"><span>' + g.icon + " " + g.label + "</span><span>من " + ui.fmtDate(c.start_date) + "</span><span>أسبوع " + st.week + " من " + st.totalWeeks + '</span><span class="status ' + s.cls + '">' + s.txt + "</span></div></div>" +
+      '<div class="actions"><button class="btn btn-primary" id="addCi">متابعة الأسبوع</button><button class="btn btn-ghost" id="editC">تعديل</button></div></div>' +
 
       '<div class="kpis">' +
       kpi("", "الوزن الحالي", fmt(st.currentWeight, 1), "البداية " + fmt(st.startWeight, 1) + " كجم") +
@@ -133,30 +133,30 @@
       "</div>" +
 
       '<div class="grid-2"><div>' +
-      '<div class="tabs" id="tabs">' + [["progress", "📈 التقدم"], ["checkins", "📋 المتابعات (" + ci.length + ")"], ["training", "🏋️ التمرين"], ["nutrition", "🥗 الأكل"]].map(function (t) {
+      '<div class="tabs" id="tabs">' + [["progress", "التقدم"], ["checkins", "المتابعات (" + ci.length + ")"], ["training", "التمرين"], ["nutrition", "الأكل"]].map(function (t) {
         return '<button class="tab' + (state.tab === t[0] ? " on" : "") + '" data-t="' + t[0] + '">' + t[1] + "</button>";
       }).join("") + "</div>" +
       '<div class="panel" id="tabBody"></div></div>' +
 
       '<div class="stack">' +
-      '<div class="panel"><h3>🎯 الهدف</h3><div class="goal-box">' + ui.ring(st.pct) +
+      '<div class="panel"><h3>الهدف</h3><div class="goal-box">' + ui.ring(st.pct) +
       '<div class="goal-nums"><div><small>البداية</small><b>' + fmt(st.startWeight, 1) + '</b></div><div><small>الهدف</small><b>' + fmt(st.targetWeight, 1) + "</b></div>" +
       '<div><small>متوسط الالتزام</small><b>' + (st.avgAdherence ? fmt(st.avgAdherence, 1) + "/10" : "—") + '</b></div><div><small>المدة</small><b>' + esc(c.months || 5) + " شهور</b></div></div></div>" +
       '<div style="margin-top:1rem"><div class="bar-row"><span>الوقت اللي عدّى</span><span>' + st.timePct + '%</span></div><div class="bar volt"><i style="width:' + st.timePct + '%"></i></div></div></div>' +
 
-      '<div class="panel"><h3>🔗 صفحة العميل</h3><div class="code-box"><span>الكود:</span><code>' + esc(c.code) + "</code></div>" +
-      '<div class="toolbar" style="margin:.8rem 0 0"><button class="btn btn-volt btn-sm" id="sendWa">📲 ابعتها واتساب</button><button class="btn btn-ghost btn-sm" id="copyLink">نسخ اللينك</button><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + esc(url) + '">فتح ↗</a></div></div>' +
+      '<div class="panel"><h3>صفحة العميل</h3><div class="code-box"><span>الكود:</span><code>' + esc(c.code) + "</code></div>" +
+      '<div class="toolbar" style="margin:.8rem 0 0"><button class="btn btn-tint btn-sm" id="sendWa">ابعتها واتساب</button><button class="btn btn-ghost btn-sm" id="copyLink">نسخ اللينك</button><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + esc(url) + '">فتح ↗</a></div></div>' +
 
-      '<div class="panel"><h3>👤 البيانات</h3><dl class="info-list">' +
+      '<div class="panel"><h3>البيانات</h3><dl class="info-list">' +
       info("الموبايل", c.phone ? '<span dir="ltr">' + esc(c.phone) + "</span>" : "—") +
       info("النوع / السن", (c.gender === "f" ? "أنثى" : "ذكر") + " · " + (c.age ? esc(c.age) + " سنة" : "—")) +
       info("الطول", fmt(c.height_cm) + " سم") +
       info("الوسط / الصدر", fmt(c.start_waist, 1) + " / " + fmt(c.start_chest, 1)) +
       info("الدراع / الهيب", fmt(c.start_arm, 1) + " / " + fmt(c.start_hips, 1)) +
       info("نسبة الدهون", c.start_fat ? fmt(c.start_fat, 1) + "%" : "—") +
-      "</dl>" + (c.private_notes ? '<div class="tl-note coach" style="margin-top:1rem">🔒 ' + esc(c.private_notes) + "</div>" : "") + "</div>" +
+      "</dl>" + (c.private_notes ? '<div class="tl-note coach" style="margin-top:1rem">' + esc(c.private_notes) + "</div>" : "") + "</div>" +
 
-      '<div class="panel"><h3>⚠️ منطقة الخطر</h3><button class="btn btn-danger btn-sm" id="delC">حذف العميل وكل متابعاته</button></div>' +
+      '<div class="panel"><h3>منطقة الخطر</h3><button class="btn btn-danger btn-sm" id="delC">حذف العميل وكل متابعاته</button></div>' +
       "</div></div>";
     $("detail").innerHTML = html;
     renderTab(c, ci);
@@ -178,8 +178,8 @@
       navigator.clipboard.writeText(url).then(function () { ui.toast("اللينك اتنسخ ✓"); }, function () { prompt("انسخ اللينك:", url); });
     };
     $("sendWa").onclick = function () {
-      var msg = "أهلًا " + c.name.split(" ")[0] + " 💪\nدي صفحة المتابعة بتاعتك مع كوتش " + (CFG.coachName || "") +
-        "، فيها خطة التمرين والأكل وجراف تقدمك:\n" + url + "\n\nالكود بتاعك: " + c.code + "\nكل أسبوع سجّل وزنك وقياساتك من الصفحة 🔥";
+      var msg = "أهلًا " + c.name.split(" ")[0] + "،\nدي صفحة المتابعة بتاعتك مع كوتش " + (CFG.coachName || "") +
+        "، فيها خطة التمرين والأكل وجراف تقدمك:\n" + url + "\n\nالكود بتاعك: " + c.code + "\nكل أسبوع سجّل وزنك وقياساتك من الصفحة ";
       window.open(ui.wa(msg, c.phone || ""), "_blank", "noopener");
     };
   }
@@ -187,15 +187,15 @@
 
   function renderTab(c, ci) {
     var body = $("tabBody"), t = state.tab;
-    if (t === "training") { body.innerHTML = "<h3>🏋️ خطة التمرين</h3>" + ui.trainingHTML(c.training_plan); return; }
-    if (t === "nutrition") { body.innerHTML = "<h3>🥗 النظام الغذائي</h3>" + ui.mealsHTML(c); return; }
+    if (t === "training") { body.innerHTML = "<h3>خطة التمرين</h3>" + ui.trainingHTML(c.training_plan); return; }
+    if (t === "nutrition") { body.innerHTML = "<h3>النظام الغذائي</h3>" + ui.mealsHTML(c); return; }
     if (t === "checkins") { body.innerHTML = checkinsTable(ci); bindTable(c, ci); return; }
     var fields = [["weight", "الوزن"], ["waist", "الوسط"], ["chest", "الصدر"], ["arm", "الدراع"], ["body_fat", "الدهون %"]];
-    body.innerHTML = '<h3><span>📈 جراف التقدم</span><span class="chips" id="chartSw">' + fields.map(function (f) {
+    body.innerHTML = '<h3><span>جراف التقدم</span><span class="chips" id="chartSw">' + fields.map(function (f) {
       return '<button class="chip' + (state.chartField === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>";
     }).join("") + "</span></h3>" +
       ui.chartSVG(c, ci, state.chartField) +
-      '<h3 style="margin-top:1.4rem">🕒 آخر المتابعات</h3>' + timeline(ci.slice(-3).reverse());
+      '<h3 style="margin-top:1.4rem">آخر المتابعات</h3>' + timeline(ci.slice(-3).reverse());
     $("chartSw").addEventListener("click", function (e) {
       var b = e.target.closest(".chip"); if (!b) return;
       state.chartField = b.getAttribute("data-f"); renderTab(c, ci);
@@ -205,22 +205,22 @@
     if (!list.length) return '<p class="empty">لسه مفيش متابعات.</p>';
     return '<div class="timeline">' + list.map(function (x) {
       return '<div class="tl-item"><div class="tl-wk"><small>أسبوع</small><b>' + esc(x.week_no) + "</b></div><div class=\"tl-body\"><div class=\"row\">" +
-        "<span>⚖️ <b>" + fmt(x.weight, 1) + "</b> كجم</span><span>📏 وسط <b>" + fmt(x.waist, 1) + "</b></span><span>🏋️ <b>" + fmt(x.workouts) + "</b> أيام</span><span>🥗 <b>" + fmt(x.adherence) + "</b>/10</span><span>⚡ <b>" + fmt(x.energy) + "</b>/10</span><span>📅 " + ui.fmtDate(x.date) + "</span></div>" +
-        (x.client_note ? '<div class="tl-note client">🗣 ' + esc(x.client_note) + "</div>" : "") +
-        (x.coach_note ? '<div class="tl-note coach">💬 ' + esc(x.coach_note) + "</div>" : "") + "</div></div>";
+        "<span>الوزن <b>" + fmt(x.weight, 1) + "</b> كجم</span><span>الوسط <b>" + fmt(x.waist, 1) + "</b></span><span>تمرين <b>" + fmt(x.workouts) + "</b> أيام</span><span>الأكل <b>" + fmt(x.adherence) + "</b>/10</span><span>الطاقة <b>" + fmt(x.energy) + "</b>/10</span><span>" + ui.fmtDate(x.date) + "</span></div>" +
+        (x.client_note ? '<div class="tl-note client"><span class="who">العميل</span>' + esc(x.client_note) + "</div>" : "") +
+        (x.coach_note ? '<div class="tl-note coach"><span class="who">الكوتش</span>' + esc(x.coach_note) + "</div>" : "") + "</div></div>";
     }).join("") + "</div>";
   }
   function checkinsTable(ci) {
-    if (!ci.length) return '<h3>📋 المتابعات</h3><p class="empty">لسه مفيش متابعات. العميل يقدر يسجّل من صفحته، أو دوس «➕ متابعة الأسبوع».</p>';
+    if (!ci.length) return '<h3>المتابعات</h3><p class="empty">لسه مفيش متابعات. العميل يقدر يسجّل من صفحته، أو دوس «متابعة الأسبوع».</p>';
     var prev = null;
     var rows = ci.map(function (x) {
       var d = (prev !== null && num(x.weight) !== null) ? num(x.weight) - prev : null;
       if (num(x.weight) !== null) prev = num(x.weight);
       return "<tr><td><b>" + esc(x.week_no) + "</b></td><td>" + ui.fmtDate(x.date) + "</td><td><b>" + fmt(x.weight, 1) + "</b></td><td class=\"" + (d === null ? "" : d <= 0 ? "down" : "upc") + "\">" + ui.signed(d) + "</td><td>" + fmt(x.waist, 1) + "</td><td>" + fmt(x.workouts) + "</td><td>" + fmt(x.adherence) + "</td><td>" + fmt(x.energy) + "</td>" +
-        '<td class="note">' + (x.client_note ? "🗣 " + esc(x.client_note) : "") + (x.coach_note ? "<br>💬 " + esc(x.coach_note) : "") + "</td>" +
-        '<td><button class="icon-btn" data-edit="' + esc(x.week_no) + '" title="تعديل">✏️</button></td></tr>';
+        '<td class="note">' + (x.client_note ? "العميل: " + esc(x.client_note) : "") + (x.coach_note ? (x.client_note ? "<br>" : "") + "الكوتش: " + esc(x.coach_note) : "") + "</td>" +
+        '<td><button class="icon-btn" data-edit="' + esc(x.week_no) + '" title="تعديل">تعديل</button></td></tr>';
     }).reverse().join("");
-    return '<h3>📋 كل المتابعات</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>أسبوع</th><th>التاريخ</th><th>الوزن</th><th>الفرق</th><th>الوسط</th><th>تمرين</th><th>أكل</th><th>طاقة</th><th>ملاحظات</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+    return '<h3>كل المتابعات</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>أسبوع</th><th>التاريخ</th><th>الوزن</th><th>الفرق</th><th>الوسط</th><th>تمرين</th><th>أكل</th><th>طاقة</th><th>ملاحظات</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>";
   }
   function bindTable(c, ci) {
     $("tabBody").querySelectorAll("[data-edit]").forEach(function (b) {
@@ -289,7 +289,7 @@
     var c = editing ? Object.assign({}, editing, data) : data;
     var btn = this.querySelector("[type=submit]"); btn.disabled = true;
     store.saveClient(c).then(function (saved) {
-      closeModal("clientModal"); ui.toast(editing ? "اتحفظ ✓" : "العميل اتضاف 🔥 ابعتله صفحته");
+      closeModal("clientModal"); ui.toast(editing ? "اتحفظ ✓" : "العميل اتضاف. ابعتله صفحته.");
       return load().then(function () {
         if (location.hash === "#/c/" + encodeURIComponent(saved.id)) route(); else location.hash = "#/c/" + encodeURIComponent(saved.id);
       });
