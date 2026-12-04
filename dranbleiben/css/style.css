@@ -679,3 +679,34 @@ section { position: relative; }
   .cal-start { font-size: .6rem; padding: 4px 2px; box-shadow: 2px 2px 0 var(--gold); }
   .cal-quote blockquote { font-size: 1.2rem; }
 }
+
+/* ---- clients directory ---- */
+.clients-page { max-width: 1120px; margin: 0 auto; padding: 48px 20px 80px; }
+.clients-head { text-align: center; max-width: 680px; margin: 0 auto 34px; }
+.clients-head h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 14px 0 8px; }
+.clients-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.client-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; background: var(--card, #fff); border: 1px solid var(--line); box-shadow: var(--shadow-sm); color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.client-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--forest); }
+.cc-top { display: flex; align-items: center; justify-content: space-between; }
+.cc-emoji { width: 54px; height: 54px; display: grid; place-items: center; font-size: 1.9rem; border-radius: 14px; background: var(--paper-2); border: 1px solid var(--line); }
+.cc-status { font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--paper-2); color: var(--muted); }
+.cc-status.live { background: var(--mint-soft); color: var(--forest); }
+.cc-status.live::before { content: "● "; color: var(--green); }
+.client-card.is-demo .cc-status { background: var(--gold-soft); color: var(--ink); }
+.cc-name { margin: 4px 0 0; font-size: 1.35rem; }
+.cc-level { align-self: flex-start; font-family: "Readex Pro", sans-serif; font-weight: 700; font-size: .85rem; padding: 2px 10px; border-radius: 8px; background: var(--forest); color: var(--gold); }
+.cc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-chips span { font-size: .8rem; padding: 3px 9px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink-2); }
+.cc-goal { margin: 0; font-size: .9rem; color: var(--muted); line-height: 1.7; }
+.cc-phase { display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: var(--mint-soft); }
+.cc-phase span { font-size: .72rem; color: var(--muted); }
+.cc-open { margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--forest); font-size: .92rem; }
+.tracker-clients { margin-top: 64px; }
+.tracker-clients-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.tracker-clients-head h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 10px 0 4px; }
+.tracker-clients-head p { margin: 0; color: var(--muted); }
+/* calendar on the green mat */
+#calendar.mat .cal-quote blockquote { color: #fff; }
+#calendar.mat .cal-quote figcaption { color: rgba(244,239,225,.75); }
+#calendar.mat .eyebrow { background: #fff; color: var(--forest); border-color: #fff; }
+#calendar.mat .cal { box-shadow: 0 30px 60px rgba(0,0,0,.35); }

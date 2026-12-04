@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>العملاء — Dranbleiben</title>
+  <meta name="theme-color" content="#0b3a2c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="data/config.js"></script>
+  <script src="data/clients.js"></script>
+</head>
+<body class="app">
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html" aria-label="الرئيسية">
+      <svg class="logo-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#f2c14e"/><path d="M1 12h32M1 22h32M12 1v32M22 1v32" stroke="#0b3a2c" stroke-opacity=".14" stroke-width="1"/><path d="M9.5 17.5l5 5 10-11" fill="none" stroke="#0b3a2c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-brand>Dranbleiben</span>
+    </a>
+    <div class="nav-actions">
+      <a class="btn btn-sm" href="index.html#tracker">→ الرئيسية</a>
+    </div>
+  </div>
+</header>
+
+<main class="page clients-page">
+  <div class="clients-head">
+    <span class="eyebrow">👥 Dranbleiben · Klienten</span>
+    <h1>صفحات العملاء</h1>
+    <p class="lead">كل عميل ليه بروفايل خاص بيه: بياناته، خطته، وتراكر أسبوعه. دوس على اسمك وادخل صفحتك.</p>
+  </div>
+  <div id="clientsGrid" class="clients-grid"></div>
+</main>
+
+<script src="js/core.js"></script>
+<script>window.DB.applyConfig();</script>
+<script src="js/clients-dir.js"></script>
+</body>
+</html>

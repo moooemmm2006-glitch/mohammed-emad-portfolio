@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="data/config.js"></script>
+  <script src="data/clients.js"></script>
 </head>
 <body>
 
@@ -324,7 +325,7 @@
 </section>
 
 <!-- ============================== CALENDAR ============================== -->
-<section class="section" id="calendar">
+<section class="section mat" id="calendar">
   <div class="wrap">
     <div class="section-head reveal">
       <figure class="cal-quote">
@@ -377,6 +378,17 @@
         <div id="demoTasks"></div>
       </div>
     </div>
+  </div>
+  <div class="wrap tracker-clients reveal">
+    <div class="tracker-clients-head">
+      <div>
+        <span class="eyebrow">👥 صفحات العملاء</span>
+        <h3>كل عميل ليه بروفايل خاص بيه.</h3>
+        <p>بياناته، خطته الكاملة، وتراكر أسبوعه — في صفحة واحدة. دوس على اسمك وادخل.</p>
+      </div>
+      <a class="btn" href="clients.html">كل العملاء ←</a>
+    </div>
+    <div id="clientsGrid" class="clients-grid"></div>
   </div>
 </section>
 
@@ -529,5 +541,6 @@
 <script src="js/home.js"></script>
 <script src="js/chart3d.js"></script>
 <script src="js/calendar.js"></script>
+<script src="js/clients-dir.js"></script>
 </body>
 </html>
