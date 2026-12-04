@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>صفحة المتابعة | Coach Fathy Khaled</title>
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app">
+  <div class="demo-bar hide" id="demoBar">وضع تجريبي: دي صفحة عميل للتجربة.</div>
+  <header class="nav">
+    <div class="wrap">
+      <a href="index.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.8 13.2h6.1L9.8 22l9.4-12h-6.3L13.5 2z" fill="currentColor"/></svg></span><span class="brand">Coach Fathy Khaled<small>MY PROGRESS</small></span></a>
+      <div class="nav-cta">
+        <a class="btn btn-tint btn-sm" data-wa="أهلًا كوتش عندي سؤال: ">كلّم الكوتش</a>
+        <button class="btn btn-ghost btn-sm hide" id="outBtn">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="codeView" class="login hide">
+    <form class="login-box" id="codeForm">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.8 13.2h6.1L9.8 22l9.4-12h-6.3L13.5 2z" fill="currentColor"/></svg></span>
+      <h1>صفحة المتابعة</h1>
+      <p>اكتب الكود اللي الكوتش بعتهولك.</p>
+      <input id="codeInput" placeholder="XXXXXXXX" maxlength="12" autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:3px;text-transform:uppercase;font-weight:800">
+      <div class="err" id="codeErr"></div>
+      <button class="btn btn-primary" type="submit">دخول</button>
+    </form>
+  </main>
+
+  <main id="portalView" class="app-main hide">
+    <div class="wrap" id="portal"></div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/client.js"></script>
+</body>
+</html>
