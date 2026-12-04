@@ -44,7 +44,7 @@
   var CUR = currentWeekIndex();
   var sel = Math.min(Math.max(parseInt(params.get("w"), 10) || CUR, 0), Math.max(weeks.length - 1, 0));
   if (params.get("w") === "0") sel = 0;
-  var tab = (location.hash || "#week").slice(1);
+  var tab = (location.hash || (weeks.length ? "#week" : "#plan")).slice(1);
   if (["week", "review", "month", "plan"].indexOf(tab) === -1) tab = "week";
 
   /* ---------------- state ---------------- */
@@ -140,6 +140,9 @@
     var ws = w ? weekStats(w) : { pct: 0 };
     var props = [
       ["🎯", "الهدف", C.goal],
+      ["🎂", "السن", C.age ? esc(String(C.age)) + (/^\d+$/.test(String(C.age)) ? " سنة" : "") : ""],
+      ["📍", "المدينة", esc(C.city || "")],
+      ["💼", "الشغل / الدراسة", esc(C.job || "")],
       ["📊", "المستوى", C.level && C.target ? '<span dir="ltr">' + esc(C.level) + " → " + esc(C.target) + "</span>" : esc(C.level || "")],
       ["📝", "الامتحان", esc(C.exam || "")],
       ["⏰", "وقت المذاكرة", esc(C.dailyTime || "")],
@@ -183,7 +186,8 @@
   function renderTab() {
     var body = document.getElementById("tabBody");
     if (!weeks.length && tab !== "plan") {
-      body.innerHTML = '<div class="empty-state">🕐 محمد لسه بيجهّز خطة أسبوعك الأول. هتظهر هنا قريب!</div>';
+      body.innerHTML = '<div class="empty-state">🕐 محمد لسه بيجهّز خطة أسبوعك الأول. هتظهر هنا قريب!<br><button type="button" class="btn btn-sm" style="margin-top:14px" id="goPlan">🎯 شوف خطتك الكاملة</button></div>';
+      document.getElementById("goPlan").addEventListener("click", function () { tab = "plan"; history.replaceState(null, "", location.search + "#plan"); render(); });
       return;
     }
     if (tab === "week") renderWeek(body);
@@ -366,11 +370,47 @@
   }
 
   /* ---- plan tab ---- */
+  function weekNumber() {
+    if (C.demo) return (C.demoCurrentWeek || 0) + 1;
+    var st = D.parseDate(C.startDate);
+    if (!st) return 0;
+    return Math.floor((D.startOfWeek(TODAY) - D.startOfWeek(st)) / (7 * 864e5)) + 1;
+  }
+  function renderAbout() {
+    var extra = (C.about || []).filter(function (x) { return x && x.v; });
+    if (!C.why && !C.story && !extra.length) return "";
+    return '<div class="card card-pad about-client"><h3>👤 عنك</h3>' +
+      (C.story ? '<p class="about-story">' + esc(C.story) + "</p>" : "") +
+      (C.why ? '<div class="why-box"><span>🔥 ليه الألماني؟</span><p>' + esc(C.why) + "</p></div>" : "") +
+      (extra.length ? '<dl class="about-list">' + extra.map(function (x) { return "<div><dt>" + esc(x.k || "") + "</dt><dd>" + esc(x.v) + "</dd></div>"; }).join("") + "</dl>" : "") +
+      "</div>";
+  }
+  function renderRoadmap() {
+    var P = C.plan;
+    if (!P || !(P.phases || []).length) return "";
+    var wn = weekNumber();
+    return '<div class="card card-pad roadmap"><div class="roadmap-head"><h3>🧭 ' + esc(P.title || "خطتك") + "</h3>" +
+      (wn > 0 ? '<span class="now-pill">إنت في الأسبوع ' + wn + "</span>" : (D.parseDate(C.startDate) ? '<span class="now-pill">بنبدأ ' + esc(D.fmtDay(D.parseDate(C.startDate))) + "</span>" : "")) + "</div>" +
+      (P.summary ? '<p class="muted">' + esc(P.summary) + "</p>" : "") +
+      '<ol class="phases">' + P.phases.map(function (ph, i) {
+        var st = ph.status;
+        if (!st && ph.from && ph.to && wn) st = wn > ph.to ? "done" : (wn >= ph.from ? "now" : "next");
+        st = st || "next";
+        var lbl = { done: "✓ خلصت", now: "● دلوقتي", next: "جاية" }[st] || "";
+        return '<li class="phase ' + st + '"><span class="phase-dot">' + (st === "done" ? "✓" : i + 1) + "</span>" +
+          '<div class="phase-body"><div class="phase-top"><b>' + esc(ph.title || "") + "</b>" +
+          (ph.from && ph.to ? '<span class="phase-when">الأسابيع ' + ph.from + "–" + ph.to + "</span>" : (ph.when ? '<span class="phase-when">' + esc(ph.when) + "</span>" : "")) +
+          '<span class="phase-st">' + lbl + "</span></div>" +
+          (ph.goal ? '<p class="phase-goal">🎯 ' + esc(ph.goal) + "</p>" : "") +
+          ((ph.items || []).length ? '<ul class="plain-list">' + ph.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
+          "</div></li>";
+      }).join("") + "</ol></div>";
+  }
   function renderPlan(body) {
-    var html = '<div class="plan-grid">';
-    html += '<div class="card card-pad"><h3>🧱 الحاجات اللي بتوقّفك</h3><p class="muted" style="font-size:.9rem">ودي اللي الخطة معمولة عشان تحلّها.</p><ul class="plain-list">' +
+    var html = renderAbout() + renderRoadmap() + '<div class="plan-grid">';
+    if ((C.blockers || []).length) html += '<div class="card card-pad"><h3>🧱 الحاجات اللي بتوقّفك</h3><p class="muted" style="font-size:.9rem">ودي اللي الخطة معمولة عشان تحلّها.</p><ul class="plain-list">' +
       (C.blockers || []).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></div>";
-    html += '<div class="card card-pad"><h3>📚 مصادرك</h3><p class="muted" style="font-size:.9rem">دي بس. مفيش مصادر تانية لحد ما نتفق 🙂</p><ul class="res-list">' +
+    if ((C.resources || []).length) html += '<div class="card card-pad"><h3>📚 مصادرك</h3><p class="muted" style="font-size:.9rem">دي بس. مفيش مصادر تانية لحد ما نتفق 🙂</p><ul class="res-list">' +
       (C.resources || []).map(function (r) {
         var title = r.url ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + " ↗</a>" : esc(r.title);
         return '<li><span class="chip">' + esc(r.type || "مصدر") + '</span><span dir="auto">' + title + "</span></li>";

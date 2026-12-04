@@ -149,3 +149,32 @@ select.f-in { appearance: auto; }
 .hint { font-size: .85rem; color: var(--muted); margin-top: 6px; }
 .coach-preview { max-height: 640px; overflow: auto; }
 @media (max-width: 900px) { .coach-grid, .f-row { grid-template-columns: 1fr; } }
+
+/* ---- client profile + roadmap ---- */
+.about-client, .roadmap { margin-bottom: 18px; }
+.about-story { line-height: 1.9; margin: 6px 0 12px; }
+.why-box { background: var(--gold-soft); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+.why-box span { font-weight: 700; font-size: .9rem; }
+.why-box p { margin: 4px 0 0; }
+.about-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 0; }
+.about-list div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.about-list dt { font-size: .8rem; color: var(--muted); }
+.about-list dd { margin: 2px 0 0; font-weight: 600; }
+.roadmap-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.phases { list-style: none; padding: 0; margin: 16px 0 0; position: relative; }
+.phase { display: flex; gap: 14px; position: relative; padding-bottom: 18px; }
+.phase:not(:last-child)::before { content: ""; position: absolute; top: 34px; bottom: 0; right: 15px; width: 2px; background: var(--line); }
+.phase.done:not(:last-child)::before { background: var(--green); }
+.phase-dot { flex: 0 0 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--paper-2); border: 2px solid var(--line); color: var(--muted); z-index: 1; }
+.phase.done .phase-dot { background: var(--green); border-color: var(--green); color: #fff; }
+.phase.now .phase-dot { background: var(--forest); border-color: var(--gold); color: var(--gold); box-shadow: 0 0 0 4px var(--gold-soft); }
+.phase-body { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.phase.now .phase-body { border-color: var(--forest); background: var(--mint-soft); }
+.phase.done .phase-body { opacity: .75; }
+.phase-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.phase-when { font-size: .8rem; color: var(--muted); }
+.phase-st { margin-inline-start: auto; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.phase.now .phase-st { color: var(--forest); }
+.phase.done .phase-st { color: var(--green); }
+.phase-goal { margin: 6px 0 4px; font-size: .92rem; }
+.phase .plain-list { margin-top: 6px; }
