@@ -821,27 +821,31 @@ section { position: relative; }
 /* 30-minute system video section */
 .v30-grid { grid-template-columns: 1.2fr .8fr; align-items: center; }
 #video30 .lead b { color: var(--forest); }
-.v30-steps { list-style: none; margin: 22px 0; padding: 0; display: grid; gap: 12px; }
-.v30-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #fff; color: var(--ink); border: 2px solid #0c0d0c; box-shadow: 4px 4px 0 var(--gold); }
-.v30-steps .k { flex: 0 0 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; background: var(--forest); }
-.v30-steps b { font-family: var(--font-head); color: var(--ink); }
-.v30-steps p { margin: 2px 0 0; font-size: .92rem; color: var(--muted) !important; }
-.v30-promise { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 18px; background: var(--gold); color: #0c0d0c; border: 2px solid #0c0d0c; box-shadow: 5px 5px 0 #0c0d0c; }
-.v30-promise p { margin: 0; color: #0c0d0c !important; font-size: 1.02rem; line-height: 1.7; }
-.v30-promise mark { background: #0c0d0c; color: var(--gold); padding: 0 6px; border-radius: 4px; }
+.mindmap { display: flex; flex-direction: column; margin-top: 26px; }
+.mm-node { position: relative; width: 74%; display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 20px; background: #fff; color: var(--ink); border: 2px solid #0c0d0c; box-shadow: 5px 5px 0 var(--forest); }
+.mm-node:nth-of-type(2) { align-self: flex-end; box-shadow: -5px 5px 0 var(--gold); }
+.mm-node b { font-family: var(--font-head); color: var(--ink); font-size: 1.05rem; }
+.mm-node p { margin: 3px 0 0; font-size: .92rem; color: var(--muted) !important; }
+.mm-ic { flex: 0 0 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 1.35rem; background: var(--forest); box-shadow: 0 0 0 5px var(--gold-soft); }
+.mm-n { position: absolute; top: -13px; inset-inline-start: 18px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 800 .8rem var(--font-head); background: var(--gold); color: #0c0d0c; border: 2px solid #0c0d0c; }
+.mm-link { width: 46%; height: 64px; margin: 2px 0; overflow: visible; align-self: center; }
+.mm-link.flip { transform: scaleX(-1); }
+.mm-link path { fill: none; stroke: var(--forest); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.mm-link path:first-child { stroke-dasharray: 7 7; animation: mmFlow 1.2s linear infinite; }
+@keyframes mmFlow { to { stroke-dashoffset: -14; } }
+.mm-result { width: 100%; background: var(--gold); border-width: 3px; box-shadow: 6px 6px 0 #0c0d0c; padding: 18px 20px; }
+.mm-result p { color: #0c0d0c !important; font-size: 1rem; }
+.mm-result mark { background: #0c0d0c; color: var(--gold); padding: 0 6px; border-radius: 4px; }
 .v30-days { flex: 0 0 auto; width: 74px; height: 74px; border-radius: 18px; background: var(--forest); color: var(--gold); display: grid; place-items: center; align-content: center; line-height: 1; font-family: var(--font-head); }
-.v30-days b { font-size: 2rem; } .v30-days small { font-size: .8rem; color: #fff; margin-top: 2px; }
+.mm-node .v30-days b, .v30-days b { font-size: 2rem; color: var(--gold); } .v30-days small { font-size: .8rem; color: #fff; margin-top: 2px; }
 .v30-card { transform: rotate(1.5deg); box-shadow: -8px 8px 0 var(--gold); }
 .v30-card:hover { box-shadow: -12px 12px 0 #fff; }
-.v30-card img { aspect-ratio: 16 / 9; position: relative; z-index: 1; }
+.v30-card img { aspect-ratio: 1376 / 768; }
 .v30-card .play, .v30-card .video-tag { z-index: 2; }
-.v30-fallback { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; background: linear-gradient(135deg, var(--forest-3), var(--forest)); color: #fff; font: 700 1.4rem var(--font-head); }
-.v30-fallback b { font-size: 4rem; color: var(--gold); line-height: 1; }
-.v30-card:has(img) { aspect-ratio: auto; }
-.v30-card:not(:has(img)) { aspect-ratio: 16 / 9; }
 .v30-badge { font-family: var(--font-head); font-weight: 700; padding: 8px 16px; border-radius: 999px; background: #0c0d0c; color: var(--gold); border: 2px solid var(--gold); }
 @media (max-width: 860px) {
   .v30-grid { grid-template-columns: 1fr; }
   .v30-grid .about-media { order: -1; }
+  .mm-node { width: 90%; }
 }
-@media (prefers-reduced-motion: reduce) { .nv-arrow { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nv-arrow, .mm-link path { animation: none; } }
