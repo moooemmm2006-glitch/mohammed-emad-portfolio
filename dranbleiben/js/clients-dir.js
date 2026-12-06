@@ -28,7 +28,7 @@
   ids.sort(function (a, b) { return (all[a].demo ? 1 : 0) - (all[b].demo ? 1 : 0); });
 
   var count = document.getElementById("clientsCount");
-  if (count) count.textContent = ids.length === 1 ? "عميل واحد" : ids.length + " عملاء";
+  if (count) count.textContent = window.CLIENTS_ACTIVE ? String(window.CLIENTS_ACTIVE) : (ids.length === 1 ? "عميل واحد" : ids.length + " عملاء");
   grid.innerHTML = ids.map(function (id) {
     var c = all[id], wn = weekNo(c), ph = phase(c, wn);
     var st = D.parseDate(c.startDate);
