@@ -8,6 +8,13 @@
 
   const caseUrl = (slug) => 'project.html?p=' + encodeURIComponent(slug);
 
+  function renderTicker() {
+    const el = $('ticker');
+    if (!el) return;
+    const items = t('hero.ticker').map((w) => `<span>${esc(w)}</span><i>✦</i>`).join('');
+    el.innerHTML = `<div>${items}</div><div>${items}</div>`; // two copies for a seamless loop
+  }
+
   function renderPillars() {
     $('pillars').innerHTML = t('hero.pillars').map((p) => `
       <li class="pillar"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></li>`).join('');
@@ -171,6 +178,7 @@
 
 
   window.App.onLang(() => {
+    renderTicker();
     renderPillars();
     renderWork();
     renderWhy();

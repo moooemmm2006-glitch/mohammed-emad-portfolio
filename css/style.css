@@ -1794,3 +1794,90 @@ html[lang="ar"] .hero__inner--split .hero__title { font-size: clamp(2.3rem, 4.6v
   .hero__photo { width: min(70vw, 300px); }
   .hero { padding-top: calc(var(--nav-h) + 40px); }
 }
+
+/* =========================================================================
+   Version 2 touches
+   ========================================================================= */
+/* greeting above the headline */
+.hero__hello {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 500;
+  color: var(--fg-2);
+  margin-bottom: 10px;
+}
+.wave { display: inline-block; transform-origin: 70% 80%; animation: wave 2.6s ease-in-out 1s 2; }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
+
+/* hand-drawn underline that draws itself under the highlighted words */
+.hero__title .hl {
+  padding-bottom: .18em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M3 12 C 60 4, 120 4, 170 9 S 260 15, 297 6' fill='none' stroke='%23F2C14E' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+  background-position: left bottom;
+  background-size: 0% .32em;
+  animation: underline-draw 1s var(--ease) .7s forwards;
+}
+[dir="rtl"] .hero__title .hl { background-position: right bottom; }
+@keyframes underline-draw { to { background-size: 100% .32em; } }
+
+/* numbered pillars */
+.pillars { counter-reset: pillar; }
+.pillar h3::before {
+  counter-increment: pillar;
+  content: "0" counter(pillar);
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  color: var(--sun);
+  letter-spacing: .08em;
+}
+
+/* slow yellow ticker band */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  background: var(--sun);
+  color: #0D1730;
+  padding-block: 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.ticker__track { display: flex; width: max-content; animation: ticker 48s linear infinite; }
+[dir="rtl"] .ticker__track { animation-name: ticker-rtl; }
+.ticker__track > div { display: flex; align-items: center; flex: none; }
+.ticker span { padding-inline: 22px; font-family: var(--font-display); font-size: 18px; font-weight: 600; white-space: nowrap; }
+.ticker i { font-style: normal; font-size: 14px; opacity: .55; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes ticker-rtl { to { transform: translateX(50%); } }
+
+/* cream sections float like rounded slides on the navy page */
+.theme-light {
+  margin-inline: clamp(8px, 1.2vw, 16px);
+  border-radius: clamp(24px, 3vw, 40px);
+}
+.ticker + .theme-light { margin-top: clamp(8px, 1.2vw, 16px); }
+.theme-light + .section:not(.theme-light), .section:not(.theme-light) + .theme-light { margin-top: 0; }
+
+/* soft pastel tiles behind the icons, rotating through four tints */
+.service__icon, .why-card__icon { border-color: transparent !important; }
+:is(.service, .why-card):nth-child(4n+1) :is(.service__icon, .why-card__icon) { background: #FCEBB8; color: #7A5600; }
+:is(.service, .why-card):nth-child(4n+2) :is(.service__icon, .why-card__icon) { background: #DCE6FF; color: #1F44C9; }
+:is(.service, .why-card):nth-child(4n+3) :is(.service__icon, .why-card__icon) { background: #D6F1E3; color: #146B42; }
+:is(.service, .why-card):nth-child(4n+4) :is(.service__icon, .why-card__icon) { background: #E7E1FF; color: #4F37C4; }
+.service--ask .service__icon { background: var(--cobalt) !important; color: #fff !important; }
+
+/* cards on cream: lift a little on hover */
+.theme-light :is(.why-card, .service, .consult-point) { transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
+.theme-light :is(.why-card, .service):hover { transform: translateY(-4px); box-shadow: 0 18px 40px -22px rgba(13, 23, 48, .35); }
+
+/* testimonial quote mark in gold */
+.review__mark { fill: var(--sun); }
+.theme-light .review__mark { fill: #D9A521; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track { animation: none; }
+  .hero__title .hl { background-size: 100% .32em; animation: none; }
+}
+/* white cards on cream read cleaner than tinted ones */
+.theme-light :is(.why-card, .service:not(.service--ask), .review, .auto-card:not(.auto-card--ask), .flow__step) { background: #FFFFFF; }
