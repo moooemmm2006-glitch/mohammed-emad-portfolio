@@ -116,6 +116,8 @@
       '<label class="f">الدراع (سم)<input name="arm" type="number" step="0.1" value="' + esc(v.arm == null ? "" : v.arm) + '"></label>' +
       '<label class="f">الهيب (سم)<input name="hips" type="number" step="0.1" value="' + esc(v.hips == null ? "" : v.hips) + '"></label>' +
       '<label class="f">نسبة الدهون %<input name="body_fat" type="number" step="0.1" value="' + esc(v.body_fat == null ? "" : v.body_fat) + '"></label>' +
+      '<label class="f">الكتلة العضلية (كجم)<input name="muscle" type="number" step="0.1" value="' + esc(v.muscle == null ? "" : v.muscle) + '"></label>' +
+      '<label class="f">الدهون الحشوية<input name="visceral" type="number" step="1" min="1" max="30" value="' + esc(v.visceral == null ? "" : v.visceral) + '"></label>' +
       "</div></details>" +
       '<div class="fgrid" style="margin-top:.9rem">' + rng("adherence", "التزامك بالأكل", v.adherence || 8, 10) + rng("energy", "طاقتك", v.energy || 7, 10) + "</div>" +
       '<label class="f" style="margin-top:.9rem">عايز تقول حاجة للكوتش؟<textarea name="client_note" rows="2" placeholder="الأسبوع كان عامل إزاي؟ في حاجة صعبة؟">' + esc(v.client_note || "") + "</textarea></label>" +

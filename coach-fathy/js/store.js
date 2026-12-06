@@ -150,9 +150,9 @@ window.FK = window.FK || {};
     });
   }
   var CLIENT_COLS = ["id", "code", "name", "phone", "gender", "age", "height_cm", "start_date", "months", "goal",
-    "start_weight", "target_weight", "start_waist", "start_chest", "start_arm", "start_hips", "start_fat",
+    "start_weight", "target_weight", "start_waist", "start_chest", "start_arm", "start_hips", "start_fat", "start_muscle", "start_visceral",
     "activity", "status", "training_plan", "meals_plan", "tips", "calories", "protein", "carbs", "fats", "private_notes"];
-  var CI_COLS = ["id", "client_id", "week_no", "date", "weight", "waist", "chest", "arm", "hips", "body_fat",
+  var CI_COLS = ["id", "client_id", "week_no", "date", "weight", "waist", "chest", "arm", "hips", "body_fat", "muscle", "visceral",
     "workouts", "adherence", "energy", "sleep", "client_note", "coach_note", "source"];
   function pick(o, cols) { var r = {}; cols.forEach(function (k) { if (o[k] !== undefined) r[k] = o[k] === "" ? null : o[k]; }); return r; }
 
