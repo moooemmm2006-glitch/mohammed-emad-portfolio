@@ -849,3 +849,36 @@ section { position: relative; }
   .mm-node { width: 90%; }
 }
 @media (prefers-reduced-motion: reduce) { .nv-arrow, .mm-link path { animation: none; } }
+
+/* reviews: real WhatsApp screenshots in 3D phones */
+.rv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 860px; margin: 0 auto 56px; }
+.rv-stat { display: grid; justify-items: center; gap: 4px; padding: 18px 14px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); text-align: center; backdrop-filter: blur(4px); }
+.rv-stat span { font-size: 1.5rem; }
+.rv-stat b { font-family: var(--font-head); color: var(--gold); font-size: 1.15rem; }
+.rv-stat small { color: rgba(244,239,225,.7); }
+.rv-stage { display: flex; justify-content: center; align-items: flex-start; gap: 70px; perspective: 1600px; }
+.rv-item { margin: 0; width: min(100%, 340px); display: flex; flex-direction: column; align-items: center; }
+.rv-phone { display: block; width: 100%; border-radius: 34px; padding: 10px; background: linear-gradient(160deg, #2a2d2b, #0c0d0c); border: 2px solid #3a3d3b; box-shadow: 0 50px 80px -30px rgba(0,0,0,.75), 0 0 0 6px rgba(242,193,78,.0); transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .4s; transform-style: preserve-3d; text-decoration: none; }
+.rv-r .rv-phone { transform: rotateY(-14deg) rotateX(4deg); }
+.rv-l .rv-phone { transform: rotateY(14deg) rotateX(4deg); margin-top: 40px; }
+.rv-phone:hover { transform: rotateY(0) rotateX(0) translateY(-6px); box-shadow: 0 60px 90px -30px rgba(0,0,0,.8), 0 0 0 6px rgba(242,193,78,.55); }
+.rv-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 24px 24px 0 0; background: #1f2c33; color: #e9edef; }
+.rv-av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #0c0d0c; font: 800 1rem var(--font-head); }
+.rv-name { display: grid; line-height: 1.2; flex: 1; text-align: start; }
+.rv-name b { font-size: .95rem; color: #e9edef; } .rv-name small { font-size: .72rem; color: #8696a0; }
+.rv-dots { color: #8696a0; font-size: 1.2rem; }
+.rv-phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.rv-quote { position: relative; margin-top: -28px; z-index: 2; width: 92%; padding: 16px 18px 18px; border-radius: 18px; background: #fff; color: var(--ink); border: 2px solid #0c0d0c; box-shadow: 6px 6px 0 var(--gold); text-align: center; }
+.rv-l .rv-quote { box-shadow: -6px 6px 0 var(--gold); }
+.rv-quote q { display: block; font: 800 1.25rem/1.5 var(--font-head); color: var(--forest); quotes: "«" "»"; }
+.rv-tag { display: inline-block; margin-bottom: 6px; padding: 3px 12px; border-radius: 999px; background: var(--forest); color: var(--gold); font-size: .8rem; font-weight: 700; }
+.rv-note { margin: 40px 0 0; text-align: center; font-size: .9rem; color: rgba(244,239,225,.65) !important; }
+@media (max-width: 860px) {
+  .rv-stats { gap: 8px; margin-bottom: 40px; }
+  .rv-stat { padding: 12px 6px; }
+  .rv-stat b { font-size: .9rem; }
+  .rv-stat small { font-size: .72rem; }
+  .rv-stage { flex-direction: column; align-items: center; gap: 48px; }
+  .rv-r .rv-phone, .rv-l .rv-phone { transform: rotateY(0) rotateX(0); margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rv-phone { transition: none; } }
