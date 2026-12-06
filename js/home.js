@@ -96,6 +96,18 @@
     list.innerHTML = REVIEWS.map((r, i) => window.ReviewsUI.card(r, { delay: (i % 2) * 0.08 })).join('');
   }
 
+  // Sourced figures, each a share of 100 shown as a meter.
+  function renderStats() {
+    const el = $('why-stats');
+    if (!el) return;
+    el.innerHTML = t('why.stats').map((st) => `
+      <figure class="stat">
+        <span class="stat__value" dir="ltr">${esc(st.label)}</span>
+        <span class="stat__meter" role="img" aria-label="${esc(st.label)}"><i style="--v:${st.v}%"></i></span>
+        <figcaption class="stat__text">${esc(st.t)}<small>${esc(st.src)}</small></figcaption>
+      </figure>`).join('') + `<p class="stats__note">${esc(t('why.statsNote'))}</p>`;
+  }
+
   function renderWhy() {
     $('why-grid').innerHTML = t('why.items').map((w, i) => `
       <article class="why-card spot reveal" style="--d:${(i % 3) * 0.06}s">
@@ -167,7 +179,6 @@
     box.hidden = !social.length;
   }
 
-  if (!SITE.available) $('hero-status').hidden = true;
 
 
   function scrollSpy() {
@@ -205,6 +216,7 @@
   window.App.onLang(() => {
     renderPillars();
     renderWork();
+    renderStats();
     renderWhy();
     renderAuto();
     renderServices();
