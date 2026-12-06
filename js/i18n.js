@@ -4,7 +4,7 @@
    ========================================================================= */
 window.I18N = {
   ar: {
-    brand: { name: "محمد عماد", role: "Web Developer", owner: "محمد عماد" },
+    brand: { name: "Mohammed Emad", role: "Web Developer", owner: "محمد عماد" },
     meta: {
       title: "محمد عماد | Web Developer — تصميم وتطوير المواقع",
       description: "محمد عماد: مواقع وأتمتة ذكية تجلب لك العملاء وتوفّر وقتك — للشركات والمتاجر الإلكترونية والعلامات الشخصية."
@@ -12,6 +12,7 @@ window.I18N = {
     nav: {
       work: "الأعمال",
       services: "الخدمات",
+      city: "القاهرة",
       process: "طريقة العمل",
       about: "عنّي",
       contact: "تواصل",
@@ -37,8 +38,7 @@ window.I18N = {
       consultTag: "مجانًا",
       consultText: "لست مستعدًا بعد؟ ابدأ باجتماع مجاني بدون أي التزام",
       photoAlt: "محمد عماد، مطوّر مواقع",
-      card: { name: "محمد عماد", role: "Web Developer" },
-      chips: { code: "كود نظيف ومنظّم", speed: "سريع على كل الأجهزة", live: "مواقع منشورة" },
+      hello: "يلّا نشتغل سوا <span class=\"wave\">👋</span>",
       pillars: [
         { t: "تصميم وتطوير", d: "شخص واحد، ومعيار جودة واحد من الفكرة حتى الإطلاق." },
         { t: "الموبايل أولًا", d: "مصمّم للشاشة التي يستخدمها عملاؤك فعلًا." },
@@ -53,6 +53,12 @@ window.I18N = {
       live: "زيارة الموقع"
     },
     why: {
+      stats: [
+        { v: 53, label: "53%", t: "من زيارات الموبايل تُترك لو الصفحة أخذت أكثر من 3 ثوانٍ لتفتح.", src: "Google، 2016" },
+        { v: 46, label: "46%", t: "من الناس حكموا على مصداقية الموقع جزئيًا من شكل تصميمه.", src: "جامعة ستانفورد، 2002" },
+        { v: 60, label: "≈60%", t: "من زيارات المواقع حول العالم تأتي من الموبايل.", src: "StatCounter، 2024–2025" }
+      ],
+      statsNote: "أرقام من دراسات منشورة",
       eyebrow: "لماذا تحتاج موقعًا؟",
       title: "صفحة السوشيال ميديا وحدها لا تكفي.",
       lead: "الموقع هو المكان الوحيد على الإنترنت الذي تملكه بالكامل — وأول ما يبحث عنه العميل الجاد قبل أن يقرر التعامل معك.",
@@ -334,6 +340,7 @@ window.I18N = {
     nav: {
       work: "Work",
       services: "Services",
+      city: "Cairo",
       process: "Process",
       about: "About",
       contact: "Contact",
@@ -359,8 +366,7 @@ window.I18N = {
       consultTag: "Free",
       consultText: "Not ready yet? Start with a no-obligation meeting",
       photoAlt: "Mohammed Emad, web developer",
-      card: { name: "Mohammed Emad", role: "Web Developer" },
-      chips: { code: "Clean, solid code", speed: "Fast on every device", live: "Live websites" },
+      hello: "Let’s work together <span class=\"wave\">👋</span>",
       pillars: [
         { t: "Design + development", d: "One person, one standard of quality — from idea to launch." },
         { t: "Mobile-first", d: "Designed for the screen your clients actually use." },
@@ -375,6 +381,12 @@ window.I18N = {
       live: "Visit live site"
     },
     why: {
+      stats: [
+        { v: 53, label: "53%", t: "of mobile visits are abandoned if a page takes longer than 3 seconds to load.", src: "Google, 2016" },
+        { v: 46, label: "46%", t: "of people judged a site’s credibility partly on its visual design.", src: "Stanford University, 2002" },
+        { v: 60, label: "≈60%", t: "of web traffic worldwide comes from phones.", src: "StatCounter, 2024–2025" }
+      ],
+      statsNote: "Figures from published studies",
       eyebrow: "Why a website",
       title: "A social media page alone isn’t enough.",
       lead: "Your website is the one place online you fully own — and the first thing serious clients look for before deciding to work with you.",

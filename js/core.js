@@ -192,10 +192,10 @@
     return `<svg class="ic${dir}${extra ? ' ' + extra : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
   }
 
-  // Brand lockup: his photo, then "Name | Web Developer".
-  const LOGO = `<span class="brand"><img class="brand__avatar" src="/assets/hero/avatar.jpg" width="36" height="36" alt=""><span class="brand__name" data-i18n="brand.name"></span><span class="brand__sep" aria-hidden="true"></span><span class="brand__role" data-i18n="brand.role"></span></span>`;
-
   const MARK = `<svg class="mark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M4 28V4h4l8 11 8-11h4v24h-4V11l-8 11-8-11v17zM24 4h12v4H24zM24 24h12v4H24z"/><path class="logo__accent" d="M30 14h5v4h-5z"/></svg>`;
+  // Brand lockup: ME mark, then "Name | Web Developer".
+  const LOGO = `<span class="brand">${MARK}<span class="brand__name" data-i18n="brand.name"></span><span class="brand__sep" aria-hidden="true"></span><span class="brand__role" data-i18n="brand.role"></span></span>`;
+
 
   /* ---------- Browser-frame image with elegant placeholder ---------- */
   function shot(opts) {
@@ -221,10 +221,10 @@
   /* ---------- Header & footer ---------- */
   function href(hash) { return (page === 'home' ? '' : 'index.html') + '#' + hash; }
 
-  function navLinks() {
+  function navLinks(skip) {
     // Links to a dedicated page; the rest are sections of the home page.
     const pages = { consult: 'consultation', automation: 'automation', try: 'try' };
-    return ['work', 'services', 'automation', 'try', 'consult', 'about', 'contact'].map((k) => {
+    return ['work', 'services', 'automation', 'try', 'consult', 'about', 'contact'].filter((k) => k !== skip).map((k) => {
       const url = pages[k] ? pages[k] + '.html' : href(k);
       const current = pages[k] && page === pages[k] ? ' aria-current="page"' : '';
       return `<a href="${url}"${current} data-i18n="nav.${k}"></a>`;
@@ -239,8 +239,9 @@
     el.innerHTML = `
       <div class="container nav__inner">
         <a class="nav__logo" href="${page === 'home' ? '#top' : 'index.html'}" data-i18n-attr="aria-label:brand.name">${LOGO}</a>
-        <nav class="nav__links" data-i18n-attr="aria-label:nav.primary">${links}</nav>
+        <nav class="nav__links" data-i18n-attr="aria-label:nav.primary">${navLinks('consult')}</nav>
         <div class="nav__actions">
+          <span class="nav__clock" aria-hidden="true">${icon('clock')}<span data-i18n="nav.city"></span><b data-clock></b></span>
           <button class="lang-toggle" type="button" data-i18n-attr="aria-label:nav.switchLang;title:nav.switchLang"><span data-i18n="nav.langLabel"></span></button>
           <a class="btn btn--primary btn--sm nav__cta" data-wa="consult">${icon('calendar')}<span data-i18n="consult.cta"></span></a>
           <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-i18n-attr="aria-label:nav.menu"><span></span><span></span></button>
@@ -255,6 +256,16 @@
       </div>`;
 
     el.querySelector('.lang-toggle').addEventListener('click', () => setLang(lang() === 'ar' ? 'en' : 'ar'));
+
+    const clock = el.querySelector('[data-clock]');
+    const tick = () => {
+      try {
+        clock.textContent = new Intl.DateTimeFormat(lang() === 'ar' ? 'ar-EG' : 'en-US', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' }).format(new Date());
+      } catch (e) { clock.textContent = ''; }
+    };
+    tick();
+    setInterval(tick, 20000);
+    listeners.push(tick);
 
     const burger = el.querySelector('.nav__burger');
     const toggleMenu = (open) => {
