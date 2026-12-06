@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ME Web | محمد عماد — تصميم وتطوير المواقع</title>
-  <meta name="description" content="ME Web: تصميم وتطوير مواقع أنيقة وسريعة للشركات والمتاجر الإلكترونية والعلامات الشخصية.">
+  <title>محمد عماد | Web Developer — تصميم وتطوير المواقع</title>
+  <meta name="description" content="محمد عماد: تصميم وتطوير مواقع أنيقة وسريعة للشركات والمتاجر الإلكترونية والعلامات الشخصية.">
   <meta name="theme-color" content="#0B0D12">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
@@ -14,18 +14,18 @@
   <!-- Open Graph: the preview card shown on WhatsApp / Facebook / LinkedIn.
        After you publish the site, replace mohammed-emad-portfolio.vercel.app with your real address (see README). -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ME Web">
-  <meta property="og:title" content="ME Web | محمد عماد — تصميم وتطوير المواقع">
+  <meta property="og:site_name" content="محمد عماد | Web Developer">
+  <meta property="og:title" content="محمد عماد | Web Developer — تصميم وتطوير المواقع">
   <meta property="og:description" content="مواقع تكسب ثقة عملائك من أول نظرة — للشركات والمتاجر الإلكترونية والعلامات الشخصية.">
   <meta property="og:url" content="https://mohammed-emad-portfolio.vercel.app/">
   <meta property="og:image" content="https://mohammed-emad-portfolio.vercel.app/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ME Web | محمد عماد — تصميم وتطوير المواقع">
+  <meta property="og:image:alt" content="محمد عماد | Web Developer — تصميم وتطوير المواقع">
   <meta property="og:locale" content="ar_EG">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ME Web | محمد عماد — تصميم وتطوير المواقع">
+  <meta name="twitter:title" content="محمد عماد | Web Developer — تصميم وتطوير المواقع">
   <meta name="twitter:description" content="مواقع تكسب ثقة عملائك من أول نظرة — للشركات والمتاجر الإلكترونية والعلامات الشخصية.">
   <meta name="twitter:image" content="https://mohammed-emad-portfolio.vercel.app/assets/og-image.png">
 
@@ -58,8 +58,33 @@
       <div class="hero__bg" aria-hidden="true">
         <div class="hero__grid"></div>
         <div class="hero__glow"></div>
+        <div class="hero__glow hero__glow--ember"></div>
+        <div class="hero__floor"></div>
       </div>
-      <div class="container hero__inner">
+      <div class="container hero__inner hero__inner--split">
+        <div class="hero__visual reveal" style="--d:.1s">
+          <div class="h3d" data-tilt>
+            <div class="h3d__stage">
+              <span class="h3d__ring h3d__ring--a" aria-hidden="true"></span>
+              <span class="h3d__ring h3d__ring--b" aria-hidden="true"></span>
+              <figure class="h3d__card">
+                <img src="assets/hero/me.jpg" width="840" height="1130" alt="" data-i18n-attr="alt:hero.photoAlt" fetchpriority="high">
+                <figcaption class="h3d__tag">
+                  <span class="h3d__tag-dot"></span>
+                  <b data-i18n="hero.card.name"></b><span class="h3d__tag-sep"></span><span data-i18n="hero.card.role"></span>
+                </figcaption>
+              </figure>
+              <div class="h3d__chip h3d__chip--code" aria-hidden="true"><span class="h3d__glyph">&lt;/&gt;</span><span data-i18n="hero.chips.code"></span></div>
+              <div class="h3d__chip h3d__chip--speed" aria-hidden="true"><span class="h3d__meter"><i></i></span><span data-i18n="hero.chips.speed"></span></div>
+              <div class="h3d__chip h3d__chip--live" aria-hidden="true"><b id="hero-live-count">+4</b><span data-i18n="hero.chips.live"></span></div>
+              <div class="cube" aria-hidden="true">
+                <span class="cube__f cube__f--1">&lt;/&gt;</span><span class="cube__f cube__f--2">{ }</span><span class="cube__f cube__f--3">JS</span>
+                <span class="cube__f cube__f--4">UI</span><span class="cube__f cube__f--5">AI</span><span class="cube__f cube__f--6">CSS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero__copy">
         <p class="status reveal" id="hero-status"><span class="status__dot"></span><span data-i18n="hero.status"></span></p>
         <h1 class="hero__title reveal" style="--d:.06s" data-i18n="hero.title"></h1>
         <p class="hero__lead reveal" style="--d:.12s" data-i18n="hero.lead"></p>
@@ -77,6 +102,7 @@
           <span class="consult-pill__text" data-i18n="try.pillText"></span>
           <span class="consult-pill__cta"><span data-icon="sparkles"></span><span data-i18n="try.cta"></span><span data-icon="arrow"></span></span>
         </a>
+        </div>
       </div>
       <div class="container">
         <ul class="pillars reveal" style="--d:.26s" id="pillars"></ul>

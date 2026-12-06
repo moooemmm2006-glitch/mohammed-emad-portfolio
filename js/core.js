@@ -64,7 +64,7 @@
       const d = document.querySelector('meta[name="description"]');
       if (d) d.setAttribute('content', t('meta.description'));
     } else if (page === '404') {
-      document.title = '404 — ' + t('brand.name');
+      document.title = '404 — ' + t('brand.name') + ' | ' + t('brand.role');
     }
     listeners.forEach((fn) => fn(lang()));
     applyI18n();
@@ -192,8 +192,8 @@
     return `<svg class="ic${dir}${extra ? ' ' + extra : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
   }
 
-  const MARK_SVG = `<svg class="mark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M4 28V4h4l8 11 8-11h4v24h-4V11l-8 11-8-11v17zM24 4h12v4H24zM24 24h12v4H24z"/><path class="logo__accent" d="M30 14h5v4h-5z"/></svg>`;
-  const LOGO = `<span class="brand">${MARK_SVG}<span class="brand__name" data-i18n="brand.name"></span></span>`;
+  // Brand lockup: his photo, then "Name | Web Developer".
+  const LOGO = `<span class="brand"><img class="brand__avatar" src="/assets/hero/avatar.jpg" width="36" height="36" alt=""><span class="brand__name" data-i18n="brand.name"></span><span class="brand__sep" aria-hidden="true"></span><span class="brand__role" data-i18n="brand.role"></span></span>`;
 
   const MARK = `<svg class="mark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M4 28V4h4l8 11 8-11h4v24h-4V11l-8 11-8-11v17zM24 4h12v4H24zM24 24h12v4H24z"/><path class="logo__accent" d="M30 14h5v4h-5z"/></svg>`;
 
@@ -300,7 +300,7 @@
             </div>
           </div>
           <div class="footer__bottom">
-            <span class="footer__copy">© ${new Date().getFullYear()} ${esc(t('brand.name'))}. ${esc(t('footer.rights'))}<small>${esc(t('footer.owner'))}</small></span>
+            <span class="footer__copy">© ${new Date().getFullYear()} ${esc(t('brand.name'))} | ${esc(t('brand.role'))}. ${esc(t('footer.rights'))}<small>${esc(t('footer.owner'))}</small></span>
             <a href="#top" class="footer__top-link">${esc(t('footer.top'))} ${icon('arrowUp')}</a>
           </div>
         </div>`;

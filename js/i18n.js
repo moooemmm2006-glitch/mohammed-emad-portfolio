@@ -4,10 +4,10 @@
    ========================================================================= */
 window.I18N = {
   ar: {
-    brand: { name: "ME Web", owner: "محمد عماد" },
+    brand: { name: "محمد عماد", role: "Web Developer", owner: "محمد عماد" },
     meta: {
-      title: "ME Web | محمد عماد — تصميم وتطوير المواقع",
-      description: "ME Web: مواقع وأتمتة ذكية تجلب لك العملاء وتوفّر وقتك — للشركات والمتاجر الإلكترونية والعلامات الشخصية."
+      title: "محمد عماد | Web Developer — تصميم وتطوير المواقع",
+      description: "محمد عماد: مواقع وأتمتة ذكية تجلب لك العملاء وتوفّر وقتك — للشركات والمتاجر الإلكترونية والعلامات الشخصية."
     },
     nav: {
       work: "الأعمال",
@@ -36,6 +36,9 @@ window.I18N = {
       cta2: "ابدأ مشروعك",
       consultTag: "مجانًا",
       consultText: "لست مستعدًا بعد؟ ابدأ باجتماع مجاني بدون أي التزام",
+      photoAlt: "محمد عماد، مطوّر مواقع",
+      card: { name: "محمد عماد", role: "Web Developer" },
+      chips: { code: "كود نظيف ومنظّم", speed: "سريع على كل الأجهزة", live: "مواقع منشورة" },
       pillars: [
         { t: "تصميم وتطوير", d: "شخص واحد، ومعيار جودة واحد من الفكرة حتى الإطلاق." },
         { t: "الموبايل أولًا", d: "مصمّم للشاشة التي يستخدمها عملاؤك فعلًا." },
@@ -89,7 +92,7 @@ window.I18N = {
       askText: "أخبرني بها، وسأقترح عليك كيف يمكن أن تتم وحدها.",
       more: "اكتشف الأتمتة",
       page: {
-        metaTitle: "أتمتة الأعمال — ME Web",
+        metaTitle: "أتمتة الأعمال — محمد عماد",
         metaDescription: "موقع يعمل لأجلك على مدار الساعة: رد فوري على العملاء، وطلبات تُسجَّل وحدها، ومتابعة لا تنسى.",
         lead: "بدل أن تقضي يومك في الرد والنسخ والمتابعة، دع موقعك يتولّى المهام المتكررة — وتفرّغ أنت لعملائك ولعملك.",
         examplesTitle: "أمثلة لما يمكن أن يتم تلقائيًا",
@@ -125,7 +128,7 @@ window.I18N = {
         { icon: "compass", t: "صورة واضحة", d: "تخرج وأنت تعرف كيف يمكن أن يبدو موقعك وما الذي يحتاجه — حتى لو لم نعمل معًا." }
       ],
       page: {
-        metaTitle: "استشارة مجانية — ME Web",
+        metaTitle: "استشارة مجانية — محمد عماد",
         metaDescription: "احجز اجتماعًا مجانيًا وبدون أي التزام للحديث عن فكرة موقعك، واخرج بصورة واضحة لما يناسبك.",
         title: "محادثة مجانية <span class=\"hl\">عن موقعك.</span>",
         lead: "قبل أن تدفع أي شيء، لنتحدث عن موقعك وعن المهام التي يمكن أن تتم تلقائيًا. سأساعدك أن تعرف بوضوح ما تحتاجه — سواء قررت العمل معي أو لا.",
@@ -174,7 +177,7 @@ window.I18N = {
         d: "موقع يجلب لك العملاء — ويتابع معهم تلقائيًا.",
         points: ["موقع احترافي مصمّم ليحوّل الزوار إلى عملاء", "رد فوري وتنبيه بكل عميل جديد", "متابعة وتذكيرات تلقائية"],
         cta: "اسأل عن هذه الباقة",
-        wa: "أهلًا ME Web، أنا مهتم بباقة الموقع + الأتمتة."
+        wa: "أهلًا محمد، أنا مهتم بباقة الموقع + الأتمتة."
       },
       askTitle: "لست متأكدًا مما تحتاجه؟",
       askText: "أخبرني عن نشاطك، وسنحدّد معًا الحل الأنسب لك.",
@@ -226,7 +229,7 @@ window.I18N = {
     },
     about: {
       eyebrow: "عنّي",
-      title: "أنا محمد عماد، صاحب ME Web.",
+      title: "أنا محمد عماد، مطوّر مواقع.",
       role: "مصمّم ومطوّر مواقع",
       lecturer: "محاضر لغة ألمانية",
       creator: "صانع محتوى على يوتيوب",
@@ -275,10 +278,10 @@ window.I18N = {
       ctaTitle: "تريد موقعًا بهذا المستوى؟",
       ctaLead: "أرسل لي رسالة على واتساب ولنبدأ الحديث عن مشروعك.",
       notFound: "لم يتم العثور على هذا المشروع.",
-      waAbout: "أهلًا ME Web، شاهدت مشروع {name} وأريد موقعًا بنفس المستوى."
+      waAbout: "أهلًا محمد، شاهدت مشروع {name} وأريد موقعًا بنفس المستوى."
     },
     try: {
-      metaTitle: "جرّب موقع لبيزنسك مجانًا ✨ — ME Web",
+      metaTitle: "جرّب موقع لبيزنسك مجانًا ✨ — محمد عماد",
       metaDescription: "ابعتلي اسم البيزنس بتاعك، وهعملك نموذج لموقعك مجانًا في نفس اليوم.",
       eyebrow: "نموذج مجاني",
       title: "جرّب موقع لبيزنسك <span class=\"hl\">✨</span>",
@@ -323,10 +326,10 @@ window.I18N = {
   },
 
   en: {
-    brand: { name: "ME Web", owner: "Mohammed Emad" },
+    brand: { name: "Mohammed Emad", role: "Web Developer", owner: "Mohammed Emad" },
     meta: {
-      title: "ME Web | Mohammed Emad — Web Design & Development",
-      description: "ME Web builds websites and smart automations that bring you clients and save you time — for businesses, online stores, and personal brands."
+      title: "Mohammed Emad | Web Developer — Web Design & Development",
+      description: "Mohammed Emad builds websites and smart automations that bring you clients and save you time — for businesses, online stores, and personal brands."
     },
     nav: {
       work: "Work",
@@ -355,6 +358,9 @@ window.I18N = {
       cta2: "Start your project",
       consultTag: "Free",
       consultText: "Not ready yet? Start with a no-obligation meeting",
+      photoAlt: "Mohammed Emad, web developer",
+      card: { name: "Mohammed Emad", role: "Web Developer" },
+      chips: { code: "Clean, solid code", speed: "Fast on every device", live: "Live websites" },
       pillars: [
         { t: "Design + development", d: "One person, one standard of quality — from idea to launch." },
         { t: "Mobile-first", d: "Designed for the screen your clients actually use." },
@@ -408,7 +414,7 @@ window.I18N = {
       askText: "Tell me about it, and I’ll suggest how it could run on its own.",
       more: "Explore automation",
       page: {
-        metaTitle: "Business automation — ME Web",
+        metaTitle: "Business automation — Mohammed Emad",
         metaDescription: "A website that works for you 24/7: instant replies to clients, orders recorded on their own, and follow-ups that never forget.",
         lead: "Instead of spending your day replying, copying, and following up, let your website handle the repetitive tasks — so you can focus on your clients and your work.",
         examplesTitle: "Examples of what can run on its own",
@@ -444,7 +450,7 @@ window.I18N = {
         { icon: "compass", t: "A clear picture", d: "You’ll leave knowing what your website could look like and what it takes — even if we don’t work together." }
       ],
       page: {
-        metaTitle: "Free consultation — ME Web",
+        metaTitle: "Free consultation — Mohammed Emad",
         metaDescription: "Book a free, no-obligation meeting to talk about your website idea, and leave with a clear picture of what fits you.",
         title: "A free conversation <span class=\"hl\">about your website.</span>",
         lead: "Before you spend anything, let’s talk about your website and the tasks that could run on their own. I’ll help you get clear on what you need — whether or not you end up working with me.",
@@ -493,7 +499,7 @@ window.I18N = {
         d: "A website that brings you clients — and follows up with them automatically.",
         points: ["A professional website designed to turn visitors into clients", "Instant replies and alerts for every new lead", "Automatic follow-ups and reminders"],
         cta: "Ask about this package",
-        wa: "Hi ME Web, I'm interested in the Website + Automation package."
+        wa: "Hi Mohammed, I'm interested in the Website + Automation package."
       },
       askTitle: "Not sure what you need?",
       askText: "Tell me about your business and we’ll figure out the right solution together.",
@@ -545,7 +551,7 @@ window.I18N = {
     },
     about: {
       eyebrow: "About",
-      title: "I’m Mohammed Emad, the founder of ME Web.",
+      title: "I’m Mohammed Emad, a web developer.",
       role: "Web designer & developer",
       lecturer: "German language lecturer",
       creator: "Content creator on YouTube",
@@ -594,10 +600,10 @@ window.I18N = {
       ctaTitle: "Want a website at this level?",
       ctaLead: "Send me a message on WhatsApp and let’s talk about your project.",
       notFound: "This project could not be found.",
-      waAbout: "Hi ME Web, I saw the {name} project and I'd like a website at the same level."
+      waAbout: "Hi Mohammed, I saw the {name} project and I'd like a website at the same level."
     },
     try: {
-      metaTitle: "Try a website for your business — free ✨ — ME Web",
+      metaTitle: "Try a website for your business — free ✨ — Mohammed Emad",
       metaDescription: "Send me your business name and I'll build you a free website demo the same day.",
       eyebrow: "Free demo",
       title: "Try a website for your business <span class=\"hl\">✨</span>",

@@ -32,13 +32,13 @@ window.SITE = {
 
   // الرسالة الجاهزة التي تُكتب تلقائيًا عند فتح واتساب
   whatsappMessage: {
-    ar: "أهلًا ME Web، حابب أبدأ مشروع موقع.",
-    en: "Hi ME Web, I'd like to start a website project."
+    ar: "أهلًا محمد، حابب أبدأ مشروع موقع.",
+    en: "Hi Mohammed, I'd like to start a website project."
   },
 
   // الرسالة الجاهزة لزر "احجز اجتماعًا مجانيًا"
   consultMessage: {
-    ar: "أهلًا ME Web، حابب أحجز استشارة مجانية بخصوص موقعي",
-    en: "Hi ME Web, I'd like to book a free consultation about my website"
+    ar: "أهلًا محمد، حابب أحجز استشارة مجانية بخصوص موقعي",
+    en: "Hi Mohammed, I'd like to book a free consultation about my website"
   }
 };
