@@ -180,11 +180,12 @@
     renderTab();
   }
   function tabBtn(id, ic, label) {
-    return '<button type="button" role="tab" class="tab' + (tab === id ? " active" : "") + '" aria-selected="' + (tab === id) + '" data-tab="' + id + '"><span aria-hidden="true">' + ic + "</span> " + label + "</button>";
+    return '<button type="button" role="tab" class="tab' + (tab === id ? " active" : "") + '" aria-selected="' + (tab === id) + '" data-tab="' + id + '"><span aria-hidden="true">' + ic + "</span> " + label + (C.tabSuffix ? ' <span class="tab-suffix" lang="de">' + esc(C.tabSuffix) + "</span>" : "") + "</button>";
   }
 
   function renderTab() {
     var body = document.getElementById("tabBody");
+    app.classList.toggle("page-wide", tab === "cal" && C.calendarMode === "week" && weeks.length > 0);
     if (!weeks.length && tab !== "plan" && tab !== "cal") {
       body.innerHTML = '<div class="empty-state">🕐 محمد لسه بيجهّز خطة أسبوعك الأول. هتظهر هنا قريب!<br><button type="button" class="btn btn-sm" style="margin-top:14px" id="goPlan">🎯 شوف خطتك الكاملة</button></div>';
       document.getElementById("goPlan").addEventListener("click", function () { tab = "plan"; history.replaceState(null, "", location.search + "#plan"); render(); });
@@ -294,6 +295,7 @@
   function renderReview(body) {
     var w = weeks[sel], s = weekStats(w), R = S.reviews[w.id] || {};
     var html = weekSwitcher();
+    if (C.reviewNote) html += '<div class="callout"><span class="ic">🔁</span><div><b>جلسة المراجعة الأسبوعية</b>' + esc(C.reviewNote) + "</div></div>";
     html += '<div class="review-grid">' +
       '<div class="card card-pad review-summary"><h3>📊 ملخص تلقائي</h3>' +
         '<div class="sum-ring">' + ring(s.pct, 110) + "</div>" +
@@ -345,6 +347,7 @@
     var pct = total.total ? Math.round(total.done / total.total * 100) : 0;
     body.innerHTML =
       '<div class="month-head card card-pad bg-lilac"><div><span class="chip">🗺️ الخطة الشهرية</span><h3 style="margin-top:10px;font-size:1.4rem">' + esc(M.title || "الشهر الحالي") + "</h3>" +
+        (M.note ? '<p class="month-note">⏳ ' + esc(M.note) + "</p>" : "") +
         (M.goals && M.goals.length ? '<ul class="goals">' + M.goals.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>" : "") +
         '</div><div class="month-ring">' + ring(pct, 120) + '<span class="muted">' + total.min + " دقيقة مذاكرة</span></div></div>" +
       '<div class="wk-grid">' + cards.join("") + "</div>" +
@@ -399,6 +402,7 @@
     return map;
   }
   function renderCal(body) {
+    if (C.calendarMode === "week" && weeks.length) return renderCalWeek(body);
     var y = calView.getFullYear(), m = calView.getMonth(), ev = calEvents();
     var title;
     try { title = calView.toLocaleDateString("ar-EG", { month: "long", year: "numeric" }); } catch (e) { title = (m + 1) + "/" + y; }
@@ -432,9 +436,47 @@
     });
   }
 
+  /* big one-week calendar: every task inside its day, checkable (same marks as the week tab) */
+  function renderCalWeek(body) {
+    var w = weeks[sel];
+    var html = weekSwitcher() + '<div class="card wcal" id="wcal">';
+    w.days.forEach(function (d) {
+      var isToday = D.iso(d.date) === D.iso(TODAY), past = d.date < TODAY;
+      html += '<section class="wcal-day' + (isToday ? " is-today" : "") + (past ? " is-past" : "") + '">' +
+        '<header class="wcal-head"><b>' + D.dayName(d.date) + '</b><span>' + D.fmtDay(d.date) + '</span><span class="pct" data-calpct="' + d.idx + '"></span></header>';
+      if (!d.tasks.length) html += '<div class="n-empty">راحة 🌿</div>';
+      d.tasks.forEach(function (t, ti) { var id = tid(w, d.idx, ti); html += D.taskHTML(t, id, S.t[id], { overdue: past }); });
+      html += "</section>";
+    });
+    html += "</div>";
+    body.innerHTML = html;
+    bindSwitcher(body);
+    var root = document.getElementById("wcal");
+    function paintPct() {
+      w.days.forEach(function (d) {
+        var el = root.querySelector('[data-calpct="' + d.idx + '"]');
+        if (!el || !d.tasks.length) return;
+        var ds = dayStats(w, d);
+        el.textContent = ds.done + "/" + ds.total + (ds.done === ds.total ? " ✓" : "");
+        el.classList.toggle("full", ds.done === ds.total);
+      });
+      var hr = document.getElementById("headRing");
+      if (hr) hr.innerHTML = ring(weekStats(w).pct, 70) + '<span class="stat-lbl">الأسبوع ده</span>';
+      var sn = document.getElementById("streakNum");
+      if (sn) sn.textContent = streak();
+    }
+    D.bindTasks(root, {
+      get: function (id) { return S.t[id]; },
+      set: function (id, v) { if (v) S.t[id] = v; else delete S.t[id]; },
+      changed: function (quiet) { save(quiet); paintPct(); }
+    });
+    paintPct();
+  }
+
   /* ---- plan tab ---- */
   function weekNumber() {
     if (C.demo) return (C.demoCurrentWeek || 0) + 1;
+    if (weeks.length && weeks[0].start) return TODAY < weeks[0].start ? 0 : Math.floor((TODAY - weeks[0].start) / (7 * 864e5)) + 1;
     var st = D.parseDate(C.startDate);
     if (!st) return 0;
     return Math.floor((D.startOfWeek(TODAY) - D.startOfWeek(st)) / (7 * 864e5)) + 1;
@@ -462,7 +504,7 @@
         var lbl = { done: "✓ خلصت", now: "● دلوقتي", next: "جاية" }[st] || "";
         return '<li class="phase ' + st + '"><span class="phase-dot">' + (st === "done" ? "✓" : i + 1) + "</span>" +
           '<div class="phase-body"><div class="phase-top"><b>' + esc(ph.title || "") + "</b>" +
-          (ph.from && ph.to ? '<span class="phase-when">الأسابيع ' + ph.from + "–" + ph.to + "</span>" : (ph.when ? '<span class="phase-when">' + esc(ph.when) + "</span>" : "")) +
+          (ph.from && ph.to ? '<span class="phase-when">' + (ph.from === ph.to ? "الأسبوع " + ph.from : "الأسابيع " + ph.from + "–" + ph.to) + "</span>" : (ph.when ? '<span class="phase-when">' + esc(ph.when) + "</span>" : "")) +
           '<span class="phase-st">' + lbl + "</span></div>" +
           (ph.goal ? '<p class="phase-goal">🎯 ' + esc(ph.goal) + "</p>" : "") +
           ((ph.items || []).length ? '<ul class="plain-list">' + ph.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
