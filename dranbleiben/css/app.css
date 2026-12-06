@@ -179,3 +179,33 @@ select.f-in { appearance: auto; }
 .phase-goal { margin: 6px 0 4px; font-size: .92rem; }
 .phase .plain-list { margin-top: 6px; }
 
+
+/* ---------- per-client tab suffix + notes ---------- */
+.tab-suffix { font-family: var(--font-head); font-size: .78em; font-weight: 600; color: var(--forest); background: var(--yellow-soft, #fdf3d4); border-radius: 6px; padding: 1px 6px; margin-inline-start: 2px; }
+.month-note { margin-top: 10px; max-width: 52ch; line-height: 1.8; color: var(--ink); }
+
+/* ---------- one-week big calendar ---------- */
+.wcal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; overflow: hidden; padding: 0; }
+.wcal-day { border-inline-start: 1px solid var(--line); padding: 12px 10px 14px; min-height: 360px; }
+.wcal-day:first-child { border-inline-start: 0; }
+.wcal-day.is-today { background: var(--yellow-soft, #fdf3d4); }
+.wcal-day.is-past { opacity: .85; }
+.wcal-head { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 2px solid var(--line); }
+.wcal-head b { font-family: var(--font-head); font-size: 1.05rem; }
+.wcal-head span { font-size: .82rem; color: var(--muted); }
+.wcal-head .pct.full { color: var(--green); font-weight: 600; }
+.wcal .task { padding: 8px 2px; gap: 8px; grid-template-columns: 22px 1fr; }
+.wcal .task .miss-btn { grid-column: 2; justify-self: start; opacity: .7; }
+.wcal .tag-time { white-space: nowrap; }
+.wcal .task-text { font-size: .86rem; line-height: 1.6; }
+.wcal .task-meta { margin-top: 4px; }
+.wcal .miss-btn { font-size: .72rem; padding: 2px 8px; }
+@media (max-width: 1100px) {
+  .wcal { grid-template-columns: 1fr; }
+  .wcal-day { border-inline-start: 0; border-top: 1px solid var(--line); min-height: 0; }
+  .wcal-day:first-child { border-top: 0; }
+  .wcal-head { flex-direction: row; align-items: baseline; gap: 10px; }
+  .wcal-head .pct { margin-inline-start: auto; }
+  .wcal .task-text { font-size: .95rem; }
+}
+.page.page-wide { width: min(1380px, 100% - 28px); transition: width .25s ease; }
