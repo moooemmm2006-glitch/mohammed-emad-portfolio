@@ -8,13 +8,6 @@
 
   const caseUrl = (slug) => 'project.html?p=' + encodeURIComponent(slug);
 
-  function renderTicker() {
-    const el = $('ticker');
-    if (!el) return;
-    const items = t('hero.ticker').map((w) => `<span>${esc(w)}</span><i>✦</i>`).join('');
-    el.innerHTML = `<div>${items}</div><div>${items}</div>`; // two copies for a seamless loop
-  }
-
   function renderPillars() {
     $('pillars').innerHTML = t('hero.pillars').map((p) => `
       <li class="pillar"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></li>`).join('');
@@ -177,8 +170,39 @@
   if (!SITE.available) $('hero-status').hidden = true;
 
 
+  function scrollSpy() {
+    if (!('IntersectionObserver' in window)) return;
+    const links = new Map();
+    document.querySelectorAll('.nav__links a[href^="#"], .mobile-menu a[href^="#"]').forEach((a) => {
+      const id = a.getAttribute('href').slice(1);
+      if (!links.has(id)) links.set(id, []);
+      links.get(id).push(a);
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        (links.get(e.target.id) || []).forEach((a) => a.classList.toggle('is-active', e.isIntersecting));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach((_, id) => { const el = $(id); if (el) io.observe(el); });
+  }
+
+  // thin gold bar under the nav that fills as you read
+  function progressBar() {
+    const bar = document.createElement('div');
+    bar.className = 'read-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+  progressBar();
+
   window.App.onLang(() => {
-    renderTicker();
     renderPillars();
     renderWork();
     renderWhy();
@@ -192,4 +216,5 @@
     renderContact();
   });
   window.App.start();
+  scrollSpy();
 })();

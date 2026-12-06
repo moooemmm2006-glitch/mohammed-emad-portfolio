@@ -1833,30 +1833,11 @@ html[lang="ar"] .hero__inner--split .hero__title { font-size: clamp(2.3rem, 4.6v
   letter-spacing: .08em;
 }
 
-/* slow yellow ticker band */
-.ticker {
-  position: relative;
-  overflow: hidden;
-  background: var(--sun);
-  color: #0D1730;
-  padding-block: 16px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-.ticker__track { display: flex; width: max-content; animation: ticker 48s linear infinite; }
-[dir="rtl"] .ticker__track { animation-name: ticker-rtl; }
-.ticker__track > div { display: flex; align-items: center; flex: none; }
-.ticker span { padding-inline: 22px; font-family: var(--font-display); font-size: 18px; font-weight: 600; white-space: nowrap; }
-.ticker i { font-style: normal; font-size: 14px; opacity: .55; }
-@keyframes ticker { to { transform: translateX(-50%); } }
-@keyframes ticker-rtl { to { transform: translateX(50%); } }
-
 /* cream sections float like rounded slides on the navy page */
 .theme-light {
   margin-inline: clamp(8px, 1.2vw, 16px);
   border-radius: clamp(24px, 3vw, 40px);
 }
-.ticker + .theme-light { margin-top: clamp(8px, 1.2vw, 16px); }
 .theme-light + .section:not(.theme-light), .section:not(.theme-light) + .theme-light { margin-top: 0; }
 
 /* soft pastel tiles behind the icons, rotating through four tints */
@@ -1876,8 +1857,47 @@ html[lang="ar"] .hero__inner--split .hero__title { font-size: clamp(2.3rem, 4.6v
 .theme-light .review__mark { fill: #D9A521; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker__track { animation: none; }
   .hero__title .hl { background-size: 100% .32em; animation: none; }
 }
 /* white cards on cream read cleaner than tinted ones */
 .theme-light :is(.why-card, .service:not(.service--ask), .review, .auto-card:not(.auto-card--ask), .flow__step) { background: #FFFFFF; }
+
+/* =========================================================================
+   Version 3: graph-paper squares
+   navy squares on the navy parts, white squares on the cream slides
+   ========================================================================= */
+body {
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+}
+.theme-light {
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(#FFFFFF 1.5px, transparent 1.5px),
+    linear-gradient(90deg, #FFFFFF 1.5px, transparent 1.5px);
+  background-size: 56px 56px;
+  background-position: center top;
+}
+/* cards sit on the squares, so give them a solid face */
+.theme-light .consult, .theme-light .contact { background: #FFFFFF; }
+.hero__photo { box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px -30px rgba(0, 0, 0, .6); }
+
+/* the section you are on is marked in the nav */
+.nav__links a.is-active { color: var(--fg); background: rgba(var(--fg-rgb), .06); }
+.nav__links a { position: relative; }
+.nav__links a.is-active::after {
+  content: ""; position: absolute; inset-inline: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--sun);
+}
+
+/* reading progress */
+.read-progress {
+  position: fixed; inset-inline: 0; top: 0; z-index: 60; height: 3px;
+  background: var(--sun);
+  transform: scaleX(0); transform-origin: left center;
+  pointer-events: none;
+}
+[dir="rtl"] .read-progress { transform-origin: right center; }
