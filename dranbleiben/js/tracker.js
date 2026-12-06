@@ -180,7 +180,7 @@
     renderTab();
   }
   function tabBtn(id, ic, label) {
-    return '<button type="button" role="tab" class="tab' + (tab === id ? " active" : "") + '" aria-selected="' + (tab === id) + '" data-tab="' + id + '"><span aria-hidden="true">' + ic + "</span> " + label + (C.tabSuffix ? ' <span class="tab-suffix" lang="de">' + esc(C.tabSuffix) + "</span>" : "") + "</button>";
+    return '<button type="button" role="tab" class="tab' + (tab === id ? " active" : "") + '" aria-selected="' + (tab === id) + '" data-tab="' + id + '"><span aria-hidden="true">' + ic + "</span> " + label + (C.tabSuffix && (C.tabSuffixSkip || []).indexOf(id) === -1 ? ' <span class="tab-suffix" lang="de">' + esc(C.tabSuffix) + "</span>" : "") + "</button>";
   }
 
   function renderTab() {
