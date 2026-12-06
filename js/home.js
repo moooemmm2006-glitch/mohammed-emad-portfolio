@@ -168,29 +168,7 @@
   }
 
   if (!SITE.available) $('hero-status').hidden = true;
-  if ($('hero-live-count')) $('hero-live-count').textContent = '+' + PROJECTS.length;
 
-  /* 3D tilt that follows the pointer: the hero photo card and the project cards. */
-  function tilt(selector, max) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    document.addEventListener('pointermove', (e) => {
-      const el = e.target.closest && e.target.closest(selector);
-      document.querySelectorAll(selector + '.is-tilting').forEach((o) => { if (o !== el) reset(o); });
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.classList.add('is-tilting');
-      el.style.setProperty('--ry', (x * max * 2).toFixed(2) + 'deg');
-      el.style.setProperty('--rx', (-y * max * 1.4).toFixed(2) + 'deg');
-      el.style.setProperty('--sx', (x * -60).toFixed(1) + '%');
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => document.querySelectorAll(selector + '.is-tilting').forEach(reset));
-    function reset(o) { o.classList.remove('is-tilting'); o.style.removeProperty('--ry'); o.style.removeProperty('--rx'); o.style.removeProperty('--sx'); }
-  }
-  tilt('[data-tilt]', 12);
-  tilt('.work-card', 4);
 
   window.App.onLang(() => {
     renderPillars();

@@ -37,8 +37,6 @@ window.I18N = {
       consultTag: "مجانًا",
       consultText: "لست مستعدًا بعد؟ ابدأ باجتماع مجاني بدون أي التزام",
       photoAlt: "محمد عماد، مطوّر مواقع",
-      card: { name: "محمد عماد", role: "Web Developer" },
-      chips: { code: "كود نظيف ومنظّم", speed: "سريع على كل الأجهزة", live: "مواقع منشورة" },
       pillars: [
         { t: "تصميم وتطوير", d: "شخص واحد، ومعيار جودة واحد من الفكرة حتى الإطلاق." },
         { t: "الموبايل أولًا", d: "مصمّم للشاشة التي يستخدمها عملاؤك فعلًا." },
@@ -359,8 +357,6 @@ window.I18N = {
       consultTag: "Free",
       consultText: "Not ready yet? Start with a no-obligation meeting",
       photoAlt: "Mohammed Emad, web developer",
-      card: { name: "Mohammed Emad", role: "Web Developer" },
-      chips: { code: "Clean, solid code", speed: "Fast on every device", live: "Live websites" },
       pillars: [
         { t: "Design + development", d: "One person, one standard of quality — from idea to launch." },
         { t: "Mobile-first", d: "Designed for the screen your clients actually use." },
