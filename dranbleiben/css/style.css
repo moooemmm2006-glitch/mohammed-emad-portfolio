@@ -867,7 +867,7 @@ section { position: relative; }
 .rv-name { display: grid; line-height: 1.2; flex: 1; text-align: start; }
 .rv-name b { font-size: .95rem; color: #e9edef; } .rv-name small { font-size: .72rem; color: #8696a0; }
 .rv-dots { color: #8696a0; font-size: 1.2rem; }
-.rv-phone img { display: block; width: 100%; height: auto; border-radius: 0 0 24px 24px; }
+.rv-phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
 .rv-quote { position: relative; margin-top: -28px; z-index: 2; width: 92%; padding: 16px 18px 18px; border-radius: 18px; background: #fff; color: var(--ink); border: 2px solid #0c0d0c; box-shadow: 6px 6px 0 var(--gold); text-align: center; }
 .rv-l .rv-quote { box-shadow: -6px 6px 0 var(--gold); }
 .rv-quote q { display: block; font: 800 1.25rem/1.5 var(--font-head); color: var(--forest); quotes: "«" "»"; }
