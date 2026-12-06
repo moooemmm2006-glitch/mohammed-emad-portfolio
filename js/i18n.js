@@ -4,7 +4,7 @@
    ========================================================================= */
 window.I18N = {
   ar: {
-    brand: { name: "محمد عماد", role: "Web Developer", owner: "محمد عماد" },
+    brand: { name: "Mohammed Emad", role: "Web Developer", owner: "محمد عماد" },
     meta: {
       title: "محمد عماد | Web Developer — تصميم وتطوير المواقع",
       description: "محمد عماد: مواقع وأتمتة ذكية تجلب لك العملاء وتوفّر وقتك — للشركات والمتاجر الإلكترونية والعلامات الشخصية."
@@ -37,8 +37,7 @@ window.I18N = {
       consultTag: "مجانًا",
       consultText: "لست مستعدًا بعد؟ ابدأ باجتماع مجاني بدون أي التزام",
       photoAlt: "محمد عماد، مطوّر مواقع",
-      card: { name: "محمد عماد", role: "Web Developer" },
-      chips: { code: "كود نظيف ومنظّم", speed: "سريع على كل الأجهزة", live: "مواقع منشورة" },
+      hello: "أهلًا، أنا محمد <span class=\"wave\">👋</span>",
       pillars: [
         { t: "تصميم وتطوير", d: "شخص واحد، ومعيار جودة واحد من الفكرة حتى الإطلاق." },
         { t: "الموبايل أولًا", d: "مصمّم للشاشة التي يستخدمها عملاؤك فعلًا." },
@@ -359,8 +358,7 @@ window.I18N = {
       consultTag: "Free",
       consultText: "Not ready yet? Start with a no-obligation meeting",
       photoAlt: "Mohammed Emad, web developer",
-      card: { name: "Mohammed Emad", role: "Web Developer" },
-      chips: { code: "Clean, solid code", speed: "Fast on every device", live: "Live websites" },
+      hello: "Hey, I’m Mohammed <span class=\"wave\">👋</span>",
       pillars: [
         { t: "Design + development", d: "One person, one standard of quality — from idea to launch." },
         { t: "Mobile-first", d: "Designed for the screen your clients actually use." },

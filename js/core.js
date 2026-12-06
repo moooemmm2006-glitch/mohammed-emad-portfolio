@@ -192,10 +192,10 @@
     return `<svg class="ic${dir}${extra ? ' ' + extra : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
   }
 
-  // Brand lockup: his photo, then "Name | Web Developer".
-  const LOGO = `<span class="brand"><img class="brand__avatar" src="/assets/hero/avatar.jpg" width="36" height="36" alt=""><span class="brand__name" data-i18n="brand.name"></span><span class="brand__sep" aria-hidden="true"></span><span class="brand__role" data-i18n="brand.role"></span></span>`;
-
   const MARK = `<svg class="mark" viewBox="0 0 40 32" aria-hidden="true"><path fill="currentColor" d="M4 28V4h4l8 11 8-11h4v24h-4V11l-8 11-8-11v17zM24 4h12v4H24zM24 24h12v4H24z"/><path class="logo__accent" d="M30 14h5v4h-5z"/></svg>`;
+  // Brand lockup: ME mark, then "Name | Web Developer".
+  const LOGO = `<span class="brand">${MARK}<span class="brand__name" data-i18n="brand.name"></span><span class="brand__sep" aria-hidden="true"></span><span class="brand__role" data-i18n="brand.role"></span></span>`;
+
 
   /* ---------- Browser-frame image with elegant placeholder ---------- */
   function shot(opts) {
