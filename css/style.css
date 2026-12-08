@@ -245,21 +245,6 @@ html.is-loading body { opacity: 0; animation: force-show 0s 2.5s forwards; }
 .nav__links a[aria-current="page"] { color: var(--fg); background: rgba(var(--fg-rgb), .06); }
 .nav__cta .ic { width: 16px; height: 16px; }
 .nav__actions { display: flex; align-items: center; gap: 10px; justify-self: end; }
-.lang-toggle {
-  height: 38px;
-  min-width: 46px;
-  padding-inline: 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line-2);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  color: var(--fg);
-  transition: background-color .2s var(--ease), border-color .2s var(--ease);
-}
-.lang-toggle span { font-family: "Inter", "IBM Plex Sans Arabic", sans-serif; }
-html[lang="en"] .lang-toggle span { font-family: "IBM Plex Sans Arabic", sans-serif; letter-spacing: 0; }
-.lang-toggle:hover { background: rgba(var(--fg-rgb), .06); border-color: rgba(var(--fg-rgb), .24); }
 
 .nav__burger {
   display: none;
