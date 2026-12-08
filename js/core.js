@@ -10,15 +10,15 @@
   const listeners = [];
 
   /* ---------- Language ---------- */
-  const lang = () => (root.lang === 'en' ? 'en' : 'ar');
+  // The site is English only. Data files may still hold { ar, en } pairs; the English one is used.
+  const lang = () => 'en';
 
   // Pick the current language from a plain value or an { ar, en } object.
   function tx(v) {
     if (v == null) return '';
     if (typeof v !== 'object' || Array.isArray(v)) return v;
     const l = lang();
-    const other = l === 'ar' ? 'en' : 'ar';
-    return v[l] != null && v[l] !== '' ? v[l] : (v[other] || '');
+    return v[l] != null && v[l] !== '' ? v[l] : '';
   }
 
   // Look up a dictionary key like "hero.title".
@@ -43,19 +43,6 @@
         if (attr && key) el.setAttribute(attr.trim(), t(key.trim()));
       });
     });
-  }
-
-  function setLang(l, opts) {
-    l = l === 'en' ? 'en' : 'ar';
-    root.lang = l;
-    root.dir = l === 'ar' ? 'rtl' : 'ltr';
-    try { localStorage.setItem('lang', l); } catch (e) { /* private mode */ }
-    if (!opts || !opts.silentUrl) {
-      const url = new URL(location.href);
-      url.searchParams.set('lang', l);
-      history.replaceState(null, '', url);
-    }
-    refresh();
   }
 
   function refresh() {
@@ -242,7 +229,6 @@
         <nav class="nav__links" data-i18n-attr="aria-label:nav.primary">${navLinks('consult')}</nav>
         <div class="nav__actions">
           <span class="nav__clock" aria-hidden="true">${icon('clock')}<span data-i18n="nav.city"></span><b data-clock></b></span>
-          <button class="lang-toggle" type="button" data-i18n-attr="aria-label:nav.switchLang;title:nav.switchLang"><span data-i18n="nav.langLabel"></span></button>
           <a class="btn btn--primary btn--sm nav__cta" data-wa="consult">${icon('calendar')}<span data-i18n="consult.cta"></span></a>
           <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-i18n-attr="aria-label:nav.menu"><span></span><span></span></button>
         </div>
@@ -255,12 +241,10 @@
         </div>
       </div>`;
 
-    el.querySelector('.lang-toggle').addEventListener('click', () => setLang(lang() === 'ar' ? 'en' : 'ar'));
-
     const clock = el.querySelector('[data-clock]');
     const tick = () => {
       try {
-        clock.textContent = new Intl.DateTimeFormat(lang() === 'ar' ? 'ar-EG' : 'en-US', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' }).format(new Date());
+        clock.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' }).format(new Date());
       } catch (e) { clock.textContent = ''; }
     };
     tick();
@@ -351,7 +335,7 @@
 
   /* ---------- Boot ---------- */
   window.App = {
-    SITE, lang, t, tx, esc, icon, shot, waLink, socials, followLinks, socialHref, socialLinksHTML, followBlockHTML, contactLinesHTML, mailto, setLang, isLocal, MARK, LOGO,
+    SITE, lang, t, tx, esc, icon, shot, waLink, socials, followLinks, socialHref, socialLinksHTML, followBlockHTML, contactLinesHTML, mailto, isLocal, MARK, LOGO,
     onLang(fn) { listeners.push(fn); },
     reveal: observeReveals,
     start() {
