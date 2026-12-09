@@ -23,7 +23,9 @@ window.CLIENTS = {
   demo: {
     demo: true,
     hidden: true,                  // مش بيظهر في قايمة العملاء — بس صفحته شغالة للتجربة
-    demoCurrentWeek: 1,            // رقم الأسبوع اللي يظهر على إنه "الأسبوع الحالي" (من 0)
+    demoCurrentWeek: 1,
+    chapters: [{ title: "Kapitel 1", week: 1 }, { title: "Kapitel 2", week: 2 }],
+    levels: [{ title: "A1.1", done: "" }],            // رقم الأسبوع اللي يظهر على إنه "الأسبوع الحالي" (من 0)
     name: "تجريبية",
     emoji: "📘",
     age: 26,
