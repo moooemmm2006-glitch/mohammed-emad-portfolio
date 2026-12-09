@@ -36,7 +36,7 @@ body.cert-open { overflow: hidden; }
 .cert-head { text-align: center; margin-bottom: 16px; }
 .cert-head h3 { font-size: 1.6rem; margin: 10px 0 4px; }
 .cert-head p { font-size: .95rem; }
-.cert-stage { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px -24px rgba(11,58,44,.6); background: #0a0c0b; aspect-ratio: 1600 / 1131; perspective: 1400px; }
+.cert-stage { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px -24px rgba(11,58,44,.6); background: #faf8f2; aspect-ratio: 1600 / 1131; perspective: 1400px; }
 .cert-stage canvas { display: block; width: 100%; height: auto; opacity: 0; transform: rotateX(14deg) scale(.96); transition: opacity .5s, transform .8s cubic-bezier(.2,.8,.2,1); }
 .cert-modal.ready .cert-stage canvas { opacity: 1; transform: none; }
 .cert-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
