@@ -12,6 +12,10 @@
   var rn = document.getElementById("rulerNums");
   if (rn) { var out = ""; for (var r = 0; r < 20; r++) out += "<span>" + r + "</span>"; rn.innerHTML = out; }
 
+  // 3D stairs in the free-challenge teaser
+  var ts = document.getElementById("teaserStairs");
+  if (ts && window.DBV) window.DBV.stairs(ts);
+
   // interactive demo (kept in memory only)
   var tasks = [
     { day: "الأحد", items: [{ t: "Menschen A2 — Lektion 2", min: 40, tag: "Lesen" }, { t: "٢٠ كلمة جديدة على Anki", min: 15, tag: "Wortschatz" }] },

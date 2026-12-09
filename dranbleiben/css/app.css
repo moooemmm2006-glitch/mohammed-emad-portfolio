@@ -209,3 +209,33 @@ select.f-in { appearance: auto; }
   .wcal .task-text { font-size: .95rem; }
 }
 .page.page-wide { width: min(1380px, 100% - 28px); transition: width .25s ease; }
+
+/* achievements tab */
+.wins-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; padding: 26px; border-radius: 20px; }
+.wins-txt h3 { color: #fff; font-size: 1.5rem; margin: 12px 0; }
+.wins-txt h3 b { color: var(--gold); font-size: 1.3em; }
+.wins-txt .progress { background: rgba(255,255,255,.14); height: 10px; }
+.wins-txt .progress > i { background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
+.wins-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.wins-kpis span { display: flex; flex-direction: column; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(244,239,225,.15); font-size: .78rem; color: rgba(244,239,225,.75); text-align: center; }
+.wins-kpis b { font-family: var(--font-head); font-size: 1.25rem; color: #fff; }
+.wins-chart { margin: 0; background: var(--paper); border-radius: 16px; padding: 12px 12px 8px; }
+.wins-chart svg { width: 100%; height: auto; display: block; }
+.wins-chart figcaption { text-align: center; font-size: .78rem; color: var(--muted); }
+.wins-h { font-size: 1.2rem; margin: 30px 0 14px; }
+.wins-h small { font-size: .78rem; color: var(--muted); font-weight: 400; font-family: var(--font-body); }
+.cert-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.cert-card { display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: center; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--paper); }
+.cert-card.on { background: linear-gradient(135deg, var(--card), var(--gold-soft)); border-color: var(--gold); }
+.cert-card .btn { grid-column: 1 / -1; justify-content: center; }
+.cert-card .btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+.cert-ic { font-size: 2rem; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: var(--card); box-shadow: var(--shadow-sm); }
+.cert-card:not(.on) .cert-ic { filter: grayscale(1); opacity: .6; }
+.cert-card-b { display: flex; flex-direction: column; min-width: 0; }
+.cert-card-b b { font-family: var(--font-head); }
+.cert-card-b .muted { font-size: .82rem; }
+.cert-card-p { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cert-card-p .progress { flex: 1; }
+.cert-card-p small { font-size: .74rem; color: var(--muted); white-space: nowrap; }
+.wins-note { font-size: .82rem; margin-top: 14px; }
+@media (max-width: 760px) { .wins-hero { grid-template-columns: 1fr; } }
