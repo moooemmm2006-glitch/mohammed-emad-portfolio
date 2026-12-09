@@ -1,0 +1,79 @@
+{
+ "title": "Reel 1 – أكتر موقع تعبت فيه (Dranbleiben)",
+ "face_video": "in/face.mp4",
+ "duration": 79.47,
+ "face_position": "bottom",
+ "top_h": 760,
+ "band_h": 160,
+ "face_h": 1000,
+ "face_crop_y": 330,
+ "captions": "captions.json",
+ "output": "out/Reel-1.mp4",
+ "_timeline_help": "[file, first_frame, end_frame, start_sec_in_reel, end_sec_in_reel] — the clip is stretched to fit",
+ "timeline": [
+  [
+   "clips/site-1.mp4",
+   0,
+   669,
+   0.0,
+   22.3
+  ],
+  [
+   "clips/figA.mp4",
+   0,
+   390,
+   22.3,
+   35.3
+  ],
+  [
+   "clips/site-1.mp4",
+   669,
+   1026,
+   35.3,
+   47.2
+  ],
+  [
+   "clips/figB.mp4",
+   0,
+   321,
+   47.2,
+   57.9
+  ],
+  [
+   "clips/site-1.mp4",
+   1026,
+   1284,
+   57.9,
+   66.5
+  ],
+  [
+   "clips/figC.mp4",
+   0,
+   192,
+   66.5,
+   72.9
+  ],
+  [
+   "clips/site-2.mp4",
+   0,
+   198,
+   72.9,
+   79.47
+  ]
+ ],
+ "_clips": {
+  "site-1.mp4": "node tools/record-site.js http://localhost:8765/index.html 0 6300 42.8 1.2 reel-01/clips/site-1.mp4",
+  "site-2.mp4": "node tools/record-site.js http://localhost:8765/index.html 12780 13720 6.6 0.6 reel-01/clips/site-2.mp4",
+  "figA.mp4": "node tools/figma-render.js reel-01/figma.json A 13 reel-01/clips/figA.mp4",
+  "figB.mp4": "node tools/figma-render.js reel-01/figma.json B 10.7 reel-01/clips/figB.mp4",
+  "figC.mp4": "node tools/figma-render.js reel-01/figma.json C 6.4 reel-01/clips/figC.mp4"
+ },
+ "thumbnail": {
+  "site": "in/hero.jpg",
+  "face": "in/face-frame.jpg",
+  "face_second": 5.867,
+  "white": "أكتر موقع",
+  "yellow": "تعبت فيه",
+  "output": "out/thumbnail.jpg"
+ }
+}
