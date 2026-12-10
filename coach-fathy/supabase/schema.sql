@@ -28,6 +28,8 @@ create table if not exists public.clients (
   start_arm      numeric,
   start_hips     numeric,
   start_fat      numeric,
+  start_muscle   numeric,
+  start_visceral numeric,
   calories       int,
   protein        int,
   carbs          int,
@@ -51,6 +53,8 @@ create table if not exists public.checkins (
   arm          numeric,
   hips         numeric,
   body_fat     numeric,
+  muscle       numeric,
+  visceral     numeric,
   workouts     int,
   adherence    int,
   energy       int,
@@ -62,6 +66,12 @@ create table if not exists public.checkins (
   unique (client_id, week_no)
 );
 create index if not exists checkins_client_idx on public.checkins(client_id);
+
+-- InBody fields (safe to re-run on a database created before they existed)
+alter table public.clients  add column if not exists start_muscle   numeric;
+alter table public.clients  add column if not exists start_visceral numeric;
+alter table public.checkins add column if not exists muscle         numeric;
+alter table public.checkins add column if not exists visceral       numeric;
 
 alter table public.clients  enable row level security;
 alter table public.checkins enable row level security;
@@ -101,18 +111,20 @@ begin
   if c.status = 'paused' then raise exception 'الاشتراك متوقف — كلّم الكوتش'; end if;
   wk := greatest(1, ((current_date - c.start_date) / 7) + 1);
 
-  insert into public.checkins (coach_id, client_id, week_no, date, weight, waist, chest, arm, hips, body_fat,
+  insert into public.checkins (coach_id, client_id, week_no, date, weight, waist, chest, arm, hips, body_fat, muscle, visceral,
                                workouts, adherence, energy, sleep, client_note, source)
   values (c.coach_id, c.id, wk, current_date,
           nullif(p_data->>'weight','')::numeric, nullif(p_data->>'waist','')::numeric,
           nullif(p_data->>'chest','')::numeric, nullif(p_data->>'arm','')::numeric,
           nullif(p_data->>'hips','')::numeric, nullif(p_data->>'body_fat','')::numeric,
+          nullif(p_data->>'muscle','')::numeric, nullif(p_data->>'visceral','')::numeric,
           nullif(p_data->>'workouts','')::int, nullif(p_data->>'adherence','')::int,
           nullif(p_data->>'energy','')::int, nullif(p_data->>'sleep','')::numeric,
           left(p_data->>'client_note', 1000), 'client')
   on conflict (client_id, week_no) do update set
     date = excluded.date, weight = excluded.weight, waist = excluded.waist, chest = excluded.chest,
-    arm = excluded.arm, hips = excluded.hips, body_fat = excluded.body_fat, workouts = excluded.workouts,
+    arm = excluded.arm, hips = excluded.hips, body_fat = excluded.body_fat,
+    muscle = excluded.muscle, visceral = excluded.visceral, workouts = excluded.workouts,
     adherence = excluded.adherence, energy = excluded.energy, sleep = excluded.sleep,
     client_note = excluded.client_note, source = 'client';
     -- coach_note is kept as is

@@ -154,6 +154,9 @@
       info("الوسط / الصدر", fmt(c.start_waist, 1) + " / " + fmt(c.start_chest, 1)) +
       info("الدراع / الهيب", fmt(c.start_arm, 1) + " / " + fmt(c.start_hips, 1)) +
       info("نسبة الدهون", c.start_fat ? fmt(c.start_fat, 1) + "%" : "—") +
+      info("الكتلة العضلية", c.start_muscle ? fmt(c.start_muscle, 1) + " كجم" : "—") +
+      info("الدهون الحشوية", c.start_visceral ? fmt(c.start_visceral) : "—") +
+      info("BMI وقت البداية", bmi(c.start_weight, c.height_cm)) +
       "</dl>" + (c.private_notes ? '<div class="tl-note coach" style="margin-top:1rem">' + esc(c.private_notes) + "</div>" : "") + "</div>" +
 
       '<div class="panel"><h3>منطقة الخطر</h3><button class="btn btn-danger btn-sm" id="delC">حذف العميل وكل متابعاته</button></div>' +
@@ -183,6 +186,11 @@
       window.open(ui.wa(msg, c.phone || ""), "_blank", "noopener");
     };
   }
+  function bmi(w, h) {
+    w = parseFloat(w); h = parseFloat(h) / 100;
+    if (!(w > 0 && h > 0)) return "—";
+    return (w / (h * h)).toFixed(1);
+  }
   function info(k, v) { return "<div><dt>" + esc(k) + "</dt><dd>" + v + "</dd></div>"; }
 
   function renderTab(c, ci) {
@@ -190,7 +198,7 @@
     if (t === "training") { body.innerHTML = "<h3>خطة التمرين</h3>" + ui.trainingHTML(c.training_plan); return; }
     if (t === "nutrition") { body.innerHTML = "<h3>النظام الغذائي</h3>" + ui.mealsHTML(c); return; }
     if (t === "checkins") { body.innerHTML = checkinsTable(ci); bindTable(c, ci); return; }
-    var fields = [["weight", "الوزن"], ["waist", "الوسط"], ["chest", "الصدر"], ["arm", "الدراع"], ["body_fat", "الدهون %"]];
+    var fields = [["weight", "الوزن"], ["waist", "الوسط"], ["chest", "الصدر"], ["arm", "الدراع"], ["body_fat", "الدهون %"], ["muscle", "العضل"]];
     body.innerHTML = '<h3><span>جراف التقدم</span><span class="chips" id="chartSw">' + fields.map(function (f) {
       return '<button class="chip' + (state.chartField === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>";
     }).join("") + "</span></h3>" +
