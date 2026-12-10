@@ -185,7 +185,7 @@ select.f-in { appearance: auto; }
 .month-note { margin-top: 10px; max-width: 52ch; line-height: 1.8; color: var(--ink); }
 
 /* ---------- one-week big calendar ---------- */
-.wcal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; overflow: hidden; padding: 0; }
+.wcal { display: grid; grid-template-columns: repeat(var(--wd, 7), minmax(0, 1fr)); gap: 0; overflow: hidden; padding: 0; }
 .wcal-day { border-inline-start: 1px solid var(--line); padding: 12px 10px 14px; min-height: 360px; }
 .wcal-day:first-child { border-inline-start: 0; }
 .wcal-day.is-today { background: var(--yellow-soft, #fdf3d4); }

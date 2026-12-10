@@ -28,12 +28,12 @@
     var start;
     if (C.demo) start = D.addDays(D.startOfWeek(TODAY), 7 * (i - (C.demoCurrentWeek || 0)));
     else start = D.parseDate(w.start) || (D.parseDate(C.startDate) ? D.addDays(D.startOfWeek(D.parseDate(C.startDate)), 7 * i) : D.addDays(D.startOfWeek(TODAY), 7 * i));
-    var days = [];
-    for (var d = 0; d < 7; d++) {
+    var days = [], n = Math.max(7, (w.days || []).length); // a week can hold more than 7 days (e.g. a client's first week)
+    for (var d = 0; d < n; d++) {
       var date = D.addDays(start, d);
       days.push({ idx: d, date: date, tasks: ((w.days || [])[d] || []).map(D.normTask) });
     }
-    return { i: i, id: w.id || ("w" + (i + 1)), title: w.title || ("الأسبوع " + (i + 1)), focus: w.focus || "", start: start, end: D.addDays(start, 6), days: days };
+    return { i: i, id: w.id || ("w" + (i + 1)), title: w.title || ("الأسبوع " + (i + 1)), focus: w.focus || "", start: start, end: D.addDays(start, n - 1), days: days };
   });
 
   function currentWeekIndex() {
@@ -539,7 +539,7 @@
   /* big one-week calendar: every task inside its day, checkable (same marks as the week tab) */
   function renderCalWeek(body) {
     var w = weeks[sel];
-    var html = weekSwitcher() + '<div class="card wcal" id="wcal">';
+    var html = weekSwitcher() + '<div class="card wcal" id="wcal" style="--wd:' + w.days.length + '">';
     w.days.forEach(function (d) {
       var isToday = D.iso(d.date) === D.iso(TODAY), past = d.date < TODAY;
       html += '<section class="wcal-day' + (isToday ? " is-today" : "") + (past ? " is-past" : "") + '">' +
@@ -576,7 +576,11 @@
   /* ---- plan tab ---- */
   function weekNumber() {
     if (C.demo) return (C.demoCurrentWeek || 0) + 1;
-    if (weeks.length && weeks[0].start) return TODAY < weeks[0].start ? 0 : Math.floor((TODAY - weeks[0].start) / (7 * 864e5)) + 1;
+    if (weeks.length && weeks[0].start) {
+      if (TODAY < weeks[0].start) return 0;
+      for (var i = 0; i < weeks.length; i++) if (TODAY >= weeks[i].start && TODAY <= weeks[i].end) return i + 1;
+      return weeks.length + Math.floor((TODAY - weeks[weeks.length - 1].end) / (7 * 864e5)) + 1;
+    }
     var st = D.parseDate(C.startDate);
     if (!st) return 0;
     return Math.floor((D.startOfWeek(TODAY) - D.startOfWeek(st)) / (7 * 864e5)) + 1;
@@ -641,7 +645,7 @@
     return "⬜ " + t.t;
   }
   function findToday() {
-    for (var i = 0; i < weeks.length; i++) for (var d = 0; d < 7; d++) if (D.iso(weeks[i].days[d].date) === D.iso(TODAY)) return { w: weeks[i], d: weeks[i].days[d] };
+    for (var i = 0; i < weeks.length; i++) for (var d = 0; d < weeks[i].days.length; d++) if (D.iso(weeks[i].days[d].date) === D.iso(TODAY)) return { w: weeks[i], d: weeks[i].days[d] };
     return null;
   }
   function sendToday() {
