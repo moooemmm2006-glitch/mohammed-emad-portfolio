@@ -32,7 +32,7 @@
   grid.innerHTML = ids.map(function (id) {
     var c = all[id], wn = weekNo(c), ph = phase(c, wn);
     var st = D.parseDate(c.startDate);
-    var status = c.badge ? c.badge : c.demo ? "مثال للعرض" : (wn > 0 ? "الأسبوع " + wn : (st ? "بيبدأ " + D.fmtDay(st) : "قريب"));
+    var status = c.badge ? c.badge : c.locked ? "عميل حالي" : c.demo ? "مثال للعرض" : (wn > 0 ? "الأسبوع " + wn : (st ? "بيبدأ " + D.fmtDay(st) : "قريب"));
     var chips = [
       c.age ? "🎂 " + esc(String(c.age)) + (/^\d+$/.test(String(c.age)) ? " سنة" : "") : "",
       c.city ? "📍 " + esc(c.city) : "",

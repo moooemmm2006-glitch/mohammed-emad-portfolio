@@ -3,11 +3,14 @@
      PASS_AMIR = 8 digits
    (the name is PASS_ + the client id in capitals). Never put a code in this repo.
    Without the right code nobody can open client.html?c=<id> or data/clients/<id>.js.
-   The demo page stays open for everyone. */
+   The demo page stays open for everyone.
+   OPEN_UNTIL_PASS: a new client's page stays open only until their code exists.
+   The moment PASS_<ID> is added in Vercel (and redeployed), it locks by itself. */
 
 export const config = { matcher: ["/client", "/client.html", "/data/clients/:path*"] };
 
 const PUBLIC = new Set(["demo"]);
+const OPEN_UNTIL_PASS = new Set(["reem"]);
 const YEAR = 60 * 60 * 24 * 365;
 
 function cleanId(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9_-]/g, ""); }
@@ -36,7 +39,7 @@ function same(a, b) {
 }
 async function allowed(req, id) {
   const pass = passFor(id);
-  if (!pass) return false;
+  if (!pass) return OPEN_UNTIL_PASS.has(id);
   return same(cookie(req, "dbk_" + id), await tokenFor(id, pass));
 }
 const next = () => new Response(null, { headers: { "x-middleware-next": "1" } });

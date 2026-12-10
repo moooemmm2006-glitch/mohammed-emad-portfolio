@@ -8,7 +8,6 @@ window.CLIENTS = window.CLIENTS || {};
 window.CLIENTS.amir = {
   name: "محمد عرفة",
   emoji: "",                     // سيبها فاضية = من غير صورة
-  badge: "العميل الأول",
   tabSuffix: "A1",               // بيتكتب جنب التابات (الأسبوع A1، الشهر A1…)
   tabSuffixSkip: ["cal"],        // التابات اللي من غيره
   calendarMode: "week",          // الكالندر بيعرض أسبوع واحد كبير بالتاسكات

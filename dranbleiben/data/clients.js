@@ -127,7 +127,8 @@ window.CLIENTS = {
 window.CLIENTS_ACTIVE = 2;
 
 window.CLIENT_LIST = [
-  { id: "amir", name: "محمد عرفة", badge: "العميل الأول" }
+  { id: "amir", name: "محمد عرفة" },
+  { id: "reem", name: "دكتور ريم" }
 ];
 
 /* بيحمّل ملف العميل بتاعه بس في صفحته (والسيرفر مش بيديه غير لو الكود صح) */
