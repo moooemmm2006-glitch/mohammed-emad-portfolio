@@ -30,7 +30,7 @@ dranbleiben/
 2. اكتب اسم المشروع، مثلًا `dranbleiben`.
 3. في **Root Directory** دوس Edit واختار فولدر `dranbleiben`.
 4. خلّي Framework Preset على **Other**، وسيب أوامر الـ Build فاضية.
-5. دوس **Deploy**. الموقع هيبقى على `dranbleiben.vercel.app` (أو أي اسم تختاره)، ولو اشتريت دومين تقدر تربطه من Settings ← Domains.
+5. دوس **Deploy**. الموقع حاليًا على `dranbleiben-deutsch.vercel.app`، ولو اشتريت دومين تقدر تربطه من Settings ← Domains.
 
 ## الروابط (لما يتنشر كمشروع مستقل)
 
