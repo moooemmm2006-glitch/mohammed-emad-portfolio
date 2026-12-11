@@ -66,7 +66,7 @@ window.PROJECTS = [
     slug: "dranbleiben",
     service: "landing",
     name: "Dranbleiben",
-    url: "https://mohammed-emad-portfolio-dranbleiben.vercel.app/",
+    url: "https://dranbleiben-deutsch.vercel.app/",
     year: "",
     color: "#1F4D3A",
 

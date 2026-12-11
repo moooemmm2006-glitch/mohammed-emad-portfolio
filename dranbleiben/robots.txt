@@ -5,4 +5,4 @@ Disallow: /clients.html
 Disallow: /coach.html
 Disallow: /data/clients/
 
-Sitemap: https://mohammed-emad-portfolio-dranbleiben.vercel.app/sitemap.xml
+Sitemap: https://dranbleiben-deutsch.vercel.app/sitemap.xml
