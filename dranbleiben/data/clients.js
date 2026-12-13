@@ -124,11 +124,12 @@ window.CLIENTS = {
    ⚠ الكود عمره ما يتكتب هنا — مكانه Vercel بس.
    ========================================================================= */
 /* عدد العملاء الحاليين اللي بيظهر في الموقع — غيّره بإيدك. */
-window.CLIENTS_ACTIVE = 2;
+window.CLIENTS_ACTIVE = 3;
 
 window.CLIENT_LIST = [
-  { id: "amir", name: "محمد عرفة" },
-  { id: "reem", name: "دكتور ريم" }
+  { id: "amir", name: "Mohamed Arafa" },
+  { id: "reem", name: "Doc Reem" },
+  { id: "sily", name: "Mrs. Sily" }
 ];
 
 /* بيحمّل ملف العميل بتاعه بس في صفحته (والسيرفر مش بيديه غير لو الكود صح) */
