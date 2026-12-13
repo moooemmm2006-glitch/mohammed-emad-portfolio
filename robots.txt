@@ -5,4 +5,4 @@ Disallow: /demo/
 Disallow: /studio
 Disallow: /api/
 
-Sitemap: https://mohammed-emad-portfolio.vercel.app/sitemap.xml
+Sitemap: https://me-webdev.vercel.app/sitemap.xml

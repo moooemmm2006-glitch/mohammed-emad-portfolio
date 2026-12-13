@@ -698,7 +698,7 @@ export function Footer({ t }: { t: T }) {
         </div>
       </Container>
       <Container className="mt-6 text-[12.5px] text-mute">
-        © {new Date().getFullYear()} {c.name} · تصميم وتطوير <a href="https://mohammed-emad-portfolio.vercel.app" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-fg">ME Web</a>
+        © {new Date().getFullYear()} {c.name} · تصميم وتطوير <a href="https://me-webdev.vercel.app" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-fg">ME Web</a>
       </Container>
     </footer>
   );

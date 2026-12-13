@@ -6,7 +6,7 @@ import { useSite } from "@/components/site/SiteProvider";
 
 // 📄 About · FAQ · Privacy · Terms — the public pages a serious learning brand needs.
 
-const MADE_BY_URL = "https://mohammed-emad-portfolio.vercel.app/";
+const MADE_BY_URL = "https://me-webdev.vercel.app/";
 
 export function AboutPage() {
   const tr = useTr();
