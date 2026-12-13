@@ -28,12 +28,12 @@
     var start;
     if (C.demo) start = D.addDays(D.startOfWeek(TODAY), 7 * (i - (C.demoCurrentWeek || 0)));
     else start = D.parseDate(w.start) || (D.parseDate(C.startDate) ? D.addDays(D.startOfWeek(D.parseDate(C.startDate)), 7 * i) : D.addDays(D.startOfWeek(TODAY), 7 * i));
-    var days = [];
-    for (var d = 0; d < 7; d++) {
+    var days = [], n = Math.max(7, (w.days || []).length); // a week can hold more than 7 days (e.g. a client's first week)
+    for (var d = 0; d < n; d++) {
       var date = D.addDays(start, d);
       days.push({ idx: d, date: date, tasks: ((w.days || [])[d] || []).map(D.normTask) });
     }
-    return { i: i, id: w.id || ("w" + (i + 1)), title: w.title || ("الأسبوع " + (i + 1)), focus: w.focus || "", start: start, end: D.addDays(start, 6), days: days };
+    return { i: i, id: w.id || ("w" + (i + 1)), title: w.title || ("الأسبوع " + (i + 1)), focus: w.focus || "", start: start, end: D.addDays(start, n - 1), days: days };
   });
 
   function currentWeekIndex() {
@@ -45,7 +45,7 @@
   var sel = Math.min(Math.max(parseInt(params.get("w"), 10) || CUR, 0), Math.max(weeks.length - 1, 0));
   if (params.get("w") === "0") sel = 0;
   var tab = (location.hash || (weeks.length ? "#week" : "#plan")).slice(1);
-  if (["week", "review", "month", "plan", "cal"].indexOf(tab) === -1) tab = weeks.length ? "week" : "plan";
+  if (["week", "review", "month", "plan", "cal", "wins"].indexOf(tab) === -1) tab = weeks.length ? "week" : "plan";
 
   /* ---------------- state ---------------- */
   var KEY = "dranbleiben:" + cid + ":v1";
@@ -167,7 +167,7 @@
         }).join("") + "</div>" +
         (C.coachNote ? '<div class="callout"><span class="ic">💡</span><div><b>ملاحظة من ' + esc(CFG.coachName || "المدرب") + "</b>" + esc(C.coachNote) + "</div></div>" : "") +
         '<nav class="tabs" role="tablist">' +
-          tabBtn("week", "📅", "الأسبوع") + tabBtn("review", "🔁", "المراجعة الأسبوعية") + tabBtn("month", "🗺️", "الشهر") + tabBtn("cal", "📆", "الكالندر") + tabBtn("plan", "🎯", "الخطة والمصادر") +
+          tabBtn("week", "📅", "الأسبوع") + tabBtn("review", "🔁", "المراجعة الأسبوعية") + tabBtn("month", "🗺️", "الشهر") + tabBtn("cal", "📆", "الكالندر") + tabBtn("wins", "🏆", "الإنجازات") + tabBtn("plan", "🎯", "الخطة والمصادر") +
         "</nav>" +
         '<div id="tabBody" class="tab-body"></div>' +
       "</div>";
@@ -180,13 +180,13 @@
     renderTab();
   }
   function tabBtn(id, ic, label) {
-    return '<button type="button" role="tab" class="tab' + (tab === id ? " active" : "") + '" aria-selected="' + (tab === id) + '" data-tab="' + id + '"><span aria-hidden="true">' + ic + "</span> " + label + (C.tabSuffix && (C.tabSuffixSkip || []).indexOf(id) === -1 ? ' <span class="tab-suffix" lang="de">' + esc(C.tabSuffix) + "</span>" : "") + "</button>";
+    return '<button type="button" role="tab" class="tab' + (tab === id ? " active" : "") + '" aria-selected="' + (tab === id) + '" data-tab="' + id + '"><span aria-hidden="true">' + ic + "</span> " + label + (C.tabSuffix && id !== "wins" && (C.tabSuffixSkip || []).indexOf(id) === -1 ? ' <span class="tab-suffix" lang="de">' + esc(C.tabSuffix) + "</span>" : "") + "</button>";
   }
 
   function renderTab() {
     var body = document.getElementById("tabBody");
     app.classList.toggle("page-wide", tab === "cal" && C.calendarMode === "week" && weeks.length > 0);
-    if (!weeks.length && tab !== "plan" && tab !== "cal") {
+    if (!weeks.length && tab !== "plan" && tab !== "cal" && tab !== "wins") {
       body.innerHTML = '<div class="empty-state">🕐 محمد لسه بيجهّز خطة أسبوعك الأول. هتظهر هنا قريب!<br><button type="button" class="btn btn-sm" style="margin-top:14px" id="goPlan">🎯 شوف خطتك الكاملة</button></div>';
       document.getElementById("goPlan").addEventListener("click", function () { tab = "plan"; history.replaceState(null, "", location.search + "#plan"); render(); });
       return;
@@ -195,6 +195,7 @@
     else if (tab === "review") renderReview(body);
     else if (tab === "month") renderMonth(body);
     else if (tab === "cal") renderCal(body);
+    else if (tab === "wins") renderWins(body);
     else renderPlan(body);
   }
 
@@ -373,6 +374,105 @@
     });
   }
 
+
+  /* ---- achievements tab: badges + certificates ---- */
+  function allStats() {
+    var s = { done: 0, min: 0, perfect: 0, reasons: 0, tags: {}, weeksDone: 0, reviews: 0, best: 0 };
+    var list = [];
+    weeks.forEach(function (w) {
+      var ws = weekStats(w);
+      if (ws.total && ws.pct >= 80) s.weeksDone++;
+      w.days.forEach(function (d) {
+        if (!d.tasks.length) return;
+        var ds = dayStats(w, d);
+        list.push({ date: d.date, done: ds.done });
+        if (ds.done === ds.total) s.perfect++;
+        d.tasks.forEach(function (t, ti) {
+          var st = S.t[tid(w, d.idx, ti)] || {};
+          if (st.s === "done") { s.done++; s.min += +t.min || 0; if (t.tag) s.tags[t.tag] = (s.tags[t.tag] || 0) + 1; }
+          if (st.s === "missed" && st.r && String(st.r).trim()) s.reasons++;
+        });
+      });
+    });
+    Object.keys(S.reviews).forEach(function (k) { if (S.reviews[k] && S.reviews[k].score) s.reviews++; });
+    list.sort(function (a, b) { return a.date - b.date; });
+    var run = 0;
+    list.forEach(function (x) { if (x.date > TODAY) return; if (x.done > 0) { run++; s.best = Math.max(s.best, run); } else run = 0; });
+    return s;
+  }
+  function weekPct(n) { var w = weeks[n - 1]; return w ? weekStats(w).pct : 0; }
+  function longDate(d) {
+    try { return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return D.iso(d); }
+  }
+  function renderWins(body) {
+    var A = window.DBA, V = window.DBV, ar = A.ar, B = A.badge, s = allStats();
+    var list = [
+      B("first", "🌱", "أول خطوة", "خلّص أول تاسك", s.done, 1, "mint"),
+      B("perfect", "✅", "يوم كامل", "خلّص كل تاسكات يوم", s.perfect, 1, "mint"),
+      B("streak3", "🔥", "٣ أيام ورا بعض", "٣ أيام مذاكرة من غير وقفة", s.best, 3, "fire"),
+      B("streak7", "⚡", "٧ أيام ورا بعض", "٧ أيام مذاكرة من غير وقفة", s.best, 7, "gold"),
+      B("week", "📅", "أول أسبوع", "خلّص ٨٠٪ من أسبوع", s.weeksDone, 1, "gold"),
+      B("min100", "⏱️", "١٠٠ دقيقة", "ذاكر ١٠٠ دقيقة", s.min, 100, "mint"),
+      B("min500", "🏃", "٥٠٠ دقيقة", "ذاكر ٥٠٠ دقيقة", s.min, 500, "gold"),
+      B("min1000", "🏔️", "١٠٠٠ دقيقة", "ذاكر ١٠٠٠ دقيقة", s.min, 1000, "forest"),
+      B("voice", "🎙️", "صوتك وصل", "خلّص ٥ تاسكات Sprechen", s.tags.Sprechen || 0, 5, "forest"),
+      B("ear", "🎧", "ودن ألماني", "خلّص ١٠ تاسكات Hören", s.tags["Hören"] || 0, 10, "forest"),
+      B("honest", "🤝", "Ehrlichkeit", "تاسك فاتك؟ كتبت السبب بصراحة", s.reasons, 1, "mint"),
+      B("review", "🔁", "المراجِع", "عملت مراجعة أسبوعية", s.reviews, 1, "mint")
+    ];
+    (C.chapters || []).forEach(function (ch, i) {
+      list.push(B("ch" + i, "📘", ch.title, "خلّص " + ch.title + (ch.week ? " (٨٠٪ من الأسبوع " + ar(ch.week) + ")" : ""), ch.done || (ch.week && weekPct(ch.week) >= 80) ? 1 : 0, 1, "forest"));
+    });
+    (C.levels || []).forEach(function (lv, i) {
+      list.push(B("lv" + i, "🎓", "مستوى " + lv.title, "خلّص مستوى " + lv.title, lv.done ? 1 : 0, 1, "gold"));
+    });
+    var g = A.grid(list);
+    var n = Math.max(4, weeks.length);
+    var certs = weeks.map(function (w) {
+      var ws = weekStats(w), on = ws.total > 0 && ws.pct >= 80;
+      return '<div class="cert-card' + (on ? " on" : "") + '"><span class="cert-ic">🎓</span><div class="cert-card-b"><b>شهادة ' + esc(w.title) + '</b><span class="muted">' + range(w) + "</span>" +
+        '<div class="cert-card-p"><div class="progress"><i style="width:' + Math.min(100, Math.round(ws.pct / 80 * 100)) + '%"></i></div><small>' + ar(ws.pct) + "٪ / ٨٠٪</small></div></div>" +
+        '<button type="button" class="btn btn-sm' + (on ? " btn-primary" : "") + '" data-cert="w' + w.i + '"' + (on ? "" : " disabled") + ">" + (on ? "اطلع الشهادة" : "🔒 محتاج ٨٠٪") + "</button></div>";
+    });
+    (C.levels || []).forEach(function (lv, i) {
+      var on = !!lv.done;
+      certs.push('<div class="cert-card lvl' + (on ? " on" : "") + '"><span class="cert-ic">🏅</span><div class="cert-card-b"><b>شهادة مستوى ' + esc(lv.title) + '</b><span class="muted">' + (on ? "اتفتحت " + esc(D.fmtDay(D.parseDate(lv.done) || TODAY)) : "بتتفتح لما تخلّص المستوى ده") + "</span></div>" +
+        '<button type="button" class="btn btn-sm' + (on ? " btn-primary" : "") + '" data-cert="l' + i + '"' + (on ? "" : " disabled") + ">" + (on ? "اطلع الشهادة" : "🔒 لسه") + "</button></div>");
+    });
+    body.innerHTML =
+      '<div class="wins-hero card mat">' +
+        '<div class="wins-txt"><span class="chip">🏆 إنجازاتك</span><h3>فتحت <b>' + ar(g.on) + "</b> من " + ar(g.total) + " شارة</h3>" +
+          '<div class="progress"><i style="width:' + Math.round(g.on / g.total * 100) + '%"></i></div>' +
+          '<div class="wins-kpis"><span><b>🔥 ' + ar(s.best) + "</b>أطول سلسلة</span><span><b>⏱ " + ar(s.min) + "</b>دقيقة</span><span><b>✓ " + ar(s.done) + "</b>تاسك</span></div></div>" +
+        '<figure class="wins-chart"><svg id="winsBars" viewBox="0 0 520 300" role="img" aria-label="أعمدة ثلاثية الأبعاد لنسبة إنجاز كل أسبوع"></svg><figcaption>إنجاز كل أسبوع (3D)</figcaption></figure>' +
+      "</div>" +
+      '<h3 class="wins-h">🏅 الشارات <small>لفّ على أي شارة مفتوحة</small></h3>' + g.html +
+      '<h3 class="wins-h">🎓 الشهادات</h3><div class="cert-cards">' + certs.join("") + "</div>" +
+      '<p class="muted wins-note">(الشهادات دي تحفيزية عشان نحتفل بيك وبمجهودك، مش شهادات رسمية معتمدة)</p>';
+    var vals = [], states = [], labels = [];
+    for (var k = 0; k < n; k++) {
+      var w = weeks[k], ws = w ? weekStats(w) : null;
+      vals.push(ws ? ws.pct / 100 : 0);
+      states.push(!w || w.start > TODAY ? "lock" : ws.pct >= 80 ? "done" : ws.pct ? "part" : "todo");
+      labels.push("أسبوع " + ar(k + 1));
+    }
+    V.isoBars(document.getElementById("winsBars"), { values: vals, states: states, labels: labels, today: weeks.length ? CUR : -1 });
+    body.querySelectorAll("[data-cert]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var key = b.dataset.cert, o;
+        if (key[0] === "w") {
+          var w = weeks[+key.slice(1)], ws = weekStats(w);
+          o = { name: C.name, title: "شهادة إتمام", reason: "علشان خلّص «" + w.title + "» بنسبة " + ar(ws.pct) + "٪", stats: [ar(ws.done) + " تاسك", ar(ws.minDone) + " دقيقة", ar(s.best) + " أيام ورا بعض"], date: longDate(w.end < TODAY ? w.end : TODAY) };
+        } else {
+          var lv = C.levels[+key.slice(1)];
+          o = { name: C.name, title: "شهادة إتمام مستوى", reason: "علشان خلّص مستوى " + lv.title + " في الألماني مع Dranbleiben", stats: [ar(s.done) + " تاسك", ar(s.min) + " دقيقة", ar(s.best) + " أيام ورا بعض"], date: longDate(D.parseDate(lv.done) || TODAY) };
+        }
+        o.wa = "محمد! طلعت شهادتي 🎓🎉 — " + o.reason;
+        A.open(o);
+      });
+    });
+  }
+
   /* ---- calendar tab ---- */
   var calView = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
   var MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
@@ -439,7 +539,7 @@
   /* big one-week calendar: every task inside its day, checkable (same marks as the week tab) */
   function renderCalWeek(body) {
     var w = weeks[sel];
-    var html = weekSwitcher() + '<div class="card wcal" id="wcal">';
+    var html = weekSwitcher() + '<div class="card wcal" id="wcal" style="--wd:' + w.days.length + '">';
     w.days.forEach(function (d) {
       var isToday = D.iso(d.date) === D.iso(TODAY), past = d.date < TODAY;
       html += '<section class="wcal-day' + (isToday ? " is-today" : "") + (past ? " is-past" : "") + '">' +
@@ -476,7 +576,11 @@
   /* ---- plan tab ---- */
   function weekNumber() {
     if (C.demo) return (C.demoCurrentWeek || 0) + 1;
-    if (weeks.length && weeks[0].start) return TODAY < weeks[0].start ? 0 : Math.floor((TODAY - weeks[0].start) / (7 * 864e5)) + 1;
+    if (weeks.length && weeks[0].start) {
+      if (TODAY < weeks[0].start) return 0;
+      for (var i = 0; i < weeks.length; i++) if (TODAY >= weeks[i].start && TODAY <= weeks[i].end) return i + 1;
+      return weeks.length + Math.floor((TODAY - weeks[weeks.length - 1].end) / (7 * 864e5)) + 1;
+    }
     var st = D.parseDate(C.startDate);
     if (!st) return 0;
     return Math.floor((D.startOfWeek(TODAY) - D.startOfWeek(st)) / (7 * 864e5)) + 1;
@@ -541,7 +645,7 @@
     return "⬜ " + t.t;
   }
   function findToday() {
-    for (var i = 0; i < weeks.length; i++) for (var d = 0; d < 7; d++) if (D.iso(weeks[i].days[d].date) === D.iso(TODAY)) return { w: weeks[i], d: weeks[i].days[d] };
+    for (var i = 0; i < weeks.length; i++) for (var d = 0; d < weeks[i].days.length; d++) if (D.iso(weeks[i].days[d].date) === D.iso(TODAY)) return { w: weeks[i], d: weeks[i].days[d] };
     return null;
   }
   function sendToday() {

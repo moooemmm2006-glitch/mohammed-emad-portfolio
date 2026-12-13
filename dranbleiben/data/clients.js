@@ -23,7 +23,9 @@ window.CLIENTS = {
   demo: {
     demo: true,
     hidden: true,                  // مش بيظهر في قايمة العملاء — بس صفحته شغالة للتجربة
-    demoCurrentWeek: 1,            // رقم الأسبوع اللي يظهر على إنه "الأسبوع الحالي" (من 0)
+    demoCurrentWeek: 1,
+    chapters: [{ title: "Kapitel 1", week: 1 }, { title: "Kapitel 2", week: 2 }],
+    levels: [{ title: "A1.1", done: "" }],            // رقم الأسبوع اللي يظهر على إنه "الأسبوع الحالي" (من 0)
     name: "تجريبية",
     emoji: "📘",
     age: 26,
@@ -122,10 +124,12 @@ window.CLIENTS = {
    ⚠ الكود عمره ما يتكتب هنا — مكانه Vercel بس.
    ========================================================================= */
 /* عدد العملاء الحاليين اللي بيظهر في الموقع — غيّره بإيدك. */
-window.CLIENTS_ACTIVE = 2;
+window.CLIENTS_ACTIVE = 3;
 
 window.CLIENT_LIST = [
-  { id: "amir", name: "محمد عرفة", badge: "العميل الأول" }
+  { id: "amir", name: "Mohamed Arafa" },
+  { id: "reem", name: "Doc Reem" },
+  { id: "sily", name: "Mrs. Sily" }
 ];
 
 /* بيحمّل ملف العميل بتاعه بس في صفحته (والسيرفر مش بيديه غير لو الكود صح) */
