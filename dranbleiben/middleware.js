@@ -10,7 +10,7 @@
 export const config = { matcher: ["/client", "/client.html", "/data/clients/:path*"] };
 
 const PUBLIC = new Set(["demo"]);
-const OPEN_UNTIL_PASS = new Set(["reem"]);
+const OPEN_UNTIL_PASS = new Set(["reem", "sily"]);
 const YEAR = 60 * 60 * 24 * 365;
 
 function cleanId(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9_-]/g, ""); }

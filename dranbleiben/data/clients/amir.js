@@ -6,7 +6,7 @@
    ========================================================================= */
 window.CLIENTS = window.CLIENTS || {};
 window.CLIENTS.amir = {
-  name: "محمد عرفة",
+  name: "Mohamed Arafa",
   emoji: "",                     // سيبها فاضية = من غير صورة
   tabSuffix: "A1",               // بيتكتب جنب التابات (الأسبوع A1، الشهر A1…)
   tabSuffixSkip: ["cal"],        // التابات اللي من غيره

@@ -6,7 +6,7 @@
    ========================================================================= */
 window.CLIENTS = window.CLIENTS || {};
 window.CLIENTS.reem = {
-  name: "دكتور ريم",
+  name: "Doc Reem",
   emoji: "",                     // سيبها فاضية = من غير صورة
   tabSuffix: "A1",               // بيتكتب جنب التابات (الأسبوع A1، الشهر A1…)
   tabSuffixSkip: ["cal"],        // التابات اللي من غيره
