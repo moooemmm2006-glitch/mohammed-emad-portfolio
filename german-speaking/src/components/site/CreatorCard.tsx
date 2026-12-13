@@ -9,7 +9,7 @@ import { TiltDiv } from "../level/Tilt";
 import { useSite } from "./SiteProvider";
 
 /** The owner's web design & automation studio, which built this site. */
-const MADE_BY_URL = "https://mohammed-emad-portfolio.vercel.app/";
+const MADE_BY_URL = "https://me-webdev.vercel.app/";
 
 // The site owner and his YouTube channel. Calm placements only: the footer of every page and the end
 // of the level pages — never between lessons, no pop-ups, nothing that plays by itself.

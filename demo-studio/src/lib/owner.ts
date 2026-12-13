@@ -8,7 +8,7 @@ export const OWNER = {
   whatsapp: "201105684641",
   whatsappDisplay: "+20 110 568 4641",
   email: "mohammed.emad.official110@gmail.com",
-  portfolioUrl: "https://mohammed-emad-portfolio.vercel.app",
+  portfolioUrl: "https://me-webdev.vercel.app",
   instagram: "https://www.instagram.com/me.web.design/",
 } as const;
 

@@ -54,7 +54,7 @@
 | `TURSO_DATABASE_URL` | ✅ | قاعدة Turso (ممكن نفس اللي عندك: الاستوديو بيعمل جداول `demo_*` بس) |
 | `TURSO_AUTH_TOKEN` | ✅ | توكن Turso |
 | `BLOB_READ_WRITE_TOKEN` | ✅ للصور | بيتعمل أوتوماتيك لما تضيف Blob Store للمشروع على Vercel |
-| `NEXT_PUBLIC_SITE_URL` | ✅ | الدومين اللي اللينكات بتتبعت منه، مثلاً `https://mohammed-emad-portfolio.vercel.app` |
+| `NEXT_PUBLIC_SITE_URL` | ✅ | الدومين اللي اللينكات بتتبعت منه، مثلاً `https://me-webdev.vercel.app` |
 | `TELEGRAM_BOT_TOKEN` | اختياري | توكن البوت |
 | `TELEGRAM_CHAT_ID` | اختياري | الشات اللي التنبيهات توصله |
 | `CUSTOM_DOMAINS` | اختياري | دومينات العملاء: `englishdose.com=english-dose,www.englishdose.com=english-dose` |
@@ -69,7 +69,7 @@
 2. ضيف متغيرات البيئة اللي فوق، وضيف **Storage ← Blob** للمشروع.
 3. Deploy. الاستوديو هيبقى على `https://mohammed-emad-portfolio-fjko.vercel.app/studio`.
 4. **نفس الدومين (ثقة أكتر)**: `vercel.json` في البورتفوليو بيعمل rewrite لـ `/demo`، `/s`، `/studio`، `/api`، `/_next` على `https://mohammed-emad-portfolio-fjko.vercel.app`.
-   - النتيجة: اللينك اللي بتبعته بيبقى `https://mohammed-emad-portfolio.vercel.app/demo/english-dose`.
+   - النتيجة: اللينك اللي بتبعته بيبقى `https://me-webdev.vercel.app/demo/english-dose`.
    - لو اسم المشروع طلع مختلف، غيّر الرابط في `vercel.json` (٦ سطور).
    - وخلي `NEXT_PUBLIC_SITE_URL` = دومين البورتفوليو.
 
