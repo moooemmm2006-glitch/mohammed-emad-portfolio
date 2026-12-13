@@ -203,3 +203,20 @@ window.DB = (function () {
     navToggle: navToggle, reveal: reveal
   };
 })();
+
+/* developer credit: 3D tilt + wobble on click */
+(function () {
+  var pill = document.querySelector('.fc-pill');
+  if (!pill || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  pill.addEventListener('pointermove', function (e) {
+    var r = pill.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    pill.style.setProperty('--ry', (x * 22).toFixed(1) + 'deg');
+    pill.style.setProperty('--rx', (-y * 18).toFixed(1) + 'deg');
+  });
+  pill.addEventListener('pointerleave', function () { pill.style.setProperty('--rx', '0deg'); pill.style.setProperty('--ry', '0deg'); });
+  pill.addEventListener('click', function () {
+    pill.classList.remove('fc-wobble'); void pill.offsetWidth; pill.classList.add('fc-wobble');
+  });
+  pill.addEventListener('animationend', function () { pill.classList.remove('fc-wobble'); });
+})();
