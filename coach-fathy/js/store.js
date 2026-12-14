@@ -134,7 +134,7 @@ window.FK = window.FK || {};
   function setSess(s) { if (s) localStorage.setItem(SKEY, JSON.stringify(s)); else localStorage.removeItem(SKEY); }
   function storeAuth(r) {
     var s = { access_token: r.access_token, refresh_token: r.refresh_token,
-      expires_at: Date.now() + (r.expires_in || 3600) * 1000, email: r.user && r.user.email };
+      expires_at: Date.now() + (r.expires_in || 3600) * 1000, email: r.user && r.user.email, uid: r.user && r.user.id };
     setSess(s); return s;
   }
   function authFetch(path, body) {
@@ -171,7 +171,8 @@ window.FK = window.FK || {};
   }
   var CLIENT_COLS = ["id", "code", "name", "phone", "gender", "age", "height_cm", "start_date", "months", "goal",
     "start_weight", "target_weight", "start_waist", "start_chest", "start_arm", "start_hips", "start_fat",
-    "activity", "status", "training_plan", "meals_plan", "tips", "calories", "protein", "carbs", "fats", "private_notes", "show_public", "public_name"];
+    "activity", "status", "training_plan", "meals_plan", "tips", "calories", "protein", "carbs", "fats", "private_notes", "show_public", "public_name",
+    "diet_pdf", "diet_pdf_name", "workout_pdf", "workout_pdf_name"];
   var CI_COLS = ["id", "client_id", "week_no", "date", "weight", "waist", "chest", "arm", "hips", "body_fat",
     "workouts", "adherence", "energy", "sleep", "client_note", "coach_note", "source"];
   function pick(o, cols) { var r = {}; cols.forEach(function (k) { if (o[k] !== undefined) r[k] = o[k] === "" ? null : o[k]; }); return r; }
@@ -243,6 +244,44 @@ window.FK = window.FK || {};
       { Prefer: "resolution=merge-duplicates,return=minimal" }).then(function () { return d; });
   };
 
+  /* ---------- PDF plans (diet / workout) ---------- */
+  function rand() {
+    var a = new Uint8Array(10); (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  function jwtSub(t) {
+    try { return JSON.parse(atob(t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub; } catch (e) { return null; }
+  }
+  Local.uploadPdf = function (file) {
+    if (file.size > 3 * 1024 * 1024) return Promise.reject(new Error("في الوضع التجريبي الملف لازم يكون أقل من 3 ميجا."));
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () { res(fr.result); };
+      fr.onerror = function () { rej(new Error("تعذّر قراءة الملف")); };
+      fr.readAsDataURL(file);
+    });
+  };
+  Cloud.uploadPdf = function (file, kind) {
+    return token().then(function (t) {
+      if (!t) throw new Error("سجّل دخول الأول.");
+      var uid = (getSess() || {}).uid || jwtSub(t);
+      var path = uid + "/" + (kind || "plan") + "-" + rand() + ".pdf";
+      return fetch(SB + "/storage/v1/object/plans/" + path, {
+        method: "POST",
+        headers: { apikey: AKEY, Authorization: "Bearer " + t, "Content-Type": "application/pdf", "x-upsert": "false" },
+        body: file
+      }).then(function (r) {
+        if (r.ok) return SB + "/storage/v1/object/public/plans/" + path;
+        return r.text().then(function (txt) {
+          if (/bucket/i.test(txt) && /not.?found/i.test(txt)) throw new Error("لازم تشغّل تحديث قاعدة البيانات الأول (مخزن ملفات PDF).");
+          if (/security|policy|unauthor/i.test(txt) || r.status === 403) throw new Error("مفيش صلاحية رفع ملفات. شغّل تحديث قاعدة البيانات الأول.");
+          if (r.status === 413 || /too large|size/i.test(txt)) throw new Error("الملف كبير أوي.");
+          throw new Error("فشل رفع الملف. جرّب تاني.");
+        });
+      });
+    });
+  };
+
   FK.store = CLOUD ? Cloud : Local;
 
   /* merge saved site settings into FK_CONFIG (same object everywhere) */
@@ -253,54 +292,6 @@ window.FK = window.FK || {};
   };
 
   /* ---------------- demo seed ---------------- */
-  var TRAIN_CUT = [
-    "# السبت — صدر + تراي", "بنش برس بار | 4 | 8-10", "إنكلاين دمبل | 3 | 10-12", "تفتيح كابل | 3 | 12-15", "تراي حبل | 3 | 12-15", "كارديو مشي سريع | 1 | 20 دقيقة",
-    "# الأحد — ضهر + باي", "سحب عالي | 4 | 10-12", "تجديف بار | 3 | 8-10", "سحب أرضي | 3 | 12", "باي بار | 3 | 10-12",
-    "# الاتنين — راحة / مشي 8000 خطوة",
-    "# التلات — رجل", "سكوات | 4 | 8-10", "ليج برس | 3 | 12", "رجل خلفي | 3 | 12-15", "سمانة | 4 | 15",
-    "# الأربع — كتف + بطن", "ضغط كتف دمبل | 4 | 10", "رفرفة جانبي | 4 | 12-15", "بلانك | 3 | 45 ثانية", "كارديو HIIT | 1 | 15 دقيقة",
-    "# الخميس — فول بادي خفيف", "ديدلفت روماني | 3 | 10", "ضغط | 3 | أقصى عدد", "عقلة مساعدة | 3 | 8",
-    "# الجمعة — راحة"
-  ].join("\n");
-  var MEALS_CUT = [
-    "# الفطار", "3 بيض مسلوق + 2 توست أسمر", "خيار وطماطم",
-    "# الغدا", "200 جم صدور فراخ مشوية", "150 جم رز أو بطاطس مسلوقة", "سلطة خضرا كبيرة",
-    "# سناك", "زبادي لايت + تفاحة",
-    "# العشا", "علبة تونة مصفّاة + خضار", "أو 250 جم جبنة قريش"
-  ].join("\n");
-  var TIPS = "3 لتر ميه في اليوم على الأقل\nنوم 7-8 ساعات\n8000 خطوة يوميًا\nوجبة حرة واحدة في الأسبوع";
-
-  var TRAIN_BULK = [
-    "# السبت — صدر + كتف أمامي", "بنش برس بار | 5 | 5-8", "إنكلاين بار | 4 | 8", "متوازي | 3 | 8-10", "ضغط كتف بار | 4 | 8",
-    "# الأحد — ضهر", "ديدلفت | 4 | 5", "عقلة | 4 | 6-8", "تجديف دمبل | 3 | 10", "شراغ | 3 | 12",
-    "# الاتنين — راحة",
-    "# التلات — رجل", "سكوات | 5 | 5-8", "ليج برس | 4 | 10", "رجل أمامي | 3 | 12", "سمانة | 4 | 12",
-    "# الأربع — دراع", "باي بار | 4 | 8-10", "هامر | 3 | 10", "تراي فرنساوي | 4 | 10", "تراي حبل | 3 | 12",
-    "# الخميس — كتف + بطن", "رفرفة جانبي | 4 | 12", "رفرفة خلفي | 3 | 15", "رفع رجل معلّق | 3 | 12",
-    "# الجمعة — راحة"
-  ].join("\n");
-  var MEALS_BULK = [
-    "# الفطار", "4 بيض + 3 توست + عسل", "كوباية لبن",
-    "# سناك", "شوفان 80 جم + موزة + زبدة فول سوداني",
-    "# الغدا", "250 جم لحمة أو فراخ", "250 جم رز", "سلطة",
-    "# بعد التمرين", "سكوب واي بروتين + موزتين",
-    "# العشا", "جبنة قريش + 3 توست + خضار"
-  ].join("\n");
-  var TRAIN_HOME = [
-    "# اليوم 1 — فول بادي", "سكوات بوزن الجسم | 4 | 20", "ضغط | 4 | أقصى عدد", "لانجز | 3 | 12 لكل رجل", "بلانك | 3 | 45 ثانية",
-    "# اليوم 2 — كارديو", "نط حبل / جري في المكان | 5 | دقيقتين", "بيربي | 4 | 12",
-    "# اليوم 3 — راحة / مشي 8000 خطوة",
-    "# اليوم 4 — فول بادي", "جلوت بريدج | 4 | 15", "ضغط مايل | 4 | 12", "تجديف بزجاجات ميه | 4 | 15", "ماونتن كلايمبر | 3 | 30 ثانية",
-    "# اليوم 5 — HIIT", "20 ثانية شغل / 10 راحة | 8 | جولات",
-    "# اليوم 6 — راحة", "# اليوم 7 — راحة"
-  ].join("\n");
-  FK.templates = {
-    gym_cut: { label: "جيم — تنشيف", training: TRAIN_CUT, meals: MEALS_CUT },
-    gym_bulk: { label: "جيم — تضخيم", training: TRAIN_BULK, meals: MEALS_BULK },
-    home: { label: "تمرين بيت", training: TRAIN_HOME, meals: MEALS_CUT },
-    tips: TIPS
-  };
-
   function seed() {
     var today = new Date();
     function daysAgo(n) { return isoDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() - n)); }
@@ -320,7 +311,7 @@ window.FK = window.FK || {};
         id: id, code: i === 0 ? "DEMO2026" : "DEMO000" + (i + 1), name: p.name, show_public: i < 5, phone: "", gender: p.gender, age: p.age,
         height_cm: p.h, start_date: daysAgo(p.weeks * 7 - 3), months: 5, goal: p.goal, start_weight: p.sw, target_weight: p.tw,
         start_waist: Math.round(p.sw * 1.02), start_chest: Math.round(p.sw * 1.1), start_arm: 36, start_hips: Math.round(p.sw * 1.08), start_fat: p.goal === "bulk" ? 13 : 28,
-        activity: "med", status: "active", training_plan: TRAIN_CUT, meals_plan: MEALS_CUT, tips: TIPS,
+        activity: "med", status: "active", training_plan: "", meals_plan: "", tips: "",
         calories: cal, protein: Math.round(p.tw * 2), carbs: Math.round(cal * 0.4 / 4), fats: Math.round(cal * 0.25 / 9),
         private_notes: "", created_at: daysAgo(p.weeks * 7 - 3)
       });

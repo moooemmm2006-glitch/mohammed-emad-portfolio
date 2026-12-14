@@ -180,3 +180,30 @@ returns json language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.public_clients() from public;
 grant execute on function public.public_clients() to anon, authenticated;
+
+-- ---------- PDF plans: diet + workout files per client ----------
+-- Safe to run again. Adds 4 columns and a "plans" storage bucket for PDF files.
+alter table public.clients add column if not exists diet_pdf         text;
+alter table public.clients add column if not exists diet_pdf_name    text;
+alter table public.clients add column if not exists workout_pdf      text;
+alter table public.clients add column if not exists workout_pdf_name text;
+
+-- Files get long random names, so only someone who has the client's page (password) sees the link.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('plans', 'plans', true, 20971520, array['application/pdf'])
+on conflict (id) do update set public = true, file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+-- The signed-in coach can upload / replace / delete files only inside their own folder.
+drop policy if exists "plans: coach read"   on storage.objects;
+drop policy if exists "plans: coach upload" on storage.objects;
+drop policy if exists "plans: coach update" on storage.objects;
+drop policy if exists "plans: coach delete" on storage.objects;
+create policy "plans: coach read"   on storage.objects for select to authenticated
+  using (bucket_id = 'plans' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "plans: coach upload" on storage.objects for insert to authenticated
+  with check (bucket_id = 'plans' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "plans: coach update" on storage.objects for update to authenticated
+  using (bucket_id = 'plans' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "plans: coach delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'plans' and (storage.foldername(name))[1] = auth.uid()::text);

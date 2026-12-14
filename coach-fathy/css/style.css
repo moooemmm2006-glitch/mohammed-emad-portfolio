@@ -578,6 +578,49 @@ input[type=range] { padding: 0; accent-color: var(--lime); background: transpare
 .adm-cl-info small { color: var(--muted); }
 .adm-cl-pw { direction: ltr; font-family: var(--num); letter-spacing: .08em; color: var(--lime); background: rgba(201,247,58,.08); padding: .25rem .55rem; border-radius: 8px; }
 
+/* ---------- PDF plans ---------- */
+.pdf-slots { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pdf-slot { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; border-radius: 14px; border: 1.5px dashed var(--line2); background: var(--bg2); transition: border-color .25s, background .25s; }
+.pdf-slot.has { border-style: solid; border-color: var(--lime-line); background: var(--lime-soft); }
+.pdf-slot.busy { opacity: .6; pointer-events: none; }
+.pdf-ic { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,107,107,.12); color: #ff8a8a; }
+.pdf-ic svg { width: 26px; height: 26px; }
+.pdf-slot.has .pdf-ic, .pdf-card:not(.empty-pdf) .pdf-ic { background: rgba(201,247,58,.14); color: var(--lime); }
+.pdf-ic.big { width: 64px; height: 64px; border-radius: 16px; }
+.pdf-ic.big svg { width: 36px; height: 36px; }
+.pdf-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.pdf-txt b { font-size: 1rem; }
+.pdf-txt small { color: var(--muted); font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdf-file { direction: ltr; text-align: right; font-family: var(--num); font-size: .8rem; color: var(--lime); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdf-acts { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; }
+.pdf-pick { cursor: pointer; }
+.pdf-card { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; padding: 1.3rem; border-radius: 16px; border: 1px solid var(--lime-line);
+  background: radial-gradient(120% 140% at 100% 0%, rgba(201,247,58,.1), transparent 60%), var(--bg2); }
+.pdf-card.empty-pdf { border: 1.5px dashed var(--line2); background: var(--bg2); }
+.pdf-card .pdf-txt small { white-space: normal; }
+.pdf-frame { display: block; width: 100%; height: 72vh; margin-top: 1rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+@media (max-width: 700px) { .pdf-frame { display: none; } .pdf-card .pdf-acts { width: 100%; } .pdf-card .pdf-acts .btn { flex: 1; justify-content: center; } }
+
+/* ---------- daily follow-up ---------- */
+.daily { margin-top: 1.2rem; border-color: var(--line2); background: linear-gradient(180deg, rgba(37,211,102,.05), transparent 40%), var(--card); }
+.daily-h { display: flex; gap: .9rem; align-items: center; margin-bottom: 1.1rem; }
+.daily-h h3 { margin: 0; }
+.daily-h p { margin: .15rem 0 0; color: var(--muted); font-size: .9rem; }
+.daily-ic { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: rgba(37,211,102,.12); color: #25d366; }
+.daily-ic svg { width: 26px; height: 26px; }
+.daily-grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: .9rem; }
+.daily-water { margin-top: .9rem; }
+.water-row { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; }
+.water-row input { max-width: 110px; }
+.water-cups { display: flex; gap: 4px; }
+.water-cups i { width: 12px; height: 20px; border-radius: 3px 3px 5px 5px; border: 1.5px solid rgba(90,170,255,.45); background: transparent; }
+.water-cups i.on { background: #5aaaff; border-color: #5aaaff; }
+.water-cups i.half { background: linear-gradient(0deg, #5aaaff 50%, transparent 50%); border-color: #5aaaff; }
+.daily-photos { margin-top: .9rem; color: var(--muted); }
+.btn-wa { background: #25d366; color: #06280f; border-color: transparent; font-weight: 700; }
+.btn-wa:hover { background: #2fe072; }
+.btn-wa svg { width: 18px; height: 18px; }
+.daily textarea { min-height: 0; height: 64px; resize: vertical; }
 /* ---------- "Created by" credit ---------- */
 footer.foot .credit { justify-content: center; margin-top: 1.8rem; padding-top: 1.8rem; border-top: 1px dashed var(--line); perspective: 700px; }
 .credit-card { direction: ltr; display: inline-flex; flex-direction: column; align-items: center; gap: .2rem; padding: 1.1rem 2.4rem 1.2rem; border-radius: 22px; text-decoration: none; color: var(--text);

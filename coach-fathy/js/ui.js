@@ -117,6 +117,38 @@ window.FK = window.FK || {};
     return macros + meals + tipsH;
   }
 
+  /* -------- PDF plan card (diet / workout) -------- */
+  var PDF_META = {
+    diet: { title: "نظامك الغذائي", sub: "النظام الكامل من الكوتش: الوجبات والكميات والقواعد.", empty: "الكوتش لسه مرفعش النظام الغذائي.", field: "meals_plan" },
+    workout: { title: "خطة تمرينك", sub: "الخطة الكاملة من الكوتش: الأيام والتمارين والجولات.", empty: "الكوتش لسه مرفعش خطة التمرين.", field: "training_plan" }
+  };
+  function planPdfHTML(c, kind) {
+    var m = PDF_META[kind], url = c[kind + "_pdf"], name = c[kind + "_pdf_name"] || "ملف PDF";
+    if (!url) {
+      if (kind === "workout" && String(c.training_plan || "").trim()) return trainingHTML(c.training_plan);
+      if (kind === "diet" && String(c.meals_plan || "").trim()) return mealsHTML(c);
+      return '<div class="pdf-card empty-pdf"><div class="pdf-ic big" aria-hidden="true">' + PDF_SVG + '</div><div class="pdf-txt"><b>' + m.empty + "</b><small>أول ما يرفعه هيظهر هنا.</small></div></div>";
+    }
+    var iframe = /^data:/.test(url) ? "" : '<iframe class="pdf-frame" src="' + esc(url) + '#toolbar=0&navpanes=0" title="' + esc(m.title) + '" loading="lazy"></iframe>';
+    return '<div class="pdf-card"><div class="pdf-ic big" aria-hidden="true">' + PDF_SVG + "</div>" +
+      '<div class="pdf-txt"><b>' + m.title + "</b><small>" + m.sub + '</small><span class="pdf-file">' + esc(name) + "</span></div>" +
+      '<div class="pdf-acts"><a class="btn btn-primary" data-pdf="' + esc(url) + '" target="_blank" rel="noopener">افتح الـ PDF <span class="arr">↗</span></a>' +
+      '<a class="btn btn-ghost" data-pdf="' + esc(url) + '" data-dl="' + esc(name) + '">تحميل</a></div></div>' + iframe;
+  }
+  var PDF_SVG = '<svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="12" y="18" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" font-family="sans-serif">PDF</text></svg>';
+  /* data: URLs (demo mode) can't be opened in a new tab directly: turn them into blob URLs */
+  function bindPdfLink(a, url) {
+    a.target = "_blank"; a.rel = "noopener";
+    if (!/^data:/.test(url)) { a.href = url; if (a.getAttribute("data-dl")) a.setAttribute("download", a.getAttribute("data-dl")); return; }
+    try {
+      var bin = atob(url.split(",")[1]), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      a.href = URL.createObjectURL(new Blob([arr], { type: "application/pdf" }));
+      if (a.getAttribute("data-dl")) a.setAttribute("download", a.getAttribute("data-dl"));
+    } catch (e) { a.href = url; }
+  }
+  function bindPdfLinks(root) { (root || document).querySelectorAll("[data-pdf]").forEach(function (a) { bindPdfLink(a, a.getAttribute("data-pdf")); }); }
+
   /* -------- SVG line chart: weight per week + dashed target -------- */
   function chartSVG(client, checkins, field, opts) {
     opts = opts || {};
@@ -190,6 +222,6 @@ window.FK = window.FK || {};
   }
 
   FK.ui = { esc: esc, num: num, fmt: fmt, signed: signed, fmtDate: fmtDate, GOALS: GOALS, stats: stats, bmiLabel: bmiLabel,
-    suggestMacros: suggestMacros, parsePlan: parsePlan, trainingHTML: trainingHTML, mealsHTML: mealsHTML, chartSVG: chartSVG,
+    suggestMacros: suggestMacros, parsePlan: parsePlan, trainingHTML: trainingHTML, mealsHTML: mealsHTML, planPdfHTML: planPdfHTML, bindPdfLink: bindPdfLink, bindPdfLinks: bindPdfLinks, chartSVG: chartSVG,
     ring: ring, toast: toast, wa: wa, portalURL: portalURL, bindConfig: bindConfig };
 })(window.FK);
