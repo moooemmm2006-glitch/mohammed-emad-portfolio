@@ -45,6 +45,14 @@ window.FK = window.FK || {};
   }
   function saveDB(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
   function sortCheckins(list) { return list.sort(function (a, b) { return a.week_no - b.week_no; }); }
+  // What the public "clients" section may show: no full name, no weights — only the change.
+  function publicCard(c, checkins) {
+    var mine = sortCheckins(checkins.filter(function (k) { return k.client_id === c.id && k.weight != null; }));
+    var last = mine.length ? mine[mine.length - 1].weight : null;
+    var nm = String(c.public_name || "").trim() || String(c.name || "").trim().split(/\s+/)[0];
+    return { id: c.id, name: nm, goal: c.goal, start_date: c.start_date, months: c.months,
+      change: last != null && c.start_weight != null ? Math.round((last - c.start_weight) * 10) / 10 : null };
+  }
 
   var Local = {
     mode: "local",
@@ -55,7 +63,10 @@ window.FK = window.FK || {};
     listAllCheckins: function () { return Promise.resolve(loadDB().checkins.slice()); },
     saveClient: function (c) {
       var db = loadDB();
-      if (!c.id) { c.id = uid(); c.code = c.code || newCode(); c.created_at = new Date().toISOString(); db.clients.push(c); }
+      c.code = String(c.code || "").replace(/\s+/g, "").toUpperCase() || newCode();
+      if (c.code.length < 6) return Promise.reject(new Error("الباسورد لازم يكون 6 حروف أو أرقام على الأقل."));
+      if (db.clients.some(function (x) { return x.code === c.code && x.id !== c.id; })) return Promise.reject(new Error("الباسورد ده مستخدم لعميل تاني. اختار واحد تاني."));
+      if (!c.id) { c.id = uid(); c.created_at = new Date().toISOString(); db.clients.push(c); }
       else db.clients = db.clients.map(function (x) { return x.id === c.id ? c : x; });
       saveDB(db); return Promise.resolve(c);
     },
@@ -96,6 +107,11 @@ window.FK = window.FK || {};
       if (ex) { var note = ex.coach_note; Object.assign(ex, ci); ex.coach_note = note; }
       else { ci.id = uid(); db.checkins.push(ci); }
       saveDB(db); return Promise.resolve();
+    },
+    publicClients: function () {
+      var db = loadDB();
+      var list = db.clients.filter(function (c) { return c.show_public; }).map(function (c) { return publicCard(c, db.checkins); });
+      return Promise.resolve({ total: db.clients.filter(function (c) { return c.status !== "paused"; }).length, list: list });
     },
     getSite: function () {
       try { return Promise.resolve(JSON.parse(localStorage.getItem(SITE_KEY)) || {}); } catch (e) { return Promise.resolve({}); }
@@ -155,7 +171,7 @@ window.FK = window.FK || {};
   }
   var CLIENT_COLS = ["id", "code", "name", "phone", "gender", "age", "height_cm", "start_date", "months", "goal",
     "start_weight", "target_weight", "start_waist", "start_chest", "start_arm", "start_hips", "start_fat",
-    "activity", "status", "training_plan", "meals_plan", "tips", "calories", "protein", "carbs", "fats", "private_notes"];
+    "activity", "status", "training_plan", "meals_plan", "tips", "calories", "protein", "carbs", "fats", "private_notes", "show_public", "public_name"];
   var CI_COLS = ["id", "client_id", "week_no", "date", "weight", "waist", "chest", "arm", "hips", "body_fat",
     "workouts", "adherence", "energy", "sleep", "client_note", "coach_note", "source"];
   function pick(o, cols) { var r = {}; cols.forEach(function (k) { if (o[k] !== undefined) r[k] = o[k] === "" ? null : o[k]; }); return r; }
@@ -171,9 +187,16 @@ window.FK = window.FK || {};
     listAllCheckins: function () { return api("GET", "checkins?select=*&order=week_no.asc"); },
     saveClient: function (c) {
       var row = pick(c, CLIENT_COLS);
-      if (!row.id) { delete row.id; row.code = newCode(); }
+      if (!row.id) delete row.id;
+      row.code = String(row.code || "").replace(/\s+/g, "").toUpperCase() || newCode();
+      if (row.code.length < 6) return Promise.reject(new Error("الباسورد لازم يكون 6 حروف أو أرقام على الأقل."));
       return api("POST", "clients?on_conflict=id", row, { Prefer: "resolution=merge-duplicates,return=representation" })
-        .then(function (r) { return r[0]; });
+        .then(function (r) { return r[0]; })
+        .catch(function (e) {
+          if (/duplicate|code_key|unique/i.test(e.message)) throw new Error("الباسورد ده مستخدم لعميل تاني. اختار واحد تاني.");
+          if (/show_public|public_name|column/i.test(e.message)) throw new Error("لازم تشغّل تحديث قاعدة البيانات الأول (supabase/schema.sql).");
+          throw e;
+        });
     },
     deleteClient: function (id) { return api("DELETE", "clients?id=eq." + encodeURIComponent(id)); },
     listCheckins: function (clientId) {
@@ -202,6 +225,13 @@ window.FK = window.FK || {};
   };
 
   /* site content (texts, prices, photo) edited from admin.html — anyone can read, only the coach can write */
+  Cloud.publicClients = function () {
+      return fetch(SB + "/rest/v1/rpc/public_clients", {
+        method: "POST", headers: { apikey: AKEY, Authorization: "Bearer " + AKEY, "Content-Type": "application/json" }, body: "{}"
+      }).then(function (r) { if (!r.ok) return { total: 0, list: [] }; return r.json(); })
+        .then(function (j) { return j && j.list ? j : { total: 0, list: [] }; })
+        .catch(function () { return { total: 0, list: [] }; });
+  };
   Cloud.getSite = function () {
     return fetch(SB + "/rest/v1/site_content?id=eq.1&select=data", { headers: { apikey: AKEY, Authorization: "Bearer " + AKEY } })
       .then(function (r) { return r.ok ? r.json() : []; })
@@ -287,7 +317,7 @@ window.FK = window.FK || {};
       var id = "demo-" + (i + 1);
       var cal = p.goal === "bulk" ? 2900 : p.goal === "recomp" ? 2300 : (p.gender === "f" ? 1550 : 2100);
       db.clients.push({
-        id: id, code: i === 0 ? "DEMO2026" : "DEMO000" + (i + 1), name: p.name, phone: "", gender: p.gender, age: p.age,
+        id: id, code: i === 0 ? "DEMO2026" : "DEMO000" + (i + 1), name: p.name, show_public: i < 5, phone: "", gender: p.gender, age: p.age,
         height_cm: p.h, start_date: daysAgo(p.weeks * 7 - 3), months: 5, goal: p.goal, start_weight: p.sw, target_weight: p.tw,
         start_waist: Math.round(p.sw * 1.02), start_chest: Math.round(p.sw * 1.1), start_arm: 36, start_hips: Math.round(p.sw * 1.08), start_fat: p.goal === "bulk" ? 13 : 28,
         activity: "med", status: "active", training_plan: TRAIN_CUT, meals_plan: MEALS_CUT, tips: TIPS,

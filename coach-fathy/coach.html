@@ -88,6 +88,13 @@
         <label class="f">الحالة<select name="status"><option value="active">نشط</option><option value="paused">متوقف</option></select></label>
       </div>
 
+      <div class="fsec">الباسورد والظهور في الموقع</div>
+      <div class="fgrid">
+        <label class="f">باسورد صفحة العميل<span class="pw-row"><input name="code" dir="ltr" required minlength="6" maxlength="20" pattern="[A-Za-z0-9]{6,20}" autocomplete="off" title="من 6 لـ 20 حرف إنجليزي أو رقم"><button type="button" class="btn btn-ghost btn-sm" id="newPwBtn">باسورد جديد</button></span><small>إنت والعميل بس اللي تعرفوه. حروف إنجليزي وأرقام، 6 على الأقل.</small></label>
+        <label class="f">الاسم اللي يظهر في الموقع<input name="public_name" maxlength="40" placeholder="مثلًا Ahmed M."><small>لو فاضي هيظهر الاسم الأول بس.</small></label>
+        <label class="adm-check" style="grid-column:1/-1"><input type="checkbox" name="show_public"> يظهر في سكشن «عملاء الكوتش» في الصفحة الرئيسية <small style="color:var(--muted)">(خد إذن العميل الأول)</small></label>
+      </div>
+
       <div class="fsec">الهدف</div>
       <div class="fgrid">
         <label class="f">الهدف<select name="goal"><option value="cut">تنشيف وخسارة دهون</option><option value="bulk">تضخيم وبناء عضل</option><option value="recomp">ظبط الفورمة</option><option value="fit">لياقة وصحة عامة</option></select></label>

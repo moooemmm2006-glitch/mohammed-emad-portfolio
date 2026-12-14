@@ -22,7 +22,7 @@
     e.preventDefault();
     $("lErr").textContent = ""; $("lBtn").disabled = true;
     store.signIn($("lEmail").value.trim(), $("lPass").value)
-      .then(function () { return load(); }).then(route)
+      .then(function () { return load().then(route).catch(loadFailed); })
       .catch(function (err) { $("lErr").textContent = err.message === "Invalid login credentials" ? "الإيميل أو الباسورد غلط" : err.message; })
       .then(function () { $("lBtn").disabled = false; });
   });
@@ -39,6 +39,7 @@
   function clientById(id) { return state.clients.filter(function (c) { return c.id === id; })[0]; }
 
   function route() {
+    if (location.hash === "#/new") { history.replaceState(null, "", "coach.html"); renderDash(); show("dashView"); openClientForm(null); return; }
     var m = /^#\/c\/(.+)$/.exec(location.hash);
     if (m && clientById(decodeURIComponent(m[1]))) { renderDetail(clientById(decodeURIComponent(m[1]))); show("detailView"); }
     else { renderDash(); show("dashView"); }
@@ -48,8 +49,20 @@
   if (store.getSite) store.getSite().then(FK.applySiteConfig).catch(function () {});
   store.session().then(function (s) {
     if (!s) { show("loginView"); return; }
-    return load().then(route);
+    // Already signed in (same login as admin.html): never ask again, even if loading the data fails.
+    return load().then(route).catch(loadFailed);
   }).catch(function (err) { show("loginView"); $("lErr").textContent = err.message; });
+
+  function friendly(msg) {
+    return /permission denied/i.test(msg || "") ?
+      "قاعدة البيانات محتاجة تحديث صغير: افتح Supabase ← SQL Editor وشغّل ملف supabase/schema.sql تاني." : msg;
+  }
+  function loadFailed(err) {
+    state.clients = []; state.checkins = [];
+    renderDash(); show("dashView");
+    $("clientsGrid").innerHTML = '<div class="panel" style="grid-column:1/-1;border-color:#e5484d"><b>ماقدرناش نجيب العملاء.</b><p style="color:var(--muted);margin:.4rem 0 0">' +
+      esc(friendly(err && err.message)) + "</p></div>";
+  }
 
   /* ---------------- dashboard ---------------- */
   function initials(name) {
@@ -180,7 +193,7 @@
     };
     $("sendWa").onclick = function () {
       var msg = "أهلًا " + c.name.split(" ")[0] + "،\nدي صفحة المتابعة بتاعتك مع كوتش " + (CFG.coachName || "") +
-        "، فيها خطة التمرين والأكل وجراف تقدمك:\n" + url + "\n\nالكود بتاعك: " + c.code + "\nكل أسبوع سجّل وزنك وقياساتك من الصفحة ";
+        "، فيها خطة التمرين والأكل وجراف تقدمك:\n" + url + "\n\nالباسورد بتاعك: " + c.code + "\nكل أسبوع سجّل وزنك وقياساتك من الصفحة ";
       window.open(ui.wa(msg, c.phone || ""), "_blank", "noopener");
     };
   }
@@ -243,6 +256,7 @@
   function fillForm(form, obj) {
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.name) return;
+      if (el.type === "checkbox") { el.checked = !!obj[el.name]; return; }
       el.value = obj[el.name] == null ? (el.tagName === "SELECT" ? el.options[0].value : "") : obj[el.name];
     });
   }
@@ -250,6 +264,7 @@
     var o = {};
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.name) return;
+      if (el.type === "checkbox") { o[el.name] = el.checked; return; }
       var v = el.value.trim();
       o[el.name] = el.type === "number" ? (v === "" ? null : +v) : v;
     });
@@ -273,11 +288,12 @@
     editing = c;
     var f = $("clientForm");
     $("cmTitle").textContent = c ? "تعديل: " + c.name : "عميل جديد";
-    fillForm(f, c || { start_date: FK.util.isoDate(new Date()), months: 5, activity: "med", status: "active", tips: FK.templates.tips });
+    fillForm(f, c || { start_date: FK.util.isoDate(new Date()), months: 5, activity: "med", status: "active", tips: FK.templates.tips, code: FK.util.newCode() });
     $("calcOut").textContent = "";
     openModal("clientModal");
     setTimeout(function () { f.name.focus(); }, 50);
   }
+  $("newPwBtn").addEventListener("click", function () { $("clientForm").code.value = FK.util.newCode(); });
   $("calcBtn").addEventListener("click", function () {
     var f = $("clientForm"), m = ui.suggestMacros(readForm(f));
     if (!m) { $("calcOut").textContent = "اكتب السن والطول والوزن الأول."; return; }
@@ -287,6 +303,7 @@
   $("clientForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var data = readForm(this);
+    data.code = String(data.code || "").toUpperCase();
     var c = editing ? Object.assign({}, editing, data) : data;
     var btn = this.querySelector("[type=submit]"); btn.disabled = true;
     store.saveClient(c).then(function (saved) {

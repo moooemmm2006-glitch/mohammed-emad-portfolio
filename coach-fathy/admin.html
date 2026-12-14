@@ -50,6 +50,7 @@
         <button class="tab" data-t="pkgs">الباقات والأسعار</button>
         <button class="tab" data-t="photo">صورة الكوتش</button>
         <button class="tab" data-t="sections">إظهار وإخفاء الأقسام</button>
+        <button class="tab" data-t="clients">العملاء</button>
       </div>
 
       <section class="panel tpane" id="t-basics">
@@ -94,6 +95,14 @@
       <section class="panel tpane hide" id="t-sections">
         <p class="hint" style="margin-top:0">شيل العلامة عشان تخفي القسم من الموقع (ولينكه من القايمة اللي فوق).</p>
         <div class="adm-checks" id="secChecks"></div>
+      </section>
+
+      <section class="panel tpane hide" id="t-clients">
+        <div class="adm-cl-head">
+          <p class="hint" style="margin:0">كل عميل ليه باسورد إنت وهو بس اللي تعرفوه. اللي عليه علامة «يظهر في الموقع» بيظهر كارت في سكشن «عملاء الكوتش» (اسمه الأول وهدفه والتغيير في وزنه بس).</p>
+          <a class="btn btn-primary btn-sm" href="coach.html#/new">+ إضافة عميل</a>
+        </div>
+        <div id="clList"></div>
       </section>
 
       <div class="adm-save">
