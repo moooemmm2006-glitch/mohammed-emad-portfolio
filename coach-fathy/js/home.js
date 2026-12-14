@@ -5,15 +5,45 @@
   ui.bindConfig();
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-  document.getElementById("pkgs").innerHTML = (CFG.packages || []).map(function (p) {
-    var price = p.price ? '<div class="price">' + esc(p.price) + ' <small>' + esc(CFG.currency || "") + "</small></div>"
-      : '<div class="price ask">اسأل عن السعر</div>';
-    return '<div class="pkg reveal' + (p.featured ? " featured" : "") + '">' + (p.featured ? '<span class="tag">الأكثر طلبًا</span>' : "") +
-      "<h3>" + esc(p.name) + '</h3><div class="dur">' + esc(p.months) + (p.months > 2 ? " شهور" : " شهر") + "</div>" + price + "<hr>" +
-      "<ul>" + (p.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
-      '<a class="btn ' + (p.featured ? "btn-primary" : "btn-ghost") + '" target="_blank" rel="noopener" href="' +
-      esc(ui.wa("أهلًا كوتش فتحي، مهتم بـ " + p.name)) + '">اشترك</a></div>';
-  }).join("");
+  function renderPkgs() {
+    document.getElementById("pkgs").innerHTML = (CFG.packages || []).map(function (p) {
+      var price = p.price ? '<div class="price">' + esc(p.price) + ' <small>' + esc(CFG.currency || "") + "</small></div>"
+        : '<div class="price ask">اسأل عن السعر</div>';
+      return '<div class="pkg reveal' + (p.featured ? " featured" : "") + '">' + (p.featured ? '<span class="tag">الأكثر طلبًا</span>' : "") +
+        "<h3>" + esc(p.name) + '</h3><div class="dur">' + esc(p.months) + (p.months > 2 ? " شهور" : " شهر") + "</div>" + price + "<hr>" +
+        "<ul>" + (p.features || []).map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+        '<a class="btn ' + (p.featured ? "btn-primary" : "btn-ghost") + '" target="_blank" rel="noopener" href="' +
+        esc(ui.wa("أهلًا كوتش فتحي، مهتم بـ " + p.name)) + '">اشترك</a></div>';
+    }).join("");
+  }
+  renderPkgs();
+
+  /* Saved edits from admin.html: texts, settings, packages, photo, hidden sections */
+  var SECTIONS = ["services", "about", "results", "tracking", "how", "packages", "portal", "start"];
+  function applySite(site) {
+    FK.applySiteConfig(site);
+    var t = site.text || {};
+    document.querySelectorAll("[data-k]").forEach(function (el) {
+      var v = t[el.getAttribute("data-k")];
+      if (typeof v === "string" && v.trim()) el.textContent = v;
+    });
+    if (typeof site.photo === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(site.photo)) {
+      document.querySelectorAll("img[data-photo]").forEach(function (im) { im.src = site.photo; });
+    }
+    var hidden = site.hidden || {};
+    SECTIONS.forEach(function (id) {
+      var off = !!hidden[id], sec = document.getElementById(id);
+      if (sec) sec.classList.toggle("hide", off);
+      document.querySelectorAll('a[href="#' + id + '"]').forEach(function (a) { a.classList.toggle("hide", off); });
+    });
+    var so = CFG.social || {}, names = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" };
+    document.getElementById("socials").innerHTML = Object.keys(names).filter(function (k) { return /^https:\/\//.test(so[k] || ""); })
+      .map(function (k) { return '<a href="' + esc(so[k]) + '" target="_blank" rel="noopener">' + names[k] + "</a>"; }).join(" · ");
+    ui.bindConfig();
+    renderPkgs();
+    document.querySelectorAll("#pkgs .reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+  FK.store.getSite().then(applySite).catch(function () {});
 
   // Illustrative dashboard preview (sample numbers, not a real client)
   var sample = { start_weight: 98, target_weight: 85, height_cm: 178, start_date: "", months: 5 };

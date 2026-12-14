@@ -123,3 +123,24 @@ revoke all on function public.portal_get(text) from public;
 revoke all on function public.portal_checkin(text, json) from public;
 grant execute on function public.portal_get(text) to anon, authenticated;
 grant execute on function public.portal_checkin(text, json) to anon, authenticated;
+
+-- ---------- site content (admin.html): texts, prices, photo ----------
+-- Everyone can read it (the home page shows it); only the signed-in coach can change it.
+-- Safe to run again if you already ran the file before.
+create table if not exists public.site_content (
+  id          int primary key default 1 check (id = 1),
+  data        jsonb not null default '{}'::jsonb,
+  updated_at  timestamptz not null default now()
+);
+alter table public.site_content enable row level security;
+
+drop policy if exists "anyone reads site" on public.site_content;
+create policy "anyone reads site" on public.site_content
+  for select to anon, authenticated using (true);
+
+drop policy if exists "coach edits site" on public.site_content;
+create policy "coach edits site" on public.site_content
+  for all to authenticated using (true) with check (true);
+
+grant select on public.site_content to anon;
+grant select, insert, update on public.site_content to authenticated;

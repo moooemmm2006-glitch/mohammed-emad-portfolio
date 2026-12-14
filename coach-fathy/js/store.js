@@ -38,7 +38,7 @@ window.FK = window.FK || {};
   FK.cloud = CLOUD;
 
   /* ---------------- local (demo) backend ---------------- */
-  var KEY = "fk_coach_db_v1";
+  var KEY = "fk_coach_db_v1", SITE_KEY = "fk_site_v1";
   function loadDB() {
     try { var raw = localStorage.getItem(KEY); if (raw) return JSON.parse(raw); } catch (e) {}
     var db = seed(); saveDB(db); return db;
@@ -97,6 +97,10 @@ window.FK = window.FK || {};
       else { ci.id = uid(); db.checkins.push(ci); }
       saveDB(db); return Promise.resolve();
     },
+    getSite: function () {
+      try { return Promise.resolve(JSON.parse(localStorage.getItem(SITE_KEY)) || {}); } catch (e) { return Promise.resolve({}); }
+    },
+    saveSite: function (d) { localStorage.setItem(SITE_KEY, JSON.stringify(d)); return Promise.resolve(d); },
     reset: function () { localStorage.removeItem(KEY); },
     exportJSON: function () { return JSON.stringify(loadDB(), null, 2); },
     importJSON: function (txt) {
@@ -197,7 +201,26 @@ window.FK = window.FK || {};
     }
   };
 
+  /* site content (texts, prices, photo) edited from admin.html — anyone can read, only the coach can write */
+  Cloud.getSite = function () {
+    return fetch(SB + "/rest/v1/site_content?id=eq.1&select=data", { headers: { apikey: AKEY, Authorization: "Bearer " + AKEY } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (r) { return (r && r[0] && r[0].data) || {}; })
+      .catch(function () { return {}; });
+  };
+  Cloud.saveSite = function (d) {
+    return api("POST", "site_content?on_conflict=id", { id: 1, data: d, updated_at: new Date().toISOString() },
+      { Prefer: "resolution=merge-duplicates,return=minimal" }).then(function () { return d; });
+  };
+
   FK.store = CLOUD ? Cloud : Local;
+
+  /* merge saved site settings into FK_CONFIG (same object everywhere) */
+  FK.applySiteConfig = function (site) {
+    var c = (site && site.cfg) || {};
+    Object.keys(c).forEach(function (k) { if (c[k] !== "" && c[k] != null) CFG[k] = c[k]; });
+    return site || {};
+  };
 
   /* ---------------- demo seed ---------------- */
   var TRAIN_CUT = [

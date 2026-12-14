@@ -45,6 +45,7 @@
   }
   window.addEventListener("hashchange", function () { if (!$("loginView").classList.contains("hide")) return; route(); });
 
+  if (store.getSite) store.getSite().then(FK.applySiteConfig).catch(function () {});
   store.session().then(function (s) {
     if (!s) { show("loginView"); return; }
     return load().then(route);
