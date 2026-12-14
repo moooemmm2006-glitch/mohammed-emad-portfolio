@@ -27,6 +27,6 @@ window.FK_CONFIG = {
   /* ---------- قاعدة البيانات (Supabase) ----------
      لو سبتهم فاضيين الموقع بيشتغل "وضع تجريبي": البيانات بتتحفظ على الجهاز بس.
      لما تحطهم (شوف README.md) الكوتش والعملاء يشوفوا نفس البيانات من أي مكان. */
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://pfglqqbvzxajjnpxgcya.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBmZ2xxcWJ2enhhampucHhnY3lhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNjY0NTUsImV4cCI6MjExMjg0MjQ1NX0.2PTIO2wkVyiMfdqLVghPrAVONz3e9rlcPqtnWyADDh0"
 };
