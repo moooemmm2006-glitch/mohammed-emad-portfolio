@@ -113,26 +113,30 @@
         <label class="f">نسبة الدهون %<input name="start_fat" type="number" step="0.1"></label>
       </div>
 
-      <div class="fsec">النظام الغذائي</div>
-      <div class="fgrid">
-        <label class="f">السعرات<input name="calories" type="number"></label>
-        <label class="f">بروتين (جم)<input name="protein" type="number"></label>
-        <label class="f">كارب (جم)<input name="carbs" type="number"></label>
-        <label class="f">دهون (جم)<input name="fats" type="number"></label>
+      <div class="fsec">النظام والتمارين <small style="color:var(--muted);font-weight:600">(ملفات PDF)</small></div>
+      <div class="pdf-slots">
+        <div class="pdf-slot" data-kind="diet">
+          <input type="hidden" name="diet_pdf"><input type="hidden" name="diet_pdf_name">
+          <div class="pdf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="12" y="18" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" font-family="sans-serif">PDF</text></svg></div>
+          <div class="pdf-txt"><b>PDF النظام الغذائي</b><small class="pdf-state">لسه مفيش ملف</small></div>
+          <div class="pdf-acts">
+            <label class="btn btn-primary btn-sm pdf-pick">ارفع PDF<input type="file" accept="application/pdf,.pdf" hidden></label>
+            <a class="btn btn-ghost btn-sm pdf-view hide" target="_blank" rel="noopener">عرض</a>
+            <button type="button" class="btn btn-ghost btn-sm pdf-del hide" aria-label="شيل الملف">✕</button>
+          </div>
+        </div>
+        <div class="pdf-slot" data-kind="workout">
+          <input type="hidden" name="workout_pdf"><input type="hidden" name="workout_pdf_name">
+          <div class="pdf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="12" y="18" text-anchor="middle" font-size="5.4" font-weight="800" fill="currentColor" font-family="sans-serif">PDF</text></svg></div>
+          <div class="pdf-txt"><b>PDF التمارين</b><small class="pdf-state">لسه مفيش ملف</small></div>
+          <div class="pdf-acts">
+            <label class="btn btn-primary btn-sm pdf-pick">ارفع PDF<input type="file" accept="application/pdf,.pdf" hidden></label>
+            <a class="btn btn-ghost btn-sm pdf-view hide" target="_blank" rel="noopener">عرض</a>
+            <button type="button" class="btn btn-ghost btn-sm pdf-del hide" aria-label="شيل الملف">✕</button>
+          </div>
+        </div>
       </div>
-      <p class="hint"><button type="button" class="btn btn-ghost btn-sm" id="calcBtn">احسبها لي من البيانات</button> <span id="calcOut"></span></p>
-      <label class="f" style="margin-top:.8rem">الوجبات
-        <textarea name="meals_plan" rows="7"></textarea>
-        <small>كل وجبة تبدأ بـ <code>#</code> واسمها، وتحتها الأكل سطر سطر.</small>
-      </label>
-      <label class="f" style="margin-top:.8rem">قواعد ثابتة (ميه، نوم، خطوات…)<textarea name="tips" rows="3"></textarea></label>
-
-      <div class="fsec">خطة التمرين</div>
-      <p class="hint" style="margin-top:0">خطة جاهزة: <span class="chips" id="tplChips" style="display:inline-flex"></span></p>
-      <label class="f" style="margin-top:.6rem">
-        <textarea name="training_plan" rows="10" dir="auto"></textarea>
-        <small>كل يوم يبدأ بـ <code># السبت — صدر</code>، وكل تمرين في سطر: <code>اسم التمرين | الجولات | العدّات | ملاحظة</code>. اليوم اللي مفيهوش تمارين بيظهر يوم راحة.</small>
-      </label>
+      <p class="hint">العميل هيلاقي الملفين في صفحته، في تاب «أكلي» وتاب «تمريني». أقصى حجم للملف 20 ميجا.</p>
 
       <div class="fsec">ملاحظات خاصة <small style="color:var(--muted);font-weight:600">(العميل مش بيشوفها)</small></div>
       <textarea name="private_notes" rows="3" placeholder="إصابات، أمراض، أكل مش بيحبه، مواعيد شغله…"></textarea>

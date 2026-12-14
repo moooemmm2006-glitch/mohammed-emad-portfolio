@@ -201,8 +201,8 @@
 
   function renderTab(c, ci) {
     var body = $("tabBody"), t = state.tab;
-    if (t === "training") { body.innerHTML = "<h3>خطة التمرين</h3>" + ui.trainingHTML(c.training_plan); return; }
-    if (t === "nutrition") { body.innerHTML = "<h3>النظام الغذائي</h3>" + ui.mealsHTML(c); return; }
+    if (t === "training") { body.innerHTML = "<h3>خطة التمرين</h3>" + ui.planPdfHTML(c, "workout"); ui.bindPdfLinks(body); return; }
+    if (t === "nutrition") { body.innerHTML = "<h3>النظام الغذائي</h3>" + ui.planPdfHTML(c, "diet"); ui.bindPdfLinks(body); return; }
     if (t === "checkins") { body.innerHTML = checkinsTable(ci); bindTable(c, ci); return; }
     var fields = [["weight", "الوزن"], ["waist", "الوسط"], ["chest", "الصدر"], ["arm", "الدراع"], ["body_fat", "الدهون %"]];
     body.innerHTML = '<h3><span>جراف التقدم</span><span class="chips" id="chartSw">' + fields.map(function (f) {
@@ -272,34 +272,48 @@
   }
 
   var editing = null;
-  var tplChips = $("tplChips");
-  tplChips.innerHTML = Object.keys(FK.templates).filter(function (k) { return k !== "tips"; }).map(function (k) {
-    return '<button type="button" class="chip" data-tpl="' + k + '">' + esc(FK.templates[k].label) + "</button>";
-  }).join("");
-  tplChips.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-tpl]"); if (!b) return;
-    var f = $("clientForm"), t = FK.templates[b.getAttribute("data-tpl")];
-    if ((f.training_plan.value.trim() || f.meals_plan.value.trim()) && !confirm("هيتكتب فوق خطة التمرين والوجبات الحالية. تكمل؟")) return;
-    f.training_plan.value = t.training; f.meals_plan.value = t.meals;
-    if (!f.tips.value.trim()) f.tips.value = FK.templates.tips;
+  /* ---------- PDF slots (diet / workout) ---------- */
+  function syncSlot(slot) {
+    var url = slot.querySelector('input[name$="_pdf"]').value, name = slot.querySelector('input[name$="_pdf_name"]').value;
+    var view = slot.querySelector(".pdf-view");
+    slot.classList.toggle("has", !!url);
+    slot.querySelector(".pdf-state").textContent = url ? (name || "ملف PDF") : "لسه مفيش ملف";
+    slot.querySelector(".pdf-pick").firstChild.nodeValue = url ? "تغيير" : "ارفع PDF";
+    view.classList.toggle("hide", !url); slot.querySelector(".pdf-del").classList.toggle("hide", !url);
+    if (url) ui.bindPdfLink(view, url);
+  }
+  function syncSlots() { document.querySelectorAll(".pdf-slot").forEach(syncSlot); }
+  document.querySelectorAll(".pdf-slot").forEach(function (slot) {
+    var kind = slot.getAttribute("data-kind");
+    slot.querySelector("input[type=file]").addEventListener("change", function () {
+      var file = this.files[0]; this.value = "";
+      if (!file) return;
+      if (!/pdf$/i.test(file.type) && !/\.pdf$/i.test(file.name)) { ui.toast("الملف لازم يكون PDF.", true); return; }
+      if (file.size > 20 * 1024 * 1024) { ui.toast("الملف أكبر من 20 ميجا.", true); return; }
+      slot.classList.add("busy"); slot.querySelector(".pdf-state").textContent = "بيترفع…";
+      store.uploadPdf(file, kind).then(function (url) {
+        slot.querySelector('input[name$="_pdf"]').value = url;
+        slot.querySelector('input[name$="_pdf_name"]').value = file.name;
+        ui.toast("الملف اترفع ✓ متنساش تدوس حفظ");
+      }).catch(function (err) { ui.toast(err.message, true); })
+        .then(function () { slot.classList.remove("busy"); syncSlot(slot); });
+    });
+    slot.querySelector(".pdf-del").addEventListener("click", function () {
+      slot.querySelector('input[name$="_pdf"]').value = ""; slot.querySelector('input[name$="_pdf_name"]').value = "";
+      syncSlot(slot);
+    });
   });
 
   function openClientForm(c) {
     editing = c;
     var f = $("clientForm");
     $("cmTitle").textContent = c ? "تعديل: " + c.name : "عميل جديد";
-    fillForm(f, c || { start_date: FK.util.isoDate(new Date()), months: 5, activity: "med", status: "active", tips: FK.templates.tips, code: FK.util.newCode() });
-    $("calcOut").textContent = "";
+    fillForm(f, c || { start_date: FK.util.isoDate(new Date()), months: 5, activity: "med", status: "active", code: FK.util.newCode() });
+    syncSlots();
     openModal("clientModal");
     setTimeout(function () { f.name.focus(); }, 50);
   }
   $("newPwBtn").addEventListener("click", function () { $("clientForm").code.value = FK.util.newCode(); });
-  $("calcBtn").addEventListener("click", function () {
-    var f = $("clientForm"), m = ui.suggestMacros(readForm(f));
-    if (!m) { $("calcOut").textContent = "اكتب السن والطول والوزن الأول."; return; }
-    f.calories.value = m.calories; f.protein.value = m.protein; f.carbs.value = m.carbs; f.fats.value = m.fats;
-    $("calcOut").textContent = "الحرق اليومي التقريبي " + m.tdee + " سعر — عدّل براحتك.";
-  });
   $("clientForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var data = readForm(this);
