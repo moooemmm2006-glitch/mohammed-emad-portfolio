@@ -9,10 +9,10 @@
   var SECT_NAMES = {
     nav: "القايمة اللي فوق", hero: "أول الصفحة", strip: "الشريط تحت أول الصفحة", services: "الخدمات",
     about: "عن الكوتش", results: "النتايج", tracking: "صفحة المتابعة", how: "خطوات الاشتراك",
-    packages: "الباقات", portal: "دخول العملاء", cta: "آخر الصفحة", footer: "الفوتر"
+    packages: "الباقات", clients: "عملاء الكوتش", portal: "دخول العملاء", cta: "آخر الصفحة", footer: "الفوتر"
   };
   var HIDEABLE = [["services", "الخدمات"], ["about", "عن الكوتش"], ["results", "النتايج"], ["tracking", "صفحة المتابعة"],
-    ["how", "خطوات الاشتراك"], ["packages", "الباقات"], ["portal", "دخول العملاء بالكود"], ["start", "آخر الصفحة (ابدأ النهارده)"]];
+    ["how", "خطوات الاشتراك"], ["packages", "الباقات"], ["clients", "عملاء الكوتش"], ["portal", "دخول العملاء بالباسورد"], ["start", "آخر الصفحة (ابدأ النهارده)"]];
 
   function clone(o) { return JSON.parse(JSON.stringify(o || {})); }
   function norm(site) {
@@ -57,8 +57,40 @@
           order.push({ k: k, tag: el.tagName.toLowerCase(), cls: el.className || "" });
         });
         renderAll(order); show("editView"); updateDirty();
+        return loadClients();
       });
   }
+
+  /* ---------------- clients (saved right away, not with the site save bar) ---------------- */
+  var clients = [];
+  function loadClients() {
+    return store.listClients().then(function (l) { clients = l || []; renderClients(); })
+      .catch(function (e) {
+        var m = /permission denied/i.test(e.message) ? "قاعدة البيانات محتاجة تحديث صغير: افتح Supabase ← SQL Editor وشغّل ملف supabase/schema.sql تاني." : e.message;
+        $("clList").innerHTML = '<p class="hint" style="color:#ff8a8a">' + esc(m) + "</p>";
+      });
+  }
+  function renderClients() {
+    if (!clients.length) { $("clList").innerHTML = '<p class="hint">لسه مفيش عملاء. دوس «إضافة عميل».</p>'; return; }
+    $("clList").innerHTML = clients.map(function (c) {
+      var g = ui.GOALS[c.goal] || ui.GOALS.cut;
+      return '<div class="adm-cl" data-id="' + esc(c.id) + '"><div class="adm-cl-info"><b>' + esc(c.name) + "</b><small>" + esc(g.label) +
+        (c.status === "paused" ? " · متوقف" : "") + '</small></div><code class="adm-cl-pw" title="الباسورد">' + esc(c.code) + "</code>" +
+        '<label class="adm-check"><input type="checkbox" data-pub' + (c.show_public ? " checked" : "") + "> يظهر في الموقع</label>" +
+        '<a class="btn btn-ghost btn-sm" href="coach.html#/c/' + encodeURIComponent(c.id) + '">التفاصيل والتعديل</a></div>';
+    }).join("");
+  }
+  $("clList").addEventListener("change", function (e) {
+    var box = e.target.closest("[data-pub]"); if (!box) return;
+    var id = box.closest(".adm-cl").getAttribute("data-id");
+    var c = clients.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+    box.disabled = true;
+    store.saveClient(Object.assign({}, c, { show_public: box.checked })).then(function (saved) {
+      Object.assign(c, saved || { show_public: box.checked });
+      ui.toast(box.checked ? "هيظهر في الموقع ✓" : "اتشال من الموقع ✓");
+    }).catch(function (err) { box.checked = !box.checked; ui.toast(err.message, true); })
+      .then(function () { box.disabled = false; });
+  });
 
   /* ---------------- tabs ---------------- */
   $("tabs").addEventListener("click", function (e) {

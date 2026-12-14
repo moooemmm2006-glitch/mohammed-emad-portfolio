@@ -14,9 +14,18 @@
     $("portalView").classList.toggle("hide", v !== "portal");
     $("outBtn").classList.toggle("hide", v !== "portal");
   }
-  var urlCode = new URLSearchParams(location.search).get("code");
+  var qs = new URLSearchParams(location.search);
+  var urlCode = qs.get("code");
+  var wantId = qs.get("c"); // opened from a card on the home page: only this client's password works
   var code = (urlCode || localStorage.getItem(REM) || "").replace(/\s+/g, "").toUpperCase();
-  if (code) open(code); else show("code");
+  if (wantId) {
+    $("codeHint").textContent = "الصفحة دي خاصة. اكتب الباسورد اللي الكوتش بعتهولك.";
+    if (store.publicClients) store.publicClients().then(function (r) {
+      var me = ((r && r.list) || []).filter(function (x) { return x.id === wantId; })[0];
+      if (me) $("codeTitle").textContent = "صفحة " + me.name;
+    }).catch(function () {});
+  }
+  if (code) open(code, true); else show("code");
 
   $("codeForm").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -27,17 +36,21 @@
     localStorage.removeItem(REM); history.replaceState(null, "", "client.html"); show("code");
   });
 
-  function open(c) {
+  function open(c, auto) {
     $("codeErr").textContent = "";
     return store.portal(c).then(function (r) {
-      if (!r || !r.client) {
-        localStorage.removeItem(REM); show("code");
-        $("codeInput").value = c; $("codeErr").textContent = "الكود ده مش موجود. اتأكد منه أو كلّم الكوتش.";
+      var wrongPage = r && r.client && wantId && r.client.id !== wantId;
+      if (!r || !r.client || wrongPage) {
+        if (!wrongPage) localStorage.removeItem(REM);
+        show("code");
+        if (auto && wrongPage) return; // a saved password of another client: just ask for this one
+        $("codeInput").value = c; $("codeErr").textContent = "الباسورد غلط. اتأكد منه أو كلّم الكوتش.";
         return;
       }
       state.code = c; state.client = r.client; state.checkins = (r.checkins || []).sort(function (a, b) { return a.week_no - b.week_no; });
       localStorage.setItem(REM, c);
       if (!urlCode) history.replaceState(null, "", "client.html?code=" + encodeURIComponent(c));
+      wantId = null;
       document.title = state.client.name + " | Coach Fathy Khaled";
       render(); show("portal");
     }).catch(function (e) { show("code"); $("codeErr").textContent = e.message; });

@@ -27,9 +27,9 @@
   <main id="codeView" class="login hide">
     <form class="login-box" id="codeForm">
       <span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.8 13.2h6.1L9.8 22l9.4-12h-6.3L13.5 2z" fill="currentColor"/></svg></span>
-      <h1>صفحة المتابعة</h1>
-      <p>اكتب الكود اللي الكوتش بعتهولك.</p>
-      <input id="codeInput" placeholder="XXXXXXXX" maxlength="12" autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:3px;text-transform:uppercase;font-weight:800">
+      <h1 id="codeTitle">صفحة المتابعة</h1>
+      <p id="codeHint">اكتب الباسورد اللي الكوتش بعتهولك.</p>
+      <input id="codeInput" placeholder="XXXXXXXX" maxlength="20" aria-label="الباسورد" autocomplete="off" dir="ltr" style="text-align:center;letter-spacing:3px;text-transform:uppercase;font-weight:800">
       <div class="err" id="codeErr"></div>
       <button class="btn btn-primary" type="submit">دخول</button>
     </form>

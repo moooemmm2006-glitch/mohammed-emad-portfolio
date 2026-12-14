@@ -551,3 +551,29 @@ input[type=range] { padding: 0; accent-color: var(--lime); background: transpare
 .foot .socials a { color: var(--muted); }
 .foot .socials a:hover { color: var(--lime); }
 .foot .socials:empty { display: none; }
+.pw-row { display: flex; gap: .5rem; align-items: center; }
+.pw-row input { flex: 1; letter-spacing: .08em; font-weight: 600; }
+.pw-row .btn { white-space: nowrap; }
+/* public clients section */
+.cl-count { text-align: center; margin: -0.6rem 0 1.4rem; color: var(--muted); }
+.cl-count b { font-family: var(--num); color: var(--lime); font-size: 1.5rem; margin-inline-end: .2rem; }
+.cl-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.cl-card { display: block; background: linear-gradient(180deg, var(--card), var(--bg2)); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem 1.15rem; color: inherit; text-decoration: none; transition: border-color .25s, transform .25s; }
+.cl-card:hover { border-color: var(--lime-line, rgba(201,247,58,.35)); transform: translateY(-3px); }
+.cl-top { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.cl-top > div { flex: 1; min-width: 0; }
+.cl-top b { display: block; font-size: 1.05rem; }
+.cl-top small { color: var(--muted); font-size: .82rem; }
+.cl-av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(201,247,58,.12); color: var(--lime); font-weight: 700; flex: none; }
+.cl-ch { font-family: var(--num); font-weight: 700; font-size: .9rem; color: var(--muted); direction: ltr; white-space: nowrap; }
+.cl-ch.good { color: var(--lime); }
+.cl-lock { display: block; margin-top: .9rem; color: var(--muted); font-size: .8rem; }
+.cl-card:hover .cl-lock { color: var(--lime); }
+.cl-who { text-align: center; color: var(--lime); font-weight: 700; margin: 0 0 .3rem; }
+.adm-cl-head { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 1rem; }
+.adm-cl-head .hint { flex: 1; min-width: 240px; }
+.adm-cl { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; margin-bottom: .6rem; background: var(--bg2); }
+.adm-cl-info { flex: 1; min-width: 150px; }
+.adm-cl-info b { display: block; }
+.adm-cl-info small { color: var(--muted); }
+.adm-cl-pw { direction: ltr; font-family: var(--num); letter-spacing: .08em; color: var(--lime); background: rgba(201,247,58,.08); padding: .25rem .55rem; border-radius: 8px; }

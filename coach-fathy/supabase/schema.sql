@@ -77,6 +77,11 @@ create policy "coach owns checkins" on public.checkins
   with check (coach_id = auth.uid()
               and exists (select 1 from public.clients c where c.id = client_id and c.coach_id = auth.uid()));
 
+-- Newer Supabase projects don't give the API access to new tables automatically.
+-- RLS above still limits every row to its own coach.
+grant select, insert, update, delete on public.clients  to authenticated;
+grant select, insert, update, delete on public.checkins to authenticated;
+
 -- ---------- client portal: read ----------
 create or replace function public.portal_get(p_code text)
 returns json language sql stable security definer set search_path = public as $$
@@ -144,3 +149,34 @@ create policy "coach edits site" on public.site_content
 
 grant select on public.site_content to anon;
 grant select, insert, update on public.site_content to authenticated;
+
+-- ---------- public "clients" section on the home page ----------
+-- The coach chooses who appears (show_public) and the name shown (public_name, e.g. "Ahmed M.").
+-- The public sees only: shown name, goal, start date, plan length and the weight CHANGE.
+-- Never the full name, phone, weights, plans or notes. Each client page stays behind its password (code).
+-- Safe to run again.
+alter table public.clients add column if not exists show_public boolean not null default false;
+alter table public.clients add column if not exists public_name text;
+alter table public.clients drop constraint if exists clients_public_name_len;
+alter table public.clients add constraint clients_public_name_len check (public_name is null or char_length(public_name) <= 40);
+
+create or replace function public.public_clients()
+returns json language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'total', (select count(*) from public.clients where status <> 'paused'),
+    'list', coalesce((
+      select json_agg(x order by x.created_at)
+      from (
+        select c.id,
+               coalesce(nullif(trim(c.public_name), ''), split_part(trim(c.name), ' ', 1)) as name,
+               c.goal, c.start_date, c.months, c.created_at,
+               round(((select k.weight from public.checkins k
+                       where k.client_id = c.id and k.weight is not null
+                       order by k.week_no desc limit 1) - c.start_weight)::numeric, 1) as change
+        from public.clients c
+        where c.show_public
+      ) x), '[]'::json)
+  );
+$$;
+revoke all on function public.public_clients() from public;
+grant execute on function public.public_clients() to anon, authenticated;

@@ -19,7 +19,8 @@
   renderPkgs();
 
   /* Saved edits from admin.html: texts, settings, packages, photo, hidden sections */
-  var SECTIONS = ["services", "about", "results", "tracking", "how", "packages", "portal", "start"];
+  var SECTIONS = ["services", "about", "results", "tracking", "how", "packages", "clients", "portal", "start"];
+  var hiddenNow = {}, haveClients = false;
   function applySite(site) {
     FK.applySiteConfig(site);
     var t = site.text || {};
@@ -31,8 +32,9 @@
       document.querySelectorAll("img[data-photo]").forEach(function (im) { im.src = site.photo; });
     }
     var hidden = site.hidden || {};
+    hiddenNow = hidden;
     SECTIONS.forEach(function (id) {
-      var off = !!hidden[id], sec = document.getElementById(id);
+      var off = !!hidden[id] || (id === "clients" && !haveClients), sec = document.getElementById(id);
       if (sec) sec.classList.toggle("hide", off);
       document.querySelectorAll('a[href="#' + id + '"]').forEach(function (a) { a.classList.toggle("hide", off); });
     });
@@ -44,6 +46,31 @@
     document.querySelectorAll("#pkgs .reveal").forEach(function (el) { el.classList.add("in"); });
   }
   FK.store.getSite().then(applySite).catch(function () {});
+
+  /* Public clients: cards chosen by the coach; each opens a page that asks for that client's password */
+  function weeksSince(d) { return FK.util.weekNo(d); }
+  function initials(n) { var p = String(n || "?").trim().split(/\s+/); return (p[0] || "?").charAt(0) + (p[1] ? p[1].charAt(0) : ""); }
+  function renderClients(r) {
+    var list = (r && r.list) || [];
+    haveClients = list.length > 0;
+    var off = !haveClients || !!hiddenNow.clients;
+    document.getElementById("clients").classList.toggle("hide", off);
+    document.querySelectorAll('a[href="#clients"]').forEach(function (a) { a.classList.toggle("hide", off); });
+    if (!haveClients) return;
+    document.getElementById("clTotal").textContent = "+" + Math.max(r.total || 0, list.length);
+    document.getElementById("clGrid").innerHTML = list.map(function (c) {
+      var g = ui.GOALS[c.goal] || ui.GOALS.cut, wk = weeksSince(c.start_date), tot = Math.max(1, Math.round((c.months || 1) * 4.35));
+      var pct = Math.min(100, Math.round(wk / tot * 100));
+      var ch = c.change == null ? "" : '<span class="cl-ch ' + ((c.goal === "bulk" ? c.change > 0 : c.change < 0) ? "good" : "") + '">' +
+        (c.change > 0 ? "+" : "") + ui.fmt(c.change, 1) + " كجم</span>";
+      return '<a class="cl-card reveal in" href="client.html?c=' + encodeURIComponent(c.id) + '">' +
+        '<div class="cl-top"><span class="cl-av">' + esc(initials(c.name)) + "</span><div><b>" + esc(c.name) + "</b><small>" + esc(g.label) + "</small></div>" + ch + "</div>" +
+        '<div class="bar-row"><span>الأسبوع ' + Math.min(wk, tot) + " من " + tot + "</span><span>" + pct + "%</span></div>" +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '<span class="cl-lock">🔒 صفحة خاصة — بالباسورد</span></a>';
+    }).join("");
+  }
+  if (FK.store.publicClients) FK.store.publicClients().then(renderClients).catch(function () {});
 
   // Illustrative dashboard preview (sample numbers, not a real client)
   var sample = { start_weight: 98, target_weight: 85, height_cm: 178, start_date: "", months: 5 };
