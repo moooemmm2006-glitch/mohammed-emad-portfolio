@@ -621,3 +621,19 @@ input[type=range] { padding: 0; accent-color: var(--lime); background: transpare
 .btn-wa:hover { background: #2fe072; }
 .btn-wa svg { width: 18px; height: 18px; }
 .daily textarea { min-height: 0; height: 64px; resize: vertical; }
+/* ---------- "Created by" credit ---------- */
+footer.foot .credit { justify-content: center; margin-top: 1.8rem; padding-top: 1.8rem; border-top: 1px dashed var(--line); perspective: 700px; }
+.credit-card { direction: ltr; display: inline-flex; flex-direction: column; align-items: center; gap: .2rem; padding: 1.1rem 2.4rem 1.2rem; border-radius: 22px; text-decoration: none; color: var(--text);
+  background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); border: 1px solid var(--line2);
+  box-shadow: 0 14px 40px -18px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06);
+  transform-style: preserve-3d; transition: transform .5s var(--ease), border-color .3s, box-shadow .4s; }
+.credit-by { font-family: var(--num); font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }
+.credit-name { font-family: var(--num); font-weight: 700; font-size: clamp(1.6rem, 4.4vw, 2.3rem); letter-spacing: -.02em; line-height: 1.1; transform: translateZ(24px);
+  background: linear-gradient(90deg, #fff 0%, var(--lime) 55%, #fff 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; transition: background-position .8s var(--ease); }
+.credit-role { font-family: var(--num); font-size: .9rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--lime); transform: translateZ(14px); }
+.credit-arr { display: inline-block; transition: transform .35s var(--ease); }
+.credit-card:hover, .credit-card:focus-visible { transform: rotateX(8deg) rotateY(-10deg) translateY(-3px); border-color: var(--lime-line);
+  box-shadow: 0 24px 50px -20px rgba(201,247,58,.35), inset 0 1px 0 rgba(255,255,255,.08); outline: none; }
+.credit-card:hover .credit-name, .credit-card:focus-visible .credit-name { background-position: 100% 0; }
+.credit-card:hover .credit-arr { transform: translate(3px,-3px); }
+@media (prefers-reduced-motion: reduce) { .credit-card, .credit-name, .credit-arr { transition: none; } .credit-card:hover { transform: none; } }
