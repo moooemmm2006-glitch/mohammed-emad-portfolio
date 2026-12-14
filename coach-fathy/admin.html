@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>تعديل الموقع | Coach Fathy Khaled</title>
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app">
+  <div class="demo-bar hide" id="demoBar">وضع تجريبي: التعديلات بتتحفظ على الجهاز ده بس. اربط قاعدة البيانات (شوف README) عشان تظهر لكل اللي بيفتحوا الموقع.</div>
+  <header class="nav">
+    <div class="wrap">
+      <a href="admin.html" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.8 13.2h6.1L9.8 22l9.4-12h-6.3L13.5 2z" fill="currentColor"/></svg></span><span>تعديل الموقع<small>ADMIN</small></span></a>
+      <div class="nav-cta">
+        <a href="coach.html" class="btn btn-ghost btn-sm">العملاء</a>
+        <a href="index.html" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">شوف الموقع</a>
+        <button class="btn btn-ghost btn-sm hide" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- login -->
+  <main id="loginView" class="login hide">
+    <form class="login-box" id="loginForm">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.8 13.2h6.1L9.8 22l9.4-12h-6.3L13.5 2z" fill="currentColor"/></svg></span>
+      <h1>صفحة الأدمن</h1>
+      <p id="loginHint">ادخل بالإيميل والباسورد عشان تعدّل الموقع.</p>
+      <input type="email" id="lEmail" placeholder="الإيميل" autocomplete="username" dir="ltr">
+      <input type="password" id="lPass" placeholder="الباسورد" autocomplete="current-password" dir="ltr">
+      <div class="err" id="lErr"></div>
+      <button class="btn btn-primary" type="submit" id="lBtn">دخول</button>
+    </form>
+  </main>
+
+  <!-- editor -->
+  <main id="editView" class="app-main hide">
+    <div class="wrap adm">
+      <div class="page-title">
+        <div><h1>تعديل الموقع</h1><p>غيّر أي كلام أو سعر أو صورة، ودوس <b>حفظ</b>. الخانة اللي تسيبها فاضية بيرجع فيها الكلام الأصلي.</p></div>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-t="basics">الأساسيات</button>
+        <button class="tab" data-t="texts">كل النصوص</button>
+        <button class="tab" data-t="pkgs">الباقات والأسعار</button>
+        <button class="tab" data-t="photo">صورة الكوتش</button>
+        <button class="tab" data-t="sections">إظهار وإخفاء الأقسام</button>
+      </div>
+
+      <section class="panel tpane" id="t-basics">
+        <div class="fgrid">
+          <label class="f">اسم الكوتش (عربي)<input data-c="coachName"></label>
+          <label class="f">اسم الكوتش (إنجليزي)<input data-c="coachNameEn" dir="ltr"></label>
+          <label class="f">الوصف<input data-c="title"></label>
+          <label class="f">سنين الخبرة<input data-c="yearsExperience" type="number" min="0" max="60"></label>
+          <label class="f">رقم الواتساب<input data-c="whatsapp" dir="ltr" inputmode="numeric" placeholder="2010xxxxxxxx"><small>بالصيغة الدولية من غير + ولا مسافات. مثلًا 201012345678</small></label>
+          <label class="f">العملة<input data-c="currency"></label>
+        </div>
+        <div class="fsec">السوشيال ميديا <small style="color:var(--muted);font-weight:500">(بتظهر في آخر الصفحة)</small></div>
+        <div class="fgrid">
+          <label class="f">Instagram<input data-s="instagram" dir="ltr" placeholder="https://instagram.com/..."></label>
+          <label class="f">Facebook<input data-s="facebook" dir="ltr" placeholder="https://facebook.com/..."></label>
+          <label class="f">TikTok<input data-s="tiktok" dir="ltr" placeholder="https://tiktok.com/@..."></label>
+        </div>
+      </section>
+
+      <section class="panel tpane hide" id="t-texts">
+        <input id="tSearch" placeholder="دوّر على أي كلمة في الموقع…" style="margin-bottom:1rem">
+        <div id="textGroups"></div>
+      </section>
+
+      <section class="panel tpane hide" id="t-pkgs">
+        <div id="pkgList"></div>
+        <button class="btn btn-ghost btn-sm" id="addPkg" type="button">+ باقة جديدة</button>
+        <p class="hint">المميزات: كل ميزة في سطر. لو سبت السعر فاضي هيظهر «اسأل عن السعر».</p>
+      </section>
+
+      <section class="panel tpane hide" id="t-photo">
+        <div class="adm-photo">
+          <img id="photoPrev" src="assets/coach.jpg" alt="صورة الكوتش">
+          <div>
+            <p class="hint" style="margin-top:0">اختار صورة طولية (يفضّل نسبة 4:5). هتتصغّر تلقائي عشان الموقع يفضل سريع.</p>
+            <label class="btn btn-primary btn-sm">اختار صورة<input type="file" id="photoFile" accept="image/*" hidden></label>
+            <button class="btn btn-ghost btn-sm" id="photoReset" type="button">رجّع الصورة الأصلية</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel tpane hide" id="t-sections">
+        <p class="hint" style="margin-top:0">شيل العلامة عشان تخفي القسم من الموقع (ولينكه من القايمة اللي فوق).</p>
+        <div class="adm-checks" id="secChecks"></div>
+      </section>
+
+      <div class="adm-save">
+        <span id="dirty">مفيش تعديلات</span>
+        <button class="btn btn-ghost btn-sm" id="revertBtn" type="button">إلغاء التعديلات</button>
+        <button class="btn btn-primary" id="saveBtn" type="button">حفظ</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
