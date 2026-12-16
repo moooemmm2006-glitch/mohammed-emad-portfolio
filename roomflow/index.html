@@ -35,10 +35,16 @@ button{cursor:pointer}
 .live{font-size:13px;padding:4px 10px;border-radius:999px;background:#ffffff1f;white-space:nowrap}
 .live.on{background:#1f7a4d}
 .grow{flex:1}
-.top select{background:#ffffff14;border:1px solid #ffffff33;border-radius:10px;height:40px;padding:0 8px;font-size:15px}
-.top select option{color:#0f172a}
-.tb{height:40px;padding:0 14px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-weight:500;white-space:nowrap}
-.tb.pri{background:var(--sky);color:var(--sea);border:0;font-weight:600}
+.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:999px;background:linear-gradient(180deg,#ffffff1f,#ffffff0a);border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff1a,0 6px 20px #0003;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.seg button{position:relative;z-index:1;border:0;background:none;color:#c9dcf0;height:36px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;transition:color .3s ease}
+.seg button:hover:not([aria-checked=true]){color:#fff}
+.seg button[aria-checked=true]{color:var(--sea);font-weight:600}
+.seg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:linear-gradient(135deg,#d6f0ff 0%,#8fd3ff 100%);box-shadow:0 4px 16px #8fd3ff59,inset 0 1px 0 #ffffffb3}
+.seg.ready .seg-ind{transition:left .4s cubic-bezier(.3,.8,.2,1),width .4s cubic-bezier(.3,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.seg.ready .seg-ind,.seg button{transition:none}}
+.tb{height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff2e;background:linear-gradient(180deg,#ffffff1f,#ffffff0a);color:#fff;font-weight:500;white-space:nowrap;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .2s}
+.tb:hover{background:#ffffff2e}
+.tb.pri{background:linear-gradient(135deg,#d6f0ff,#8fd3ff);color:var(--sea);border:0;font-weight:600;box-shadow:0 4px 16px #8fd3ff4d}
 .badge{background:var(--pink);color:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-inline-start:4px}
 .kpis{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(2vw,16px);border-bottom:1px solid var(--line)}
 .kpi{display:flex;align-items:baseline;gap:8px;padding:6px 14px;border-radius:12px;background:var(--panel)}
@@ -133,11 +139,7 @@ main{grid-template-columns:minmax(0,1fr)}
 <span class="when" id="when"></span>
 <span class="live" id="live">على الجهاز ده</span>
 <div class="grow"></div>
-<select id="role" aria-label="الوضع">
-<option value="rec">ريسبشن</option>
-<option value="hk">هاوس كيبنج</option>
-<option value="mgr">مدير</option>
-</select>
+<div class="seg" id="role" role="radiogroup" aria-label="الوضع"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="radio" data-r="rec">ريسبشن</button><button type="button" role="radio" data-r="hk">هاوس كيبنج</button></div>
 <button class="tb" id="logBtn" type="button">النشاط<span class="badge" id="unseen" hidden></span></button>
 <button class="tb pri fd" id="newBtn" type="button">+ إضافة وصول</button>
 <claude-people></claude-people><claude-share></claude-share>
@@ -398,8 +400,14 @@ const v=b.dataset.v!=null?(isNaN(b.dataset.v)?b.dataset.v:Number(b.dataset.v)):u
 if(a==='hk'){act.hk(b.dataset.id,v);dlg.close();return}
 if(b.closest('dialog')&&!b.dataset.keep)dlg.close();
 act[a](b.dataset.id,v)});
-$('#role').value=ui.role;
-$('#role').addEventListener('change',e=>{ui.role=e.target.value;if(ui.role==='hk')ui.tab='rooms';savePrefs();render()});
+const seg=$('#role'),segInd=seg.querySelector('.seg-ind');
+if(ui.role!=='hk')ui.role='rec';
+function paintRole(){seg.querySelectorAll('button[data-r]').forEach(b=>{const on=b.dataset.r===ui.role;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;if(on){segInd.style.left=b.offsetLeft+'px';segInd.style.width=b.offsetWidth+'px'}})}
+function setRole(r){if(r===ui.role)return;ui.role=r;if(r==='hk')ui.tab='rooms';savePrefs();paintRole();render()}
+seg.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)setRole(b.dataset.r)});
+seg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();setRole(ui.role==='rec'?'hk':'rec');seg.querySelector('[aria-checked=true]').focus()});
+paintRole();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{paintRole();requestAnimationFrame(()=>seg.classList.add('ready'))});
+addEventListener('resize',paintRole);
 $('#newBtn').addEventListener('click',()=>act.newstay());
 $('#logBtn').addEventListener('click',()=>act.log());
 
