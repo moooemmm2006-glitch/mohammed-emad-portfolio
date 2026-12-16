@@ -26,7 +26,7 @@ roomflow/
 ## ١) النشر على Vercel كموقع مستقل (ببلاش)
 
 1. Vercel ← **Add New… ← Project** ← اختار الريبو `mohammed-emad-portfolio`.
-2. اسم المشروع، مثلًا `roomflow-hotel` (اللينك هيبقى `roomflow-hotel.vercel.app`).
+2. اسم المشروع، `hotel-system` (اللينك هيبقى `hotel-system.vercel.app`، ولو الاسم محجوز Vercel بيزوّد عليه حروف زي `hotel-system-abc1`).
 3. **Root Directory** ← Edit ← اختار فولدر `roomflow`.
 4. Framework Preset: **Other**، وسيب أوامر الـ Build فاضية.
 5. **Deploy**.
