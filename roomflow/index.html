@@ -154,6 +154,29 @@ body.wizon main,body.wizon .kpis,body.wizon .tabs,body.wizon .note{display:none}
 .kpi.shift{background:var(--iB);color:var(--iF)}.kpi.shift span{color:inherit;font-weight:600}
 .over .b{border-radius:999px;min-height:50px;padding:0 22px}
 .over .btns{justify-content:center}
+.gate{position:fixed;inset:0;z-index:20;overflow-y:auto;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(1200px 600px at 80% -10%,#16416b 0%,transparent 60%),radial-gradient(900px 500px at 0% 110%,#0f3a5f 0%,transparent 55%),#0a2540}
+.gcard{width:min(420px,100%);border-radius:24px;padding:26px 22px;background:linear-gradient(180deg,#ffffff24,#ffffff0d);border:1px solid #ffffff33;box-shadow:0 24px 70px #0006,inset 0 1px 0 #ffffff26;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;display:flex;flex-direction:column;gap:14px}
+.gcard .brand{justify-content:center;font-size:22px}
+.gcard h2{margin:0;font-size:22px;text-align:center}
+.gcard p{margin:0;color:#c9dcf0;text-align:center;font-size:14px}
+.gcard label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#c9dcf0}
+.gcard input{font-size:16px;min-height:50px;border-radius:14px;border:1px solid #ffffff38;background:#ffffff14;color:#fff;padding:0 14px}
+.gcard input::placeholder{color:#ffffff73}
+.gcard input:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px #8fd3ff40}
+.gbtn{min-height:52px;border-radius:999px;border:0;font-weight:700;font-size:16px;background:linear-gradient(135deg,#d6f0ff,#8fd3ff);color:var(--sea);box-shadow:0 8px 24px #8fd3ff4d}
+.gbtn:disabled{opacity:.6}
+.glink{background:none;border:0;color:#d6f0ff;text-decoration:underline;min-height:44px;font-size:14px}
+.gerr{background:#ff5c8a2e;border:1px solid #ff5c8a66;color:#ffd5e0;border-radius:12px;padding:8px 12px;font-size:14px;text-align:center}
+.gok{background:#1f7a4d40;border:1px solid #7ee2ae66;color:#d4f7e4;border-radius:12px;padding:8px 12px;font-size:14px;text-align:center}
+.tb.me{display:flex;align-items:center;gap:8px}
+.tb.me i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d6f0ff,#8fd3ff);color:var(--sea);font-weight:700;font-size:13px}
+body.locked #role{display:none}
+body.authed [data-a=seed]{display:none}
+.grp.mine{background:var(--gB);border-radius:16px;padding:8px 10px 10px}
+.srow{display:grid;grid-template-columns:1fr 130px auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow .who{grid-column:1/-1}
+.srow input,.srow select{min-height:44px}
+.pend{background:var(--iB);color:var(--iF);border-radius:999px;padding:0 8px;font-size:12px;margin-inline-start:6px}
 @media(max-width:1099px){
 .tabs{display:flex}
 main{grid-template-columns:minmax(0,1fr)}
@@ -172,6 +195,7 @@ main{grid-template-columns:minmax(0,1fr)}
 <button class="tb" id="logBtn" type="button">النشاط<span class="badge" id="unseen" hidden></span></button>
 <button class="tb fd" id="shiftBtn" type="button">بداية الشيفت</button>
 <button class="tb pri fd" id="newBtn" type="button">+ إضافة وصول</button>
+<button class="tb me" id="meBtn" type="button" hidden></button>
 <claude-people></claude-people><claude-share></claude-share>
 </header>
 <div class="kpis" id="kpis"></div>
@@ -187,6 +211,7 @@ main{grid-template-columns:minmax(0,1fr)}
 <p class="note" id="note" hidden>البيانات المعروضة تجريبية (أسامي وحجوزات وأرقام وهمية).</p>
 <dialog id="dlg"><form id="dlgf" method="dialog"></form></dialog>
 <div class="toast" id="toast" hidden></div>
+<section class="gate" id="gate" hidden></section>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -207,6 +232,10 @@ const TABS=[['dep','تشيك أوت'],['inh','إن هاوس'],['arr','تشيك �
 
 let rooms={},stays={},meta={},mode='local',remote=null,first=true,liveConfirmed=false,settled=false,rolledDay='';
 const ui={tab:'dep',role:'rec',log:[],unseen:0,wiz:null,wizSkip:false};
+let sb=null,me=null,staff={};
+const ROLES={admin:'مدير',rec:'ريسبشن',hk:'هاوس كيبنج',pending:'مستني موافقة',off:'موقوف'};
+const hkNames=cur=>{const l=sb?Object.values(staff).filter(s=>s.role==='hk').map(s=>s.name||s.login).sort((a,b)=>a.localeCompare(b)):STAFF.slice();if(cur&&!l.includes(cur))l.push(cur);return l};
+const hkSel=cur=>`<label>ابعتها لمين في الهاوس كيبنج؟<select name="by"><option value="">أي حد</option>${hkNames(cur).map(n=>`<option${n===cur?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
 const gn=s=>s?(s.name||(s.code?'حجز '+s.code:'بدون اسم')):'';
 const shiftDone=()=>{const x=meta.shift;return!!(x&&x.day===today()&&x.done)};
 try{const p=JSON.parse(localStorage.getItem('rf-prefs-2')||'{}');if(p.role)ui.role=p.role;if(p.tab)ui.tab=p.tab}catch(e){}
@@ -269,7 +298,16 @@ const ao=openM(a).length,bo=openM(b).length;
 if(b.maint.length>a.maint.length)out.push('صيانة غرفة '+id+': '+b.maint[b.maint.length-1].t);
 else if(bo<ao)out.push('غرفة '+id+': بلاغ صيانة اتقفل');}
 if(out.length){const t=nowHM();out.forEach(m=>ui.log.unshift({t,m}));ui.log=ui.log.slice(0,80);ui.unseen+=out.length}
+if(me){const al=[];for(const id in nr){const a=pr[id],b=nr[id];if(!a||!b||b.updBy===me.id)continue;
+if(ui.role==='hk'&&b.by&&b.by===me.name&&b.hk==='dirty'&&(a.hk!=='dirty'||a.by!==b.by))al.push('غرفة '+id+' مستنياكي'+(b.note?' · '+b.note:''));
+if(ui.role!=='hk'&&b.hk==='clean'&&a.hk!=='clean')al.push('غرفة '+id+' بقت جاهزة'+(b.by?' ('+b.by+')':''));
+if(ui.role!=='hk'&&b.hk==='inspect'&&a.hk!=='inspect')al.push('غرفة '+id+' مستنية تفتيش'+(b.by?' ('+b.by+')':''));}
+if(al.length)setTimeout(()=>ping(al.join(' · ')),0)}
 }
+let actx=null;
+function ping(m){toast('🔔 '+m);try{navigator.vibrate&&navigator.vibrate([180,80,180])}catch(e){}
+try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[880,1175].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.0001,t+i*.18);g.gain.exponentialRampToValueAtTime(.25,t+i*.18+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.18+.16);o.start(t+i*.18);o.stop(t+i*.18+.17)})}catch(e){}
+if(document.hidden){const b=document.title;document.title='🔔 '+m;addEventListener('focus',()=>{document.title=b},{once:true})}}
 
 /* ---------- storage ---------- */
 let bc=null;try{bc=new BroadcastChannel('rf-ops-3')}catch(e){}
@@ -288,8 +326,10 @@ setState(nr,ns,nm);saveLocal();try{bc&&bc.postMessage(1)}catch(e){}
 return true}
 async function commit(ch,msg){
 const before=ch.map(c=>({col:c.col,id:c.id,data:clone((c.col==='rooms'?rooms:c.col==='meta'?meta:stays)[c.id])}));
+if(me)ch=ch.map(c=>c.data&&c.col!=='meta'?Object.assign({},c,{data:Object.assign({},c.data,{updBy:me.id})}):c);
 const ok=await apply(ch);
 if(ok&&msg)toast(msg,()=>apply(before));
+if(ok&&msg&&sb&&me)sb.from('rf_log').insert({by_name:me.name||me.login,msg}).then(()=>{},()=>{});
 return ok}
 const S_=id=>clone(stays[id]),R_=id=>clone(rooms[id]);
 
@@ -332,6 +372,8 @@ if(openM(r).length)f.push('صيانة '+openM(r).length);if(r.by&&r.hk==='cleani
 const who=s?gn(s):a?gn(a):(r.type||'فاضية');
 return`<button type="button" class="rm s-${esc(r.hk)}${a&&(r.hk!=='clean'||s)?' pri':''}" data-a="${act0||'room'}" data-id="${esc(r.id)}" aria-label="غرفة ${esc(r.id)}، ${esc(HK[r.hk])}${act0?'، دوس تغيّر الحالة':''}"><b>${esc(r.id)}</b><span class="l">${esc(HK[r.hk]||r.hk)}</span><span class="g">${esc(who)}</span><span class="f">${f.map(x=>`<i>${esc(x)}</i>`).join('')}</span></button>`}
 
+function mineHtml(occ,arr){if(!(me&&ui.role==='hk'))return'';const m=Object.values(rooms).filter(r=>r.by&&r.by===me.name&&r.hk!=='clean').sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
+return`<section class="grp mine"><h3>غرفي<span>${m.length}</span></h3>${m.length?`<div class="grid">${m.map(r=>tile(r,occ,arr)).join('')}</div>`:'<p class="mt">مفيش غرف مستنياكي دلوقتي 👌</p>'}</section>`}
 function render(){
 document.body.classList.toggle('hk',ui.role==='hk');
 const L=lists(),occ=occMap(),arr=arrMap(),G=groups(),R=Object.values(rooms);
@@ -340,7 +382,7 @@ $('#l-inh').innerHTML=L.inh.map(inhCard).join('')||'<div class="empty">مفيش 
 $('#l-arr').innerHTML=L.arr.map(arrCard).join('')||'<div class="empty">كل الوصول اتعمله تشيك إن</div>';
 $('#n-dep').textContent=L.dep.length;$('#n-inh').textContent=L.inh.length;$('#n-arr').textContent=L.arr.length;$('#n-rooms').textContent=R.length;
 const GR=[['occ','ساكنة','k-occ'],['dep','تشيك أوت النهارده','k-dep'],['arr','وصول النهارده','k-arr'],['ready','فاضية جاهزة','s-clean'],['dirty','فاضية مش جاهزة','s-dirty']];
-$('#l-rooms').innerHTML=`<div class="sum">${GR.map(([k,l,c])=>`<button type="button" class="${c}" data-a="jump" data-id="g-${k}"><b>${G[k].length}</b><span>${l}</span></button>`).join('')}</div>`+
+$('#l-rooms').innerHTML=mineHtml(occ,arr)+`<div class="sum">${GR.map(([k,l,c])=>`<button type="button" class="${c}" data-a="jump" data-id="g-${k}"><b>${G[k].length}</b><span>${l}</span></button>`).join('')}</div>`+
 [...GR,['ooo','مقفولة للصيانة','']].filter(([k])=>G[k].length).map(([k,l])=>`<section class="grp" id="g-${k}"><h3>${l}<span>${G[k].length}</span></h3><div class="grid">${G[k].map(r=>tile(r,occ,arr)).join('')}</div></section>`).join('');
 const sellable=R.filter(r=>r.hk!=='ooo').length,occN=Object.keys(occ).length;
 const notReady=L.arr.filter(s=>!(rooms[s.room]&&rooms[s.room].hk==='clean'&&!occ[s.room])).length,mN=R.reduce((n,r)=>n+openM(r).length,0);
@@ -441,10 +483,10 @@ if(kind==='arr'){o.stage='arriving';o.arrive=t;o.depart=String(fd.get('d')||addD
 else{o.stage='inhouse';o.arrive=String(fd.get('a')||t);if(o.arrive>t)o.arrive=t;if(kind==='dep'){o.depart=t;o.late=String(fd.get('late')||'')}else{o.depart=String(fd.get('d')||'');if(o.depart<=t)return false;o.late=''}}
 if(kind!=='arr'&&!room)return false;
 commit([{col:'stays',id:o.id,data:o}],(s?'اتعدّل: ':'اتضاف: ')+(room?'غرفة '+room:gn(o)))})},
-checkout(id){const s=S_(id);if(!s)return;modal('تشيك أوت – غرفة '+esc(s.room),`<p class="mt">${esc(gn(s))} · كود الحجز ${esc(s.code)}</p><label class="ck"><input type="checkbox" name="key" checked> المفتاح اترجع</label><label class="ck"><input type="checkbox" name="mb"> محتاجين مراجعة الميني بار</label>`,'تأكيد التشيك أوت',fd=>{
+checkout(id){const s=S_(id);if(!s)return;modal('تشيك أوت – غرفة '+esc(s.room),`<p class="mt">${esc(gn(s))} · كود الحجز ${esc(s.code)}</p><label class="ck"><input type="checkbox" name="key" checked> المفتاح اترجع</label><label class="ck"><input type="checkbox" name="mb"> محتاجين مراجعة الميني بار</label>${hkSel(rooms[s.room]&&rooms[s.room].by)}`,'تأكيد التشيك أوت',fd=>{
 const r=R_(s.room);s.stage='out';s.outDay=today();s.outAt=nowHM();const ch=[{col:'stays',id,data:s}];
-if(r){r.hk='dirty';r.by='';if(fd.get('mb'))r.note='مراجعة الميني بار بعد التشيك أوت';ch.push({col:'rooms',id:r.id,data:r})}
-commit(ch,'تشيك أوت غرفة '+s.room+' · اتبعتت للهاوس كيبنج')})},
+if(r){r.hk='dirty';r.by=String(fd.get('by')||'');if(fd.get('mb'))r.note='مراجعة الميني بار بعد التشيك أوت';ch.push({col:'rooms',id:r.id,data:r})}
+commit(ch,'تشيك أوت غرفة '+s.room+' · اتبعتت '+(r&&r.by?'لـ'+r.by:'للهاوس كيبنج'))})},
 checkin(id){const s=S_(id);if(!s)return;
 if(!s.room){act.move(id);return}
 const busy=occMap()[s.room];if(busy){modal('الغرفة لسه فيها نزيل',`<p>غرفة ${esc(s.room)} لسه فيها ${esc(gn(busy))}. غيّر الغرفة الأول.</p>`);return}
@@ -486,13 +528,32 @@ room(id){const r=rooms[id];if(!r)return;const s=occMap()[id],a=arrMap()[id];
 const ml=r.maint.map((m,i)=>`<button type="button" class="${m.done?'done':''}" data-a="mdone" data-id="${esc(id)}" data-v="${i}" data-keep="1"><span>${esc(m.t)}</span><span class="mt">${m.done?'اتحلّت '+esc(m.doneAt||''):'مفتوحة '+esc(m.at||'')}</span></button>`).reverse().join('');
 modal('غرفة '+esc(id)+' · '+esc(r.type),`<div class="chips">${hkChip(r)}${s?`<span class="chip">ساكنة: ${esc(gn(s))} لحد ${esc(fmtDay(s.depart))}</span>`:'<span class="chip">فاضية</span>'}${a?`<span class="chip s-cleaning">وصول ${esc(gn(a))} ${esc(a.eta||'')}</span>`:''}${s?cleanChips(s):''}</div>
 ${r.note?`<p class="warn">ملاحظة: ${esc(r.note)}</p>`:''}
-<h3>الهاوس كيبنج</h3><label>العاملة<select name="by"><option value="">—</option>${STAFF.map(n=>`<option${r.by===n?' selected':''}>${n}</option>`).join('')}</select></label>
+${me&&r.by&&r.by===me.name&&r.hk!=='clean'?`<div class="opts"><button class="b" type="button" data-a="hk" data-id="${esc(id)}" data-v="cleaning">بدأت</button><button class="b go" type="button" data-a="hk" data-id="${esc(id)}" data-v="clean">تم ✓ الغرفة جاهزة</button></div>`:''}
+<h3>الهاوس كيبنج</h3><label>العاملة<select name="by"><option value="">—</option>${hkNames(r.by).map(n=>`<option${r.by===n?' selected':''}>${esc(n)}</option>`).join('')}</select></label>
 <div class="opts">${Object.entries(HK).map(([k,l])=>`<button class="b${r.hk===k?' on':''}" type="button" data-a="hk" data-id="${esc(id)}" data-v="${k}" aria-pressed="${r.hk===k}">${l}</button>`).join('')}<button class="b" type="button" data-a="note" data-id="${esc(id)}">ملاحظة</button></div>
 <h3>الصيانة</h3><div class="mlist">${ml||'<p class="mt">مفيش بلاغات على الغرفة دي.</p>'}</div>
 <button class="b" type="button" data-a="issue" data-id="${esc(id)}">+ بلاغ صيانة جديد</button>`)},
-hk(id,v){const r=R_(id);if(!r)return;const by=dlgf.querySelector('[name=by]');if(by)r.by=by.value;if(v==='cleaning'&&!r.by)r.by=STAFF[0];r.hk=v;commit([{col:'rooms',id,data:r}],'غرفة '+id+': '+HK[v])},
+hk(id,v){const r=R_(id);if(!r)return;const by=dlgf.querySelector('[name=by]');if(by)r.by=by.value;if(v==='cleaning'&&!r.by)r.by=(me&&me.role==='hk'?me.name:hkNames()[0])||'';r.hk=v;commit([{col:'rooms',id,data:r}],'غرفة '+id+': '+HK[v])},
 newstay(){ui.tab='arr';act.sform('arr')},
-log(){ui.unseen=0;render();modal('النشاط اللحظي',`<div class="log">${ui.log.map(l=>`<div><time>${esc(l.t)}</time><span>${esc(l.m)}</span></div>`).join('')||'<p class="mt">أي حاجة تتعمل من أي جهاز هتظهر هنا.</p>'}</div>
+async slog(){const {data,error}=await sb.from('rf_log').select('at,by_name,msg').order('at',{ascending:false}).limit(150);
+const ad=me.role==='admin';
+modal('سجل الحركات',`<div class="log">${error?'<p class="mt">مش قادر أجيب السجل دلوقتي.</p>':(data||[]).map(l=>{const d=new Date(l.at);return`<div><time>${esc(d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'}))} ${esc(pad(d.getHours())+':'+pad(d.getMinutes()))}</time><span><b>${esc(l.by_name||'—')}</b> · ${esc(l.msg)}</span></div>`}).join('')||'<p class="mt">لسه مفيش حركات.</p>'}</div>
+${ad?'<div class="btns"><button class="b" type="button" data-a="staff">الموظفين</button><button class="b" type="button" data-a="setup">غرف الفندق</button><button class="b" type="button" data-a="wipe">امسح كل البيانات</button></div>':''}`)},
+me(){if(!me)return;const pc=Object.values(staff).filter(s=>s.role==='pending').length;
+modal(esc(me.name||me.login),`<p class="mt">${esc(me.login)} · ${esc(ROLES[me.role]||me.role)}</p>
+<div class="btns">${me.role==='admin'?`<button class="b" type="button" data-a="staff">الموظفين${pc?` <span class="pend">${pc} مستني</span>`:''}</button>`:''}<button class="b" type="button" data-a="logout">تسجيل خروج</button></div>`)},
+staff(){if(!me||me.role!=='admin')return;const now=Date.now();
+const seen=t=>{if(!t)return'لسه مادخلش';const d=new Date(t),m=(now-d)/6e4;return m<6?'متصل دلوقتي':'آخر ظهور '+d.toLocaleString('ar-EG-u-nu-latn',{weekday:'short',hour:'2-digit',minute:'2-digit'})};
+const L=Object.values(staff).sort((a,b)=>(a.role==='pending'?0:1)-(b.role==='pending'?0:1)||(a.name||'').localeCompare(b.name||''));
+modal('الموظفين',`<p class="help">كل موظف بيعمل حساب من صفحة الدخول، ويظهر هنا "مستني موافقة". اكتب اسمه، واختار دوره، ودوس حفظ.</p>
+<div>${L.map(s=>`<div class="srow"><div class="who"><b>${esc(s.name||'بدون اسم')}</b>${s.role==='pending'?'<span class="pend">جديد</span>':''}<div class="mt">${esc(s.login)} · ${esc(seen(s.last_seen))}</div></div>
+<input name="n_${esc(s.id)}" value="${esc(s.name)}" maxlength="40" aria-label="الاسم"><select name="r_${esc(s.id)}" aria-label="الدور">${Object.entries(ROLES).map(([k,l])=>`<option value="${k}"${s.role===k?' selected':''}>${l}</option>`).join('')}</select><button class="ib" type="button" data-a="saveStaff" data-id="${esc(s.id)}" data-keep="1">حفظ</button></div>`).join('')}</div>`)},
+async saveStaff(id){const n=String(dlgf.querySelector(`[name="n_${CSS.escape(id)}"]`)?.value||'').trim(),r=dlgf.querySelector(`[name="r_${CSS.escape(id)}"]`)?.value;
+if(id===me.id&&r!=='admin'){toast('مينفعش تشيل صلاحية المدير من نفسك');return}
+const {error}=await sb.from('rf_staff').update({name:n,role:r}).eq('id',id);
+if(error){toast('ماتحفظش: '+error.message);return}staff[id]=Object.assign({},staff[id],{name:n,role:r});toast('اتحفظ: '+(n||'الموظف')+' · '+ROLES[r]);act.staff()},
+async logout(){try{await sb.auth.signOut()}catch(e){}location.reload()},
+log(){ui.unseen=0;if(sb&&me){act.slog();render();return}render();modal('النشاط اللحظي',`<div class="log">${ui.log.map(l=>`<div><time>${esc(l.t)}</time><span>${esc(l.m)}</span></div>`).join('')||'<p class="mt">أي حاجة تتعمل من أي جهاز هتظهر هنا.</p>'}</div>
 <div class="btns"><button class="b" type="button" data-a="setup">غرف الفندق</button><button class="b" type="button" data-a="reset">حمّل البيانات التجريبية</button><button class="b" type="button" data-a="wipe">امسح كل حاجة</button></div>`)},
 wipe(){modal('تمسح كل البيانات؟','<p>كل الغرف والحجوزات هتتمسح، وتبدأ من الأول بأرقام غرف فندقك.</p>','أيوه، امسح',()=>{const ch=[];for(const id in stays)ch.push({col:'stays',id,data:null});for(const id in rooms)ch.push({col:'rooms',id,data:null});for(const id in meta)ch.push({col:'meta',id,data:null});ui.wiz=null;apply(ch).then(ok=>ok&&toast('اتمسح كل حاجة'))})},
 reset(){modal('تحمّل البيانات التجريبية؟','<p>بياناتك الحالية هتتمسح، ويتحمّل فندق تجريبي بتاريخ النهارده.</p>','أيوه، ارجع',()=>{const d=seed(),ch=[];for(const id in stays)if(!d.S[id])ch.push({col:'stays',id,data:null});for(const id in rooms)if(!d.R[id])ch.push({col:'rooms',id,data:null});Object.values(d.R).forEach(r=>ch.push({col:'rooms',id:r.id,data:r}));Object.values(d.S).forEach(s=>ch.push({col:'stays',id:s.id,data:s}));ch.push({col:'meta',id:'shift',data:{day:today(),done:true,at:nowHM()}},{col:'meta',id:'hotel',data:{demo:true}});ui.wiz=null;apply(ch).then(ok=>ok&&toast('رجعت للبيانات التجريبية'))})}
@@ -542,10 +603,8 @@ db.collection('stays').onSnapshot(snap=>{const m={};snap.docs.forEach(x=>{const 
 }
 
 /* on the website: Supabase, when config.js has a project URL and key */
-async function useSupabase(cfg){
+async function useSupabase(){
 startTimer();
-const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-const sb=createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
 const T='rf_docs',maps={rooms:{},stays:{},meta:{}};
 const norm=(c,id,v)=>c==='rooms'?normR(v,id):c==='meta'?v:normS(v,id);
 const publish=()=>{lr={...maps.rooms};ls={...maps.stays};lm={...maps.meta};go()};
@@ -560,11 +619,56 @@ else{const n=p.new;if(maps[n.col])maps[n.col][n.id]=norm(n.col,n.id,n.data)}
 publish()}).subscribe(st=>{if(st==='SUBSCRIBED')load().catch(fail);else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')fail()});
 }
 
+/* ---------- staff login (Supabase Auth) ---------- */
+const G=$('#gate');let started=false,gmode='login';
+const AERR=m=>/invalid login/i.test(m)?'الإيميل أو كلمة السر غلط':/already registered|already been registered/i.test(m)?'الإيميل ده عليه حساب بالفعل. ادخل بيه.':/not confirmed/i.test(m)?'لازم تأكّد الإيميل الأول من الرسالة اللي وصلتلك.':/password/i.test(m)&&/6|short|least/i.test(m)?'كلمة السر لازم تبقى 6 حروف أو أكتر.':/rate|too many/i.test(m)?'محاولات كتير. استنى دقيقة وجرّب تاني.':/fetch|network/i.test(m)?'مفيش اتصال بالإنترنت.':m;
+function gate(mode,note){gmode=mode;G.hidden=false;const brand='<div class="brand"><div class="logo">R</div>RoomFlow</div>';
+const nt=note?`<div class="${note.ok?'gok':'gerr'}" role="alert">${esc(note.t)}</div>`:'';
+if(mode==='loading')G.innerHTML=`<div class="gcard">${brand}<p>بيحمّل…</p></div>`;
+else if(mode==='wait')G.innerHTML=`<div class="gcard">${brand}<h2>أهلًا ${esc(me&&me.name||'')}</h2><p>${me&&me.role==='off'?'حسابك متوقف. كلّم مدير الفندق.':'حسابك اتعمل ✓ ومستني المدير يوافق عليه ويحدد دورك. أول ما يوافق، دوس "جرّب تاني".'}</p>${nt}<button class="gbtn" type="button" data-g="retry">جرّب تاني</button><button class="glink" type="button" data-g="out">خروج</button></div>`;
+else{const up=mode==='signup';G.innerHTML=`<form class="gcard" id="gform" novalidate>${brand}<h2>${up?'حساب جديد':'تسجيل الدخول'}</h2><p>${up?'اعمل حسابك، والمدير هيوافق عليه ويحدد دورك.':'لوحة عمليات الفندق للريسبشن والهاوس كيبنج'}</p>${nt}
+${up?'<label>اسمك<input name="n" required maxlength="40" autocomplete="name" placeholder="مثلًا: رندا"></label>':''}
+<label>الإيميل<input name="e" type="email" required autocomplete="username" inputmode="email" dir="ltr"></label>
+<label>كلمة السر<input name="p" type="password" required minlength="6" autocomplete="${up?'new-password':'current-password'}" dir="ltr"></label>
+<button class="gbtn" type="submit">${up?'اعمل الحساب':'دخول'}</button>
+<button class="glink" type="button" data-g="${up?'login':'signup'}">${up?'عندي حساب، عايز أدخل':'أول مرة؟ اعمل حساب جديد'}</button></form>`}
+const f=G.querySelector('input');if(f)f.focus()}
+G.addEventListener('click',async e=>{const b=e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g;
+if(a==='login'||a==='signup')gate(a);else if(a==='out'){try{await sb.auth.signOut()}catch(x){}location.reload()}
+else if(a==='retry'){const {data:{session}}=await sb.auth.getSession();if(session)afterLogin(session.user,true);else gate('login')}});
+G.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fd=new FormData(f),em=String(fd.get('e')||'').trim(),pw=String(fd.get('p')||''),nm=String(fd.get('n')||'').trim();
+if(gmode==='signup'&&!nm)return gate('signup',{t:'اكتب اسمك.'});if(!/^\S+@\S+\.\S+$/.test(em))return gate(gmode,{t:'اكتب إيميل صحيح.'});if(pw.length<6)return gate(gmode,{t:'كلمة السر لازم تبقى 6 حروف أو أكتر.'});
+const btn=f.querySelector('.gbtn');btn.disabled=true;btn.textContent='لحظة…';
+try{if(gmode==='signup'){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm}}});if(error)throw error;
+if(!data.session)return gate('login',{ok:1,t:'الحساب اتعمل ✓ افتح الإيميل وأكّد، وبعدين ادخل.'});afterLogin(data.user)}
+else{const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;afterLogin(data.user)}}
+catch(x){gate(gmode,{t:AERR(String(x&&x.message||x))})}});
+async function afterLogin(user,again){gate('loading');let row=null;
+for(let i=0;i<4&&!row;i++){const {data}=await sb.from('rf_staff').select('*').eq('id',user.id).maybeSingle();row=data;if(!row)await new Promise(r=>setTimeout(r,600))}
+if(!row){me=null;return gate('login',{t:'الحساب موجود بس مش متسجل كموظف. اتأكد إن ملف supabase.sql اتشغل.'})}
+me=row;if(!['admin','rec','hk'].includes(row.role))return gate('wait',again?{t:'لسه المدير ماوافقش.'}:null);
+G.hidden=true;G.innerHTML='';document.body.classList.add('authed');document.body.classList.toggle('locked',row.role!=='admin');
+ui.role=row.role==='hk'?'hk':(row.role==='rec'?'rec':ui.role);if(ui.role==='hk')ui.tab='rooms';paintRole();
+const mb=$('#meBtn');mb.hidden=false;mb.innerHTML=`<i>${esc((row.name||row.login||'?').trim().charAt(0).toUpperCase())}</i><span>${esc(row.name||row.login)}</span>`;
+const touch=()=>sb.rpc('rf_touch').then(()=>{},()=>{});touch();setInterval(touch,4*6e4);
+if(started)return;started=true;
+const ls=async()=>{const {data}=await sb.from('rf_staff').select('*');staff={};(data||[]).forEach(s=>staff[s.id]=s);render()};ls();
+sb.channel('rf-staff').on('postgres_changes',{event:'*',schema:'public',table:'rf_staff'},p=>{const n=p.new&&p.new.id?p.new:null;
+if(n){const was=staff[n.id];staff[n.id]=n;if(me.role==='admin'&&n.role==='pending'&&!was)ping('موظف جديد مستني موافقتك: '+(n.name||n.login));
+if(n.id===me.id&&n.role!==me.role)location.reload()}else if(p.old&&p.old.id)delete staff[p.old.id];render()}).subscribe();
+await useSupabase()}
+async function startAuth(cfg){gate('loading');
+const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+sb=createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);live.textContent='مش متصل';
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'&&me)location.reload()});
+const {data:{session}}=await sb.auth.getSession();if(session)await afterLogin(session.user);else gate('login')}
+$('#meBtn').addEventListener('click',()=>act.me());
+
 (async()=>{
 let dbx=null;try{dbx=await window.claude?.use?.('db')}catch(e){}
 try{
 if(dbx)await useClaude(dbx);
-else{const cfg=window.ROOMFLOW_CONFIG||{};if(cfg.supabaseUrl&&cfg.supabaseAnonKey)await useSupabase(cfg);else{settled=true;render()}}
+else{const cfg=window.ROOMFLOW_CONFIG||{};if(cfg.supabaseUrl&&cfg.supabaseAnonKey)await startAuth(cfg);else{settled=true;render()}}
 }catch(e){fail()}
 })();
 }
