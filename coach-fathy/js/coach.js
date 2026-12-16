@@ -147,7 +147,7 @@
       "</div>" +
 
       '<div class="grid-2"><div>' +
-      '<div class="tabs" id="tabs">' + [["progress", "التقدم"], ["checkins", "المتابعات (" + ci.length + ")"], ["training", "التمرين"], ["nutrition", "الأكل"]].map(function (t) {
+      '<div class="tabs" id="tabs">' + [["progress", "التقدم"], ["daily", "اليومي"], ["checkins", "المتابعات (" + ci.length + ")"], ["training", "التمرين"], ["nutrition", "الأكل"]].map(function (t) {
         return '<button class="tab' + (state.tab === t[0] ? " on" : "") + '" data-t="' + t[0] + '">' + t[1] + "</button>";
       }).join("") + "</div>" +
       '<div class="panel" id="tabBody"></div></div>' +
@@ -204,6 +204,7 @@
     if (t === "training") { body.innerHTML = "<h3>خطة التمرين</h3>" + ui.planPdfHTML(c, "workout"); ui.bindPdfLinks(body); return; }
     if (t === "nutrition") { body.innerHTML = "<h3>النظام الغذائي</h3>" + ui.planPdfHTML(c, "diet"); ui.bindPdfLinks(body); return; }
     if (t === "checkins") { body.innerHTML = checkinsTable(ci); bindTable(c, ci); return; }
+    if (t === "daily") { renderDaily(c, body); return; }
     var fields = [["weight", "الوزن"], ["waist", "الوسط"], ["chest", "الصدر"], ["arm", "الدراع"], ["body_fat", "الدهون %"]];
     body.innerHTML = '<h3><span>جراف التقدم</span><span class="chips" id="chartSw">' + fields.map(function (f) {
       return '<button class="chip' + (state.chartField === f[0] ? " on" : "") + '" data-f="' + f[0] + '">' + f[1] + "</button>";
@@ -215,6 +216,49 @@
       state.chartField = b.getAttribute("data-f"); renderTab(c, ci);
     });
   }
+  /* ---------- daily follow-up (what the client sent each day) ---------- */
+  var DAILY_F = [["breakfast", "الفطار"], ["lunch", "الغدا"], ["dinner", "العشا"], ["snacks", "سناكس"], ["workout", "التمرين"], ["sets", "السيتات والعدّات"], ["note", "ملاحظة العميل"]];
+  function dmy(iso) { var p = String(iso).slice(0, 10).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function dayLabel(iso) {
+    var d = FK.util.parseDate(iso); if (!d) return "";
+    var diff = Math.round((FK.util.parseDate(FK.util.isoDate(new Date())) - d) / 86400000);
+    if (diff === 0) return "النهارده"; if (diff === 1) return "امبارح";
+    return ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"][d.getDay()];
+  }
+  function renderDaily(c, body) {
+    body.innerHTML = '<h3>المتابعة اليومية</h3><p class="empty">بيحمّل…</p>';
+    store.listDaily(c.id).then(function (list) {
+      if (state.tab !== "daily" || $("tabBody") !== body) return;
+      list = list || [];
+      var last7 = 0, water = [], todayIso = FK.util.isoDate(new Date());
+      for (var i = 0; i < 7; i++) {
+        var iso = FK.util.isoDate(new Date(Date.now() - i * 86400000));
+        var x = list.filter(function (y) { return String(y.date).slice(0, 10) === iso; })[0];
+        if (x) { last7++; if (num(x.water) !== null) water.push(num(x.water)); }
+      }
+      var avgW = water.length ? water.reduce(function (a, b) { return a + b; }, 0) / water.length : null;
+      var sentToday = list.some(function (y) { return String(y.date).slice(0, 10) === todayIso; });
+      var head = '<h3>المتابعة اليومية</h3><div class="dl-stats">' +
+        '<div><small>آخر 7 أيام</small><b>' + last7 + "/7</b><span>أيام بعتها</span></div>" +
+        '<div><small>متوسط الميه</small><b>' + (avgW === null ? "—" : fmt(avgW, 1)) + "</b><span>لتر في اليوم</span></div>" +
+        '<div class="' + (sentToday ? "ok" : "wait") + '"><small>النهارده</small><b>' + (sentToday ? "✓" : "—") + "</b><span>" + (sentToday ? "بعت متابعته" : "لسه ما بعتش") + "</span></div></div>";
+      if (!list.length) { body.innerHTML = head + '<p class="empty">لسه ما بعتش أي متابعة يومية. العميل بيملاها من صفحته تحت النظام بتاعه.</p>'; return; }
+      body.innerHTML = head + '<div class="dl-list">' + list.map(function (x, i) {
+        return '<details class="dl-item"' + (i < 2 ? " open" : "") + '><summary><span class="dl-date"><b>' + esc(dayLabel(x.date)) + "</b><small>" + dmy(x.date) + "</small></span>" +
+          '<span class="dl-tags"><span class="dl-tag water">' + (num(x.water) !== null ? fmt(x.water, 1) + " لتر ميه" : "ميه —") + "</span>" +
+          (x.photos ? '<span class="dl-tag">📷 صور على الواتساب</span>' : "") + "</span></summary>" +
+          '<dl class="dl-body">' + DAILY_F.filter(function (f) { return x[f[0]]; }).map(function (f) {
+            return "<div><dt>" + f[1] + "</dt><dd>" + esc(x[f[0]]) + "</dd></div>";
+          }).join("") + "</dl></details>";
+      }).join("") + "</div>";
+    }).catch(function (e) {
+      if ($("tabBody") !== body) return;
+      body.innerHTML = "<h3>المتابعة اليومية</h3>" + (e.missing || /daily_logs|does not exist|schema cache/i.test(e.message) ?
+        '<p class="empty">عشان المتابعة اليومية تتحفظ هنا، شغّل آخر جزء في ملف <code>supabase/schema.sql</code> (من «Daily follow-up») في Supabase ← SQL Editor مرة واحدة. لحد ما تعمل كده، العملاء بيبعتوها على الواتساب بس.</p>' :
+        '<p class="empty">' + esc(friendly(e.message)) + "</p>");
+    });
+  }
+
   function timeline(list) {
     if (!list.length) return '<p class="empty">لسه مفيش متابعات.</p>';
     return '<div class="timeline">' + list.map(function (x) {

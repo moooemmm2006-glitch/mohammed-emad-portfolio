@@ -207,3 +207,69 @@ create policy "plans: coach update" on storage.objects for update to authenticat
   using (bucket_id = 'plans' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "plans: coach delete" on storage.objects for delete to authenticated
   using (bucket_id = 'plans' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- ---------- Daily follow-up: what the client ate, drank and trained each day ----------
+-- Safe to run again. One row per client per day; the client can edit today's (or a recent) day.
+create table if not exists public.daily_logs (
+  id          uuid primary key default gen_random_uuid(),
+  coach_id    uuid not null references auth.users(id) on delete cascade,
+  client_id   uuid not null references public.clients(id) on delete cascade,
+  date        date not null default current_date,
+  breakfast   text check (char_length(breakfast) <= 600),
+  lunch       text check (char_length(lunch)     <= 600),
+  dinner      text check (char_length(dinner)    <= 600),
+  snacks      text check (char_length(snacks)    <= 600),
+  water       numeric check (water between 0 and 15),
+  workout     text check (char_length(workout)   <= 600),
+  sets        text check (char_length(sets)      <= 1000),
+  note        text check (char_length(note)      <= 1000),
+  photos      boolean not null default false,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  unique (client_id, date)
+);
+create index if not exists daily_logs_client_idx on public.daily_logs(client_id, date desc);
+alter table public.daily_logs enable row level security;
+drop policy if exists "coach owns daily logs" on public.daily_logs;
+create policy "coach owns daily logs" on public.daily_logs
+  for all to authenticated using (coach_id = auth.uid()) with check (coach_id = auth.uid());
+grant select, insert, update, delete on public.daily_logs to authenticated;
+
+-- client page: read own last 30 days
+create or replace function public.portal_daily_get(p_code text)
+returns json language sql stable security definer set search_path = public as $$
+  select coalesce(json_agg(to_jsonb(d) - 'coach_id' order by d.date desc), '[]'::json)
+  from (select d.* from public.daily_logs d join public.clients c on c.id = d.client_id
+        where c.code = upper(p_code) order by d.date desc limit 30) d;
+$$;
+
+-- client page: save one day (today or up to 7 days back)
+create or replace function public.portal_daily_save(p_code text, p_data json)
+returns void language plpgsql security definer set search_path = public as $$
+declare
+  c  public.clients%rowtype;
+  dt date;
+begin
+  select * into c from public.clients where code = upper(p_code);
+  if not found then raise exception 'كود غير صحيح'; end if;
+  if c.status = 'paused' then raise exception 'الاشتراك متوقف — كلّم الكوتش'; end if;
+  dt := coalesce(nullif(p_data->>'date','')::date, current_date);
+  if dt > current_date + 1 or dt < current_date - 7 then raise exception 'التاريخ لازم يكون خلال آخر أسبوع'; end if;
+
+  insert into public.daily_logs (coach_id, client_id, date, breakfast, lunch, dinner, snacks, water, workout, sets, note, photos)
+  values (c.coach_id, c.id, dt,
+          left(p_data->>'breakfast', 600), left(p_data->>'lunch', 600), left(p_data->>'dinner', 600),
+          left(p_data->>'snacks', 600), nullif(p_data->>'water','')::numeric,
+          left(p_data->>'workout', 600), left(p_data->>'sets', 1000), left(p_data->>'note', 1000),
+          coalesce((p_data->>'photos')::boolean, false))
+  on conflict (client_id, date) do update set
+    breakfast = excluded.breakfast, lunch = excluded.lunch, dinner = excluded.dinner, snacks = excluded.snacks,
+    water = excluded.water, workout = excluded.workout, sets = excluded.sets, note = excluded.note,
+    photos = excluded.photos, updated_at = now();
+end;
+$$;
+
+revoke all on function public.portal_daily_get(text) from public;
+revoke all on function public.portal_daily_save(text, json) from public;
+grant execute on function public.portal_daily_get(text) to anon, authenticated;
+grant execute on function public.portal_daily_save(text, json) to anon, authenticated;
