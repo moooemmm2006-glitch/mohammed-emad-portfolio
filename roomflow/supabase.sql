@@ -1,13 +1,17 @@
--- RoomFlow: جدول واحد بيشيل الغرف والحجوزات، مع تحديث لحظي.
+-- RoomFlow: جدول واحد بيشيل الغرف والحجوزات وبيانات الشيفت، مع تحديث لحظي.
 -- شغّله مرة واحدة في Supabase ← SQL Editor ← New query ← Run.
 
 create table if not exists public.rf_docs (
-  col  text not null check (col in ('rooms', 'stays')),
+  col  text not null check (col in ('rooms', 'stays', 'meta')),
   id   text not null,
   data jsonb not null,
   updated_at timestamptz not null default now(),
   primary key (col, id)
 );
+
+-- لو الجدول كان معمول قبل كده، ضيف نوع 'meta' (بيانات بداية الشيفت)
+alter table public.rf_docs drop constraint if exists rf_docs_col_check;
+alter table public.rf_docs add constraint rf_docs_col_check check (col in ('rooms', 'stays', 'meta'));
 
 alter table public.rf_docs enable row level security;
 
