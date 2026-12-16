@@ -44,6 +44,7 @@ window.FK = window.FK || {};
     var db = seed(); saveDB(db); return db;
   }
   function saveDB(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
+  function sortDaily(list) { return list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }); }
   function sortCheckins(list) { return list.sort(function (a, b) { return a.week_no - b.week_no; }); }
   // What the public "clients" section may show: no full name, no weights — only the change.
   function publicCard(c, checkins) {
@@ -74,6 +75,7 @@ window.FK = window.FK || {};
       var db = loadDB();
       db.clients = db.clients.filter(function (x) { return x.id !== id; });
       db.checkins = db.checkins.filter(function (x) { return x.client_id !== id; });
+      db.daily = (db.daily || []).filter(function (x) { return x.client_id !== id; });
       saveDB(db); return Promise.resolve();
     },
     listCheckins: function (clientId) {
@@ -107,6 +109,25 @@ window.FK = window.FK || {};
       if (ex) { var note = ex.coach_note; Object.assign(ex, ci); ex.coach_note = note; }
       else { ci.id = uid(); db.checkins.push(ci); }
       saveDB(db); return Promise.resolve();
+    },
+    portalDaily: function (code) {
+      var db = loadDB();
+      var c = db.clients.filter(function (x) { return x.code === String(code).toUpperCase(); })[0];
+      if (!c) return Promise.resolve([]);
+      return Promise.resolve(sortDaily((db.daily || []).filter(function (x) { return x.client_id === c.id; })).slice(0, 30));
+    },
+    portalDailySave: function (code, data) {
+      var db = loadDB(); db.daily = db.daily || [];
+      var c = db.clients.filter(function (x) { return x.code === String(code).toUpperCase(); })[0];
+      if (!c) return Promise.reject(new Error("كود غير صحيح"));
+      var row = Object.assign({}, data, { client_id: c.id, date: data.date || isoDate(new Date()), updated_at: new Date().toISOString() });
+      delete row.name;
+      var ex = db.daily.filter(function (x) { return x.client_id === c.id && x.date === row.date; })[0];
+      if (ex) Object.assign(ex, row); else { row.id = uid(); row.created_at = row.updated_at; db.daily.push(row); }
+      saveDB(db); return Promise.resolve();
+    },
+    listDaily: function (clientId) {
+      return Promise.resolve(sortDaily((loadDB().daily || []).filter(function (x) { return x.client_id === clientId; })));
     },
     publicClients: function () {
       var db = loadDB();
@@ -223,6 +244,35 @@ window.FK = window.FK || {};
         if (!r.ok) return r.json().then(function (j) { throw new Error(j.message || "تعذّر الإرسال"); });
       });
     }
+  };
+
+  /* ---------- daily follow-up ---------- */
+  function rpc(name, body) {
+    return fetch(SB + "/rest/v1/rpc/" + name, {
+      method: "POST", headers: { apikey: AKEY, Authorization: "Bearer " + AKEY, "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+        if (!r.ok) {
+          var e = new Error((j && j.message) || "تعذّر الاتصال");
+          e.missing = r.status === 404 || (j && j.code === "PGRST202");
+          throw e;
+        }
+        return j;
+      });
+    });
+  }
+  Cloud.portalDaily = function (code) {
+    return rpc("portal_daily_get", { p_code: String(code).toUpperCase() }).then(function (j) { return j || []; });
+  };
+  Cloud.portalDailySave = function (code, data) {
+    var d = Object.assign({}, data); delete d.name;
+    return rpc("portal_daily_save", { p_code: String(code).toUpperCase(), p_data: d });
+  };
+  Cloud.listDaily = function (clientId) {
+    return api("GET", "daily_logs?select=*&client_id=eq." + encodeURIComponent(clientId) + "&order=date.desc&limit=60")
+      .catch(function (e) { if (/daily_logs|does not exist|schema cache/i.test(e.message)) { e.missing = true; } throw e; });
   };
 
   /* site content (texts, prices, photo) edited from admin.html — anyone can read, only the coach can write */

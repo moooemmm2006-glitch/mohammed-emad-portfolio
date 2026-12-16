@@ -52,7 +52,8 @@
       if (!urlCode) history.replaceState(null, "", "client.html?code=" + encodeURIComponent(c));
       wantId = null;
       document.title = state.client.name + " | Coach Fathy Khaled";
-      render(); show("portal");
+      state.dailyDate = null;
+      return loadDaily().then(function () { render(); show("portal"); });
     }).catch(function (e) { show("code"); $("codeErr").textContent = e.message; });
   }
 
@@ -159,7 +160,7 @@
     });
   }
 
-  /* ---------------- daily follow-up → WhatsApp ---------------- */
+  /* ---------------- daily follow-up: saved for the coach + sent on WhatsApp ---------------- */
   var DAILY = [
     ["breakfast", "الفطار", "مثلًا: 50 جرام جبنة قريش + 2 بيضة مسلوقة + سلطة"],
     ["lunch", "الغدا", "مثلًا: 120 جرام سمك + 150 جرام رز"],
@@ -168,33 +169,76 @@
     ["workout", "التمرين (التمارين)", "مثلًا: صدر وتراي… أو راحة"],
     ["sets", "عدد السيتات والعدّات", "مثلًا: بنش 4×10، تفتيح 3×12"]
   ];
-  function dailyKey() { return "fk_daily_" + (state.client && state.client.id) + "_" + FK.util.isoDate(new Date()); }
-  function dailyBlock() {
-    var v = {}; try { v = JSON.parse(localStorage.getItem(dailyKey())) || {}; } catch (e) {}
-    var today = FK.util.isoDate(new Date());
+  var WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3s-.9.9-.9 2.2.9 2.5 1 2.7 1.8 2.8 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg>';
+  function today() { return FK.util.isoDate(new Date()); }
+  function draftKey(date) { return "fk_daily_" + (state.client && state.client.id) + "_" + date; }
+  function savedFor(date) { return (state.daily || []).filter(function (x) { return String(x.date).slice(0, 10) === date; })[0]; }
+  function dmy(iso) { var p = String(iso).slice(0, 10).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function dayName(iso) {
+    var d = FK.util.parseDate(iso); if (!d) return "";
+    var diff = Math.round((FK.util.parseDate(today()) - d) / 86400000);
+    if (diff === 0) return "النهارده"; if (diff === 1) return "امبارح";
+    return ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"][d.getDay()];
+  }
+  function loadDaily() {
+    return (store.portalDaily ? store.portalDaily(state.code) : Promise.resolve([]))
+      .then(function (list) { state.daily = list || []; state.dailyOk = true; })
+      .catch(function () { state.daily = []; state.dailyOk = false; });
+  }
+  function dailyValues(date) {
+    var draft = null; try { draft = JSON.parse(localStorage.getItem(draftKey(date))); } catch (e) {}
+    return draft || savedFor(date) || {};
+  }
+  function dailyBlock() { return '<div id="dailyWrap">' + dailyHTML(state.dailyDate || today()) + "</div>"; }
+  function dailyHTML(date) {
+    var v = dailyValues(date), sent = savedFor(date), max = today();
+    var min = FK.util.isoDate(new Date(Date.now() - 7 * 86400000));
     return '<form class="panel daily" id="dailyForm">' +
       '<div class="daily-h"><span class="daily-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 2v3M16 2v3M3.5 9h17M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m8.5 15 2.2 2.2 4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-      '<div><h3>المتابعة اليومية</h3><p>املاها آخر اليوم وابعتها للكوتش على واتساب في ضغطة.</p></div></div>' +
+      '<div style="flex:1"><h3>المتابعة اليومية</h3><p>كل يوم آخر اليوم: اكتب أكلت إيه، شربت كام ميه، واتمرنت إيه. بتتحفظ عند الكوتش وتتبعتله على واتساب.</p></div>' +
+      (sent ? '<span class="daily-sent">✓ اتبعتت ' + esc(dayName(date)) + "</span>" : "") + "</div>" +
       '<div class="fgrid">' +
-      '<label class="f">الاسم<input name="name" value="' + esc(v.name || state.client.name) + '" required></label>' +
-      '<label class="f">التاريخ<input name="date" type="date" value="' + esc(v.date || today) + '" required></label>' +
+      '<label class="f">الاسم<input name="name" value="' + esc(state.client.name) + '" readonly></label>' +
+      '<label class="f">التاريخ<input name="date" type="date" min="' + min + '" max="' + max + '" value="' + esc(date) + '" required></label>' +
       "</div>" +
-      '<div class="daily-grid">' + DAILY.map(function (d) {
-        return '<label class="f">' + d[1] + '<textarea name="' + d[0] + '" rows="2" placeholder="' + esc(d[2]) + '">' + esc(v[d[0]] || "") + "</textarea></label>";
-      }).join("") + "</div>" +
-      '<label class="f daily-water">المياه (لتر)<span class="water-row"><input name="water" type="number" min="0" max="10" step="0.5" value="' + esc(v.water == null ? "" : v.water) + '" placeholder="3"><span class="water-cups" id="waterCups"></span></span></label>' +
+      '<div class="daily-sec">الأكل</div>' +
+      '<div class="daily-grid">' + DAILY.slice(0, 4).map(field).join("") + "</div>" +
+      '<label class="f daily-water">المياه (لتر)<span class="water-row"><input name="water" type="number" inputmode="decimal" min="0" max="10" step="0.5" value="' + esc(v.water == null ? "" : v.water) + '" placeholder="3"><span class="water-cups" id="waterCups"></span></span></label>' +
+      '<div class="daily-sec">التمرين</div>' +
+      '<div class="daily-grid">' + DAILY.slice(4).map(field).join("") + "</div>" +
+      '<label class="f" style="margin-top:.9rem">ملاحظة للكوتش <small style="color:var(--muted);font-weight:600">(اختياري)</small><textarea name="note" rows="2" placeholder="جعان طول اليوم؟ تعبان؟ عزومة؟ اكتب أي حاجة">' + esc(v.note || "") + "</textarea></label>" +
       '<label class="adm-check daily-photos"><input type="checkbox" name="photos"' + (v.photos ? " checked" : "") + "> هبعت صور الأكل تحت في نفس الشات</label>" +
-      '<div class="modal-foot" style="margin-top:1rem"><button type="button" class="btn btn-ghost" id="dailyClear">مسح</button><button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3s-.9.9-.9 2.2.9 2.5 1 2.7 1.8 2.8 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg> ابعت على واتساب</button></div>' +
-      "</form>";
+      '<div class="modal-foot" style="margin-top:1rem"><button type="button" class="btn btn-ghost" id="dailyClear">مسح</button><button class="btn btn-wa" type="submit">' + WA_SVG + (sent ? " ابعت التعديل للكوتش" : " ابعت للكوتش") + "</button></div>" +
+      "</form>" + dailyHistory();
+    function field(d) {
+      return '<label class="f">' + d[1] + '<textarea name="' + d[0] + '" rows="2" placeholder="' + esc(d[2]) + '">' + esc(v[d[0]] || "") + "</textarea></label>";
+    }
+  }
+  function dailyHistory() {
+    var list = (state.daily || []).slice(0, 7);
+    if (!list.length) return "";
+    return '<div class="panel daily-hist"><h3>آخر أيامك <small style="color:var(--muted);font-weight:600">' + list.length + " " + (list.length > 2 ? "أيام" : "يوم") + "</small></h3>" +
+      '<div class="dl-list">' + list.map(dayCard).join("") + "</div></div>";
+  }
+  function dayCard(x) {
+    var meals = DAILY.slice(0, 4).filter(function (d) { return x[d[0]]; });
+    return '<details class="dl-item"><summary><span class="dl-date"><b>' + esc(dayName(x.date)) + "</b><small>" + dmy(x.date) + "</small></span>" +
+      '<span class="dl-tags"><span class="dl-tag water">' + (x.water != null && x.water !== "" ? esc(x.water) + " لتر ميه" : "ميه —") + "</span>" +
+      '<span class="dl-tag">' + (x.workout ? esc(String(x.workout).slice(0, 28)) : "تمرين —") + "</span></span></summary>" +
+      '<dl class="dl-body">' + meals.map(function (d) { return "<div><dt>" + d[1] + "</dt><dd>" + esc(x[d[0]]) + "</dd></div>"; }).join("") +
+      (x.sets ? "<div><dt>السيتات والعدّات</dt><dd>" + esc(x.sets) + "</dd></div>" : "") +
+      (x.note ? "<div><dt>ملاحظة</dt><dd>" + esc(x.note) + "</dd></div>" : "") + "</dl></details>";
   }
   function dailyText(d) {
-    var p = d.date.split("-");
-    var lines = ["الاسم: " + d.name, "التاريخ: " + p[2] + "/" + p[1] + "/" + p[0]];
-    DAILY.forEach(function (x) { lines.push(x[1] + ": " + (d[x[0]] || "-")); });
-    lines.splice(6, 0, "المياه: " + (d.water ? d.water + " لتر" : "-"));
+    var lines = ["متابعة اليوم", "الاسم: " + d.name, "التاريخ: " + dmy(d.date)];
+    DAILY.slice(0, 4).forEach(function (x) { lines.push(x[1] + ": " + (d[x[0]] || "-")); });
+    lines.push("المياه: " + (d.water ? d.water + " لتر" : "-"));
+    DAILY.slice(4).forEach(function (x) { lines.push(x[1] + ": " + (d[x[0]] || "-")); });
+    if (d.note) lines.push("ملاحظة: " + d.note);
     if (d.photos) lines.push("", "الصور هبعتها تحت في نفس الشات.");
     return lines.join("\n");
   }
+  function renderDaily() { var w = $("dailyWrap"); if (!w) return; w.innerHTML = dailyHTML(state.dailyDate || today()); bindDaily(); }
   function bindDaily() {
     var f = $("dailyForm"); if (!f) return;
     function read() {
@@ -211,18 +255,35 @@
       for (var i = 0; i < 10; i++) h += '<i class="' + (i < full ? "on" : i === full && half ? "half" : "") + '"></i>';
       $("waterCups").innerHTML = h;
     }
+    function keep() { var d = read(); localStorage.setItem(draftKey(d.date), JSON.stringify(d)); }
     cups();
-    f.addEventListener("input", function () { localStorage.setItem(dailyKey(), JSON.stringify(read())); cups(); });
-    f.addEventListener("change", function () { localStorage.setItem(dailyKey(), JSON.stringify(read())); });
+    f.addEventListener("input", function (e) { if (e.target.name === "date") return; keep(); cups(); });
+    f.date.addEventListener("change", function () { if (this.value) { state.dailyDate = this.value; renderDaily(); } });
     $("dailyClear").onclick = function () {
-      if (!confirm("تمسح اللي كتبته النهارده؟")) return;
-      localStorage.removeItem(dailyKey()); render();
+      if (!confirm("تمسح اللي كتبته؟")) return;
+      localStorage.removeItem(draftKey(f.date.value));
+      Array.prototype.forEach.call(f.elements, function (el) {
+        if (el.tagName === "TEXTAREA" || el.name === "water") el.value = ""; else if (el.type === "checkbox") el.checked = false;
+      });
+      cups();
     };
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var d = read();
       if (!DAILY.some(function (x) { return d[x[0]]; }) && !d.water) { ui.toast("اكتب أكلك أو تمرينك الأول.", true); return; }
+      // open WhatsApp right away (inside the click) so the browser doesn't block it
       window.open(ui.wa(dailyText(d)), "_blank", "noopener");
+      var btn = f.querySelector("[type=submit]"); btn.disabled = true;
+      store.portalDailySave(state.code, {
+        date: d.date, breakfast: d.breakfast, lunch: d.lunch, dinner: d.dinner, snacks: d.snacks,
+        water: d.water, workout: d.workout, sets: d.sets, note: d.note, photos: d.photos
+      }).then(function () {
+        localStorage.removeItem(draftKey(d.date));
+        return loadDaily().then(function () { ui.toast("متابعة " + dayName(d.date) + " اتحفظت عند الكوتش ✓"); renderDaily(); });
+      }).catch(function (err) {
+        btn.disabled = false;
+        if (!err.missing) ui.toast(err.message, true);
+      });
     });
   }
 
