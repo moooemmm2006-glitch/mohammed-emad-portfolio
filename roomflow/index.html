@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة عمليات الفندق</title>
-<meta name="description" content="لوحة متابعة يومية لفندق في شاشة واحدة بين الريسبشن والهاوس كيبنج: أعمدة للمغادرة والمقيمين والوصول، وملخص كبير لكل الغرف (ساكنة، وصول، فاضية جاهزة، فاضية مش جاهزة). تسجّل تشيك إن برقم التليفون والباسبور، وتحدد طلبات التنضيف وميعاده، وتفتح بلاغات صيانة لكل غرفة، والتحديثات بتظهر لحظيًا. شبه لوحة كانبان للفرونت ديسك والهاوس كيبنج.">
+<meta name="description" content="لوحة متابعة يومية لفندق في شاشة واحدة. كل يوم الصبح الريسبشن بيدخّل التشيك أوت والإن هاوس والتشيك إن على خطوات، والسيستم بيحسب حالة كل الغرف لوحده.  بين الريسبشن والهاوس كيبنج: أعمدة للمغادرة والمقيمين والوصول، وملخص كبير لكل الغرف (ساكنة، وصول، فاضية جاهزة، فاضية مش جاهزة). تسجّل تشيك إن برقم التليفون والباسبور، وتحدد طلبات التنضيف وميعاده، وتفتح بلاغات صيانة لكل غرفة، والتحديثات بتظهر لحظيًا. شبه لوحة كانبان للفرونت ديسك والهاوس كيبنج.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230a2540%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2218%22 font-family=%22sans-serif%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%238fd3ff%22%3ER%3C/text%3E%3C/svg%3E">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b1220);--panel:light-dark(#f3f4f8,#111a2c);--card:light-dark(#ffffff,#16213a);
@@ -24,7 +24,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Readex Pro',system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Cairo',system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
@@ -81,11 +81,11 @@ button.chip{min-height:30px}
 .b.off{background:var(--iB);color:var(--iF);border-color:transparent}
 .sub{font-size:13px;color:var(--mute);padding:4px 4px 0}
 .gone{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:6px 10px;background:var(--card);border-radius:10px}
-.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
 .sum button{min-height:76px;border-radius:14px;border:0;text-align:start;padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
 .sum b{font-size:28px;line-height:1.1}
 .sum span{font-size:13px;font-weight:600}
-.k-occ{background:var(--ink);color:var(--bg)}.k-arr{background:var(--gB);color:var(--gF)}
+.k-occ{background:var(--ink);color:var(--bg)}.k-dep{background:var(--iB);color:var(--iF)}.k-arr{background:var(--gB);color:var(--gF)}
 .grp h3{margin:6px 2px 8px;font-size:15px;display:flex;justify-content:space-between}
 .grp h3 span{color:var(--mute);font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
@@ -125,12 +125,41 @@ dialog label.ck input{min-height:auto;width:20px;height:20px}
 claude-people:not(:defined),claude-share:not(:defined){display:none}
 claude-people,claude-share{--claude-color:#fff;--claude-background:#ffffff14}
 body.hk .fd{display:none}
+body.wizon main,body.wizon .kpis,body.wizon .tabs,body.wizon .note{display:none}
+.wiz{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:18px max(2vw,16px) 0;display:flex;flex-direction:column;gap:14px}
+.wz-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+.wz-top h2{margin:0;font-size:26px;font-weight:800}
+.wz-top p{margin:2px 0 0;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.steps button{width:100%;min-height:60px;border-radius:18px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:10px;padding:8px 12px;text-align:start;transition:background .25s,color .25s}
+.steps i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:700}
+.steps b{display:block;font-weight:700}
+.steps small{display:block;font-size:12px;opacity:.75}
+.steps .ok i{background:var(--cB);color:var(--cF)}
+.steps .on{background:var(--sea);color:#fff;border-color:var(--sea);box-shadow:0 8px 24px #0a254033}
+.steps .on i{background:linear-gradient(135deg,#d6f0ff,#8fd3ff);color:var(--sea)}
+.wz-card{background:var(--panel);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.wz-card h3{margin:0;font-size:20px;font-weight:700}
+.help{margin:0;color:var(--mute);font-size:14px}
+.wrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.wrow .info{flex:1}
+.ib{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:600}
+.ib.x{color:var(--pinkd)}
+.add{min-height:54px;border-radius:16px;border:2px dashed color-mix(in srgb,var(--gF) 45%,transparent);background:color-mix(in srgb,var(--gB) 50%,transparent);color:var(--gF);font-weight:700;font-size:15px}
+.wz-foot{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;padding:14px 0 18px;background:linear-gradient(transparent,var(--bg) 35%)}
+.wz-foot .b{flex:none;min-width:130px;border-radius:999px;min-height:48px}
+.wz-foot .b.go{background:linear-gradient(135deg,#0a2540,#16416b);border:0;box-shadow:0 8px 24px #0a254040}
+.wz-foot .skip{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px}
+.hint{display:flex;gap:8px;align-items:center;background:var(--gB);color:var(--gF);border-radius:12px;padding:8px 12px;font-size:14px}
+.kpi.shift{background:var(--iB);color:var(--iF)}.kpi.shift span{color:inherit;font-weight:600}
+.over .b{border-radius:999px;min-height:50px;padding:0 22px}
+.over .btns{justify-content:center}
 @media(max-width:1099px){
 .tabs{display:flex}
 main{grid-template-columns:minmax(0,1fr)}
 .col{display:none}.col.on{display:flex}
 }
-@media(max-width:600px){.kpis{flex-wrap:nowrap;overflow-x:auto}.kpi{flex:none}.kpi b{font-size:18px}.when{display:none}}
+@media(max-width:600px){.steps button{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:6px 4px;min-height:70px;font-size:12px}.steps small{display:none}.wz-top h2{font-size:21px}.wrow{flex-wrap:wrap}.wrow .info{flex-basis:60%}.kpis{flex-wrap:nowrap;overflow-x:auto}.kpi{flex:none}.kpi b{font-size:18px}.when{display:none}}
 </style>
 </head>
 <body>
@@ -141,6 +170,7 @@ main{grid-template-columns:minmax(0,1fr)}
 <div class="grow"></div>
 <div class="seg" id="role" role="radiogroup" aria-label="الوضع"><span class="seg-ind" aria-hidden="true"></span><button type="button" role="radio" data-r="rec">ريسبشن</button><button type="button" role="radio" data-r="hk">هاوس كيبنج</button></div>
 <button class="tb" id="logBtn" type="button">النشاط<span class="badge" id="unseen" hidden></span></button>
+<button class="tb fd" id="shiftBtn" type="button">بداية الشيفت</button>
 <button class="tb pri fd" id="newBtn" type="button">+ إضافة وصول</button>
 <claude-people></claude-people><claude-share></claude-share>
 </header>
@@ -151,9 +181,10 @@ main{grid-template-columns:minmax(0,1fr)}
 <section class="col" data-c="inh"><div class="ch2"><h2>إن هاوس</h2><span class="n" id="n-inh"></span></div><div class="list" id="l-inh"></div></section>
 <section class="col" data-c="arr"><div class="ch2"><h2>تشيك إن النهارده</h2><span class="n" id="n-arr"></span></div><div class="list" id="l-arr"></div></section>
 <section class="col" data-c="rooms"><div class="ch2"><h2>الغرف</h2><span class="n" id="n-rooms"></span></div><div class="list" id="l-rooms"></div></section>
-<div class="over" id="over" hidden><div><h2>الفندق لسه فاضي</h2><p>ابدأ ببيانات فندق تجريبي علشان تجرّب السيستم.</p><button class="b go" type="button" data-a="seed">حمّل فندق تجريبي</button></div></div>
+<div class="over" id="over" hidden><div><h2>أهلًا بيك في RoomFlow</h2><p>أول مرة؟ دخّل أرقام غرف الفندق. وبعدها كل يوم الصبح هتدخّل التشيك أوت والإن هاوس والتشيك إن، والسيستم يرتّب الباقي.</p><div class="btns"><button class="b go" type="button" data-a="setup">ابدأ: دخّل غرف الفندق</button><button class="b" type="button" data-a="seed">جرّب ببيانات تجريبية</button></div></div></div>
 </main>
-<p class="note">البيانات المعروضة تجريبية (أسامي وحجوزات وأرقام وهمية).</p>
+<section class="wiz" id="wiz" hidden aria-label="بداية الشيفت"></section>
+<p class="note" id="note" hidden>البيانات المعروضة تجريبية (أسامي وحجوزات وأرقام وهمية).</p>
 <dialog id="dlg"><form id="dlgf" method="dialog"></form></dialog>
 <div class="toast" id="toast" hidden></div>
 <script>
@@ -174,8 +205,10 @@ const STAFF=['منى','سعاد','هبة'];
 const SRC=['Booking','Airbnb','Expedia','Agoda','Direct'];
 const TABS=[['dep','تشيك أوت'],['inh','إن هاوس'],['arr','تشيك إن'],['rooms','الغرف']];
 
-let rooms={},stays={},mode='local',remote=null,first=true,liveConfirmed=false;
-const ui={tab:'dep',role:'rec',log:[],unseen:0};
+let rooms={},stays={},meta={},mode='local',remote=null,first=true,liveConfirmed=false,settled=false,rolledDay='';
+const ui={tab:'dep',role:'rec',log:[],unseen:0,wiz:null,wizSkip:false};
+const gn=s=>s?(s.name||(s.code?'حجز '+s.code:'بدون اسم')):'';
+const shiftDone=()=>{const x=meta.shift;return!!(x&&x.day===today()&&x.done)};
 try{const p=JSON.parse(localStorage.getItem('rf-prefs-2')||'{}');if(p.role)ui.role=p.role;if(p.tab)ui.tab=p.tab}catch(e){}
 const savePrefs=()=>{try{localStorage.setItem('rf-prefs-2',JSON.stringify({role:ui.role,tab:ui.tab}))}catch(e){}};
 const normR=(v,id)=>Object.assign({type:'',floor:0,hk:'dirty',by:'',note:''},v,{id,maint:Array.isArray(v.maint)?v.maint:(v.issue?[{t:String(v.issue),at:'',done:false}]:[])});
@@ -212,10 +245,11 @@ return {R,S};
 }
 
 /* ---------- state + activity ---------- */
-function setState(nr,ns){if(!first)diff(rooms,stays,nr,ns);first=false;rooms=nr;stays=ns;render()}
-function diff(pr,ps,nr,ns){
+function setState(nr,ns,nm){nm=nm||meta;if(!first)diff(rooms,stays,nr,ns,nm);first=false;rooms=nr;stays=ns;meta=nm;render()}
+function diff(pr,ps,nr,ns,nm){
 const out=[];
-for(const id in ns){const a=ps[id],b=ns[id];if(!b)continue;const nm=b.name,rm=b.room||'—';
+const a0=meta.shift||{},b0=nm.shift||{};if(b0.done&&!(a0.done&&a0.day===b0.day))out.push('الريسبشن خلّص بيانات بداية الشيفت');
+for(const id in ns){const a=ps[id],b=ns[id];if(!b)continue;const nm=gn(b),rm=b.room||'—';
 if(!a){out.push('وصول جديد اتضاف: '+nm);continue}
 if(a.stage!==b.stage){
 if(b.stage==='inhouse')out.push('تشيك إن: '+nm+' – غرفة '+rm);
@@ -228,7 +262,7 @@ if(b.reqs.length>a.reqs.length)out.push('طلب من غرفة '+rm+': '+b.reqs[b
 if(a.clean!==b.clean&&b.clean)out.push('غرفة '+rm+(b.clean==='no'?': مش عايز تنضيف النهارده':': عايز تنضيف النهارده'));
 if(a.cleanAt!==b.cleanAt&&b.cleanAt)out.push('غرفة '+rm+': ميعاد التنضيف '+b.cleanAt);
 if(a.cleanNote!==b.cleanNote&&b.cleanNote)out.push('غرفة '+rm+': ملاحظة تنضيف – '+b.cleanNote);}
-for(const id in ps)if(!ns[id])out.push('اتشال حجز '+ps[id].name);
+for(const id in ps)if(!ns[id])out.push('اتشال حجز '+gn(ps[id]));
 for(const id in nr){const a=pr[id],b=nr[id];if(!a||!b)continue;
 if(a.hk!==b.hk)out.push('غرفة '+id+': '+(HK[b.hk]||b.hk)+(b.by?' ('+b.by+')':''));
 const ao=openM(a).length,bo=openM(b).length;
@@ -238,22 +272,22 @@ if(out.length){const t=nowHM();out.forEach(m=>ui.log.unshift({t,m}));ui.log=ui.l
 }
 
 /* ---------- storage ---------- */
-let bc=null;try{bc=new BroadcastChannel('rf-ops-2')}catch(e){}
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem('rf-data-v2')||'null');if(d&&d.R&&d.S)return d}catch(e){}return null}
-function saveLocal(){try{localStorage.setItem('rf-data-v2',JSON.stringify({R:rooms,S:stays}))}catch(e){}}
-if(bc)bc.onmessage=()=>{if(mode!=='local')return;const d=loadLocal();if(d)setState(d.R,d.S)};
+let bc=null;try{bc=new BroadcastChannel('rf-ops-3')}catch(e){}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem('rf-data-v3')||'null');if(d&&d.R&&d.S){d.M=d.M||{};return d}}catch(e){}return null}
+function saveLocal(){try{localStorage.setItem('rf-data-v3',JSON.stringify({R:rooms,S:stays,M:meta}))}catch(e){}}
+if(bc)bc.onmessage=()=>{if(mode!=='local')return;const d=loadLocal();if(d)setState(d.R,d.S,d.M)};
 async function apply(list){
 if(mode==='live'){
 for(const c of list){
 try{if(c.data==null)await remote.del(c.col,c.id);else await remote.put(c.col,c.id,c.data)}
 catch(e){toast(e&&e.code==='invalid_argument'?'مش مسموحلك تعدّل – صلاحيتك مشاهدة بس':'التعديل ماتحفظش، جرّب تاني');return false}}
 return true}
-const nr=clone(rooms),ns=clone(stays);
-for(const c of list){const m=c.col==='rooms'?nr:ns;if(c.data==null)delete m[c.id];else m[c.id]=clone(c.data)}
-setState(nr,ns);saveLocal();try{bc&&bc.postMessage(1)}catch(e){}
+const nr=clone(rooms),ns=clone(stays),nm=clone(meta);
+for(const c of list){const m=c.col==='rooms'?nr:c.col==='meta'?nm:ns;if(c.data==null)delete m[c.id];else m[c.id]=clone(c.data)}
+setState(nr,ns,nm);saveLocal();try{bc&&bc.postMessage(1)}catch(e){}
 return true}
 async function commit(ch,msg){
-const before=ch.map(c=>({col:c.col,id:c.id,data:clone((c.col==='rooms'?rooms:stays)[c.id])}));
+const before=ch.map(c=>({col:c.col,id:c.id,data:clone((c.col==='rooms'?rooms:c.col==='meta'?meta:stays)[c.id])}));
 const ok=await apply(ch);
 if(ok&&msg)toast(msg,()=>apply(before));
 return ok}
@@ -267,9 +301,9 @@ return{dep:all.filter(s=>s.stage==='inhouse'&&s.depart<=t).sort((a,b)=>(a.late||
 inh:all.filter(s=>s.stage==='inhouse'&&s.depart>t).sort(byRoom),
 arr:all.filter(s=>s.stage==='arriving'&&s.arrive<=t).sort((a,b)=>(a.eta||'99').localeCompare(b.eta||'99')),
 gone:all.filter(s=>s.stage==='out'&&s.outDay===t)}}
-function groups(){const occ=occMap(),arr=arrMap(),G={occ:[],arr:[],ready:[],dirty:[],ooo:[]};
-for(const r of Object.values(rooms).sort((a,b)=>a.id.localeCompare(b.id))){
-if(occ[r.id])G.occ.push(r);else if(arr[r.id])G.arr.push(r);else if(r.hk==='ooo')G.ooo.push(r);else if(r.hk==='clean')G.ready.push(r);else G.dirty.push(r)}
+function groups(){const occ=occMap(),arr=arrMap(),t=today(),G={dep:[],occ:[],arr:[],ready:[],dirty:[],ooo:[]};
+for(const r of Object.values(rooms).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}))){
+if(occ[r.id])(occ[r.id].depart<=t?G.dep:G.occ).push(r);else if(arr[r.id])G.arr.push(r);else if(r.hk==='ooo')G.ooo.push(r);else if(r.hk==='clean')G.ready.push(r);else G.dirty.push(r)}
 return G}
 
 /* ---------- render ---------- */
@@ -277,7 +311,7 @@ const hkChip=r=>r?`<span class="chip s-${esc(r.hk)}">${esc(HK[r.hk]||r.hk)}</spa
 const reqChips=s=>s.reqs.map((r,i)=>`<button type="button" class="chip${r.done?' done':''}" data-a="req" data-id="${esc(s.id)}" data-v="${i}" aria-label="${r.done?'اتنفذ':'علّم إنه اتنفذ'}: ${esc(r.t)}">${esc(r.t)}</button>`).join('');
 const maintChip=r=>{const o=openM(r);return o.length?`<button type="button" class="chip s-dirty" data-a="room" data-id="${esc(r.id)}">صيانة: ${esc(o[0].t)}${o.length>1?' +'+(o.length-1):''}</button>`:''};
 const cleanChips=s=>(s.clean==='no'?'<span class="chip s-inspect">مش عايز تنضيف النهارده</span>':s.clean==='yes'?'<span class="chip s-cleaning">عايز تنضيف النهارده</span>':'')+(s.cleanAt?`<span class="chip s-cleaning">ميعاد التنضيف ${esc(s.cleanAt)}</span>`:'')+(s.cleanNote?`<span class="chip">ملاحظة: ${esc(s.cleanNote)}</span>`:'');
-function head(s,extra){return`<div class="row"><div class="rn${s.room?'':' none'}">${s.room?esc(s.room):'بدون'}</div><div><div class="nm">${esc(s.name)}</div><div class="mt">كود الحجز ${esc(s.code)} · ${esc(s.src)}${extra||''}</div></div></div>
+function head(s,extra){return`<div class="row"><div class="rn${s.room?'':' none'}">${s.room?esc(s.room):'بدون'}</div><div><div class="nm">${esc(gn(s))}</div><div class="mt">${[s.code?'كود الحجز '+esc(s.code):'',esc(s.src)].filter(Boolean).join(' · ')}${extra||''}</div></div></div>
 <div class="dates"><span>دخول <b>${esc(fmtDay(s.arrive))}</b></span><span>خروج <b>${esc(fmtDay(s.depart))}</b></span><span>${nights(s.arrive,s.depart)} ليالي · ${esc(s.pax)} أفراد</span></div>`}
 function depCard(s){const r=rooms[s.room];
 return`<article class="card">${head(s)}
@@ -291,33 +325,70 @@ function arrCard(s){const r=rooms[s.room],busy=s.room&&occMap()[s.room],ready=r&
 return`<article class="card${ready?'':' hot'}">${head(s,' · وصول '+esc(s.eta||'—'))}
 <div class="chips">${!s.room?'<span class="chip s-dirty">محتاج غرفة</span>':busy?'<span class="chip s-dirty">الغرفة لسه فيها نزيل</span>':ready?'<span class="chip s-clean">الغرفة جاهزة</span>':hkChip(r)+'<span class="chip s-dirty">أولوية للهاوس كيبنج</span>'}${r?maintChip(r):''}</div>
 <div class="btns fd"><button class="b go" type="button" data-a="checkin" data-id="${esc(s.id)}">تشيك إن</button><button class="b" type="button" data-a="move" data-id="${esc(s.id)}">${s.room?'تغيير الغرفة':'اختار غرفة'}</button><button class="b" type="button" data-a="noshow" data-id="${esc(s.id)}">لم يحضر</button></div></article>`}
-function tile(r,occ,arr){const s=occ[r.id],a=arr[r.id],t=today(),f=[];
+function tile(r,occ,arr,act0){const s=occ[r.id],a=arr[r.id],t=today(),f=[];
 if(s&&s.depart<=t)f.push(s.late?'خروج '+s.late:'خروج النهارده');if(a)f.push('وصول '+(a.eta||''));
 if(s&&s.clean==='no')f.push('مش عايز تنضيف');if(s&&s.cleanAt)f.push('تنضيف '+s.cleanAt);
 if(openM(r).length)f.push('صيانة '+openM(r).length);if(r.by&&r.hk==='cleaning')f.push(r.by);
-const who=s?s.name:a?a.name:r.type;
-return`<button type="button" class="rm s-${esc(r.hk)}${a&&(r.hk!=='clean'||s)?' pri':''}" data-a="room" data-id="${esc(r.id)}" aria-label="غرفة ${esc(r.id)}، ${esc(HK[r.hk])}"><b>${esc(r.id)}</b><span class="l">${esc(HK[r.hk]||r.hk)}</span><span class="g">${esc(who)}</span><span class="f">${f.map(x=>`<i>${esc(x)}</i>`).join('')}</span></button>`}
+const who=s?gn(s):a?gn(a):(r.type||'فاضية');
+return`<button type="button" class="rm s-${esc(r.hk)}${a&&(r.hk!=='clean'||s)?' pri':''}" data-a="${act0||'room'}" data-id="${esc(r.id)}" aria-label="غرفة ${esc(r.id)}، ${esc(HK[r.hk])}${act0?'، دوس تغيّر الحالة':''}"><b>${esc(r.id)}</b><span class="l">${esc(HK[r.hk]||r.hk)}</span><span class="g">${esc(who)}</span><span class="f">${f.map(x=>`<i>${esc(x)}</i>`).join('')}</span></button>`}
 
 function render(){
 document.body.classList.toggle('hk',ui.role==='hk');
 const L=lists(),occ=occMap(),arr=arrMap(),G=groups(),R=Object.values(rooms);
-$('#l-dep').innerHTML=(L.dep.map(depCard).join('')||'<div class="empty">مفيش تشيك أوت متبقي النهارده</div>')+(L.gone.length?`<div class="sub">خرجوا النهارده (${L.gone.length})</div>`+L.gone.map(s=>`<div class="gone"><span>${esc(s.name)} · غرفة ${esc(s.room)}</span><span>${esc(s.outAt||'')}</span></div>`).join(''):'');
+$('#l-dep').innerHTML=(L.dep.map(depCard).join('')||'<div class="empty">مفيش تشيك أوت متبقي النهارده</div>')+(L.gone.length?`<div class="sub">خرجوا النهارده (${L.gone.length})</div>`+L.gone.map(s=>`<div class="gone"><span>${esc(gn(s))} · غرفة ${esc(s.room)}</span><span>${esc(s.outAt||'')}</span></div>`).join(''):'');
 $('#l-inh').innerHTML=L.inh.map(inhCard).join('')||'<div class="empty">مفيش نزلاء مقيمين</div>';
 $('#l-arr').innerHTML=L.arr.map(arrCard).join('')||'<div class="empty">كل الوصول اتعمله تشيك إن</div>';
 $('#n-dep').textContent=L.dep.length;$('#n-inh').textContent=L.inh.length;$('#n-arr').textContent=L.arr.length;$('#n-rooms').textContent=R.length;
-const GR=[['occ','ساكنة','k-occ'],['arr','وصول النهارده','k-arr'],['ready','فاضية جاهزة','s-clean'],['dirty','فاضية مش جاهزة','s-dirty']];
+const GR=[['occ','ساكنة','k-occ'],['dep','تشيك أوت النهارده','k-dep'],['arr','وصول النهارده','k-arr'],['ready','فاضية جاهزة','s-clean'],['dirty','فاضية مش جاهزة','s-dirty']];
 $('#l-rooms').innerHTML=`<div class="sum">${GR.map(([k,l,c])=>`<button type="button" class="${c}" data-a="jump" data-id="g-${k}"><b>${G[k].length}</b><span>${l}</span></button>`).join('')}</div>`+
 [...GR,['ooo','مقفولة للصيانة','']].filter(([k])=>G[k].length).map(([k,l])=>`<section class="grp" id="g-${k}"><h3>${l}<span>${G[k].length}</span></h3><div class="grid">${G[k].map(r=>tile(r,occ,arr)).join('')}</div></section>`).join('');
 const sellable=R.filter(r=>r.hk!=='ooo').length,occN=Object.keys(occ).length;
 const notReady=L.arr.filter(s=>!(rooms[s.room]&&rooms[s.room].hk==='clean'&&!occ[s.room])).length,mN=R.reduce((n,r)=>n+openM(r).length,0);
-const K=[[L.dep.length,'تشيك أوت'],[occN,'إن هاوس'],[L.arr.length,'تشيك إن'],[sellable?Math.round(occN/sellable*100)+'%':'—','الإشغال'],[G.ready.length,'فاضية جاهزة'],[G.dirty.length,'فاضية مش جاهزة'],[notReady,'وصول غرفته مش جاهزة',notReady>0],[mN,'بلاغات صيانة مفتوحة',mN>0]];
-$('#kpis').innerHTML=K.map(([v,l,a])=>`<div class="kpi${a?' alert':''}"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+const K=[[L.dep.length,'تشيك أوت'],[L.inh.length,'إن هاوس'],[L.arr.length,'تشيك إن'],[sellable?Math.round(occN/sellable*100)+'%':'—','الإشغال'],[G.ready.length,'فاضية جاهزة'],[G.dirty.length,'فاضية مش جاهزة'],[notReady,'وصول غرفته مش جاهزة',notReady>0],[mN,'بلاغات صيانة مفتوحة',mN>0]];
+$('#kpis').innerHTML=(R.length&&!shiftDone()?'<div class="kpi shift"><span>'+(ui.role==='hk'?'الريسبشن لسه مخلّصش بيانات بداية الشيفت':'بيانات بداية الشيفت لسه مخلصتش')+'</span></div>':'')+K.map(([v,l,a])=>`<div class="kpi${a?' alert':''}"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
 const cnt={dep:L.dep.length,inh:L.inh.length,arr:L.arr.length,rooms:R.length};
 $('#tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" class="${ui.tab===k?'on':''}" data-a="tab" data-id="${k}">${l} ${cnt[k]}</button>`).join('');
 document.querySelectorAll('.col').forEach(c=>c.classList.toggle('on',c.dataset.c===ui.tab));
 const u=$('#unseen');u.hidden=!ui.unseen;u.textContent=ui.unseen;
-$('#over').hidden=!(mode==='live'&&liveConfirmed&&!R.length&&!Object.keys(stays).length);
+$('#over').hidden=!(settled&&!R.length);
+$('#note').hidden=!(meta.hotel&&meta.hotel.demo);
+const t=today();
+if(settled&&R.length&&!(meta.shift&&meta.shift.day===t)&&rolledDay!==t){rolledDay=t;setTimeout(rollover,0)}
+if(settled&&R.length&&ui.role==='rec'&&!shiftDone()&&ui.wiz==null&&!ui.wizSkip)ui.wiz=0;
+if(!R.length||ui.role!=='rec')ui.wiz=null;
+document.body.classList.toggle('wizon',ui.wiz!=null);
+$('#wiz').hidden=ui.wiz==null;
+if(ui.wiz!=null)renderWiz(L,G);
 }
+
+/* ---------- start of shift (morning data entry) ---------- */
+function rollover(){const t=today(),ch=[];
+for(const s of Object.values(stays)){
+if(s.stage==='arriving'&&s.arrive<t)ch.push({col:'stays',id:s.id,data:Object.assign(clone(s),{stage:'noshow'})});
+else if((s.stage==='out'&&(s.outDay||'')<t)||(s.stage==='noshow'&&s.arrive<t))ch.push({col:'stays',id:s.id,data:null});}
+ch.push({col:'meta',id:'shift',data:{day:t,done:false}});apply(ch)}
+const WS=[['تشيك أوت النهارده','مين خارج'],['إن هاوس','مين ساكن'],['تشيك إن النهارده','مين جاي'],['حالة الغرف','الملخص']];
+function wrow(s,x){return`<div class="wrow"><div class="rn${s.room?'':' none'}">${s.room?esc(s.room):'بدون'}</div><div class="info"><div class="nm">${esc(gn(s))}</div><div class="mt">${[s.code&&s.name?'كود '+esc(s.code):'',x,esc(s.pax)+' أفراد'].filter(Boolean).join(' · ')}</div></div><button class="ib" type="button" data-a="sedit" data-id="${esc(s.id)}">تعديل</button><button class="ib x" type="button" data-a="del" data-id="${esc(s.id)}">مسح</button></div>`}
+function renderWiz(L,G){const st=ui.wiz,occ=occMap(),arr=arrMap(),cnt=[L.dep.length,L.inh.length,L.arr.length,Object.keys(rooms).length];
+let body='';
+if(st===0)body=`<h3>مين خارج النهارده؟</h3><p class="help">دخّل كل غرفة عليها تشيك أوت النهارده من السيستم بتاع الفندق. ولو النزيل واخد إذن خروج متأخر، اختار الساعة.</p>
+${L.dep.map(s=>wrow(s,'دخل '+esc(fmtDay(s.arrive)),s.late)).map((x,i)=>L.dep[i].late?x.replace('</div></div><button','<span class="chip s-inspect">خروج متأخر '+esc(L.dep[i].late)+'</span></div></div><button'):x).join('')}
+<button class="add" type="button" data-a="sform" data-id="dep">+ أضف تشيك أوت</button>`;
+else if(st===1)body=`<h3>مين ساكن ومكمّل بعد النهارده؟</h3><p class="help">دخّل كل الغرف اللي فيها نزلاء (إن هاوس) بتاريخ الدخول وتاريخ الخروج.</p>
+${L.inh.map(s=>wrow(s,esc(fmtDay(s.arrive))+' ← '+esc(fmtDay(s.depart)))).join('')}
+<button class="add" type="button" data-a="sform" data-id="inh">+ أضف غرفة إن هاوس</button>`;
+else if(st===2)body=`<h3>مين جاي النهارده؟</h3><p class="help">دخّل كل التشيك إن بتاع النهارده. ينفع تدّي الوصول غرفة عليها تشيك أوت النهارده، والسيستم هيبلّغ الهاوس كيبنج إنها أولوية بعد ما تفضى.</p>
+${L.arr.map(s=>{const o=s.room&&occ[s.room];return wrow(s,'وصول '+esc(s.eta||'—')+' · لحد '+esc(fmtDay(s.depart))+(o?' · <b>على غرفة تشيك أوت</b>':''))}).join('')}
+<button class="add" type="button" data-a="sform" data-id="arr">+ أضف تشيك إن</button>`;
+else{const GR=[['dep','تشيك أوت النهارده','k-dep'],['occ','ساكنة','k-occ'],['arr','وصول النهارده','k-arr'],['ready','فاضية جاهزة','s-clean'],['dirty','فاضية مش جاهزة','s-dirty'],['ooo','مقفولة صيانة','s-ooo']];
+body=`<h3>ملخص الغرف</h3><p class="help">ده اتحسب لوحده من البيانات اللي دخّلتها. فاضل بس تقول الغرف الفاضية حالتها إيه: <b>دوس على أي غرفة فاضية</b> علشان تبدّل بين جاهزة ومش جاهزة وصيانة.</p>
+<div class="sum">${GR.slice(0,5).map(([k,l,c])=>`<div class="${c}" style="border-radius:14px;padding:10px 12px"><b style="font-size:28px;display:block;line-height:1.1">${G[k].length}</b><span style="font-size:13px;font-weight:600">${l}</span></div>`).join('')}</div>
+${GR.filter(([k])=>G[k].length).map(([k,l])=>`<section class="grp"><h3>${l}<span>${G[k].length}</span></h3><div class="grid">${G[k].map(r=>tile(r,occ,arr,occ[r.id]?'room':'cyc')).join('')}</div></section>`).join('')}
+<button class="ib" type="button" data-a="setup" style="align-self:flex-start">تعديل أرقام غرف الفندق</button>`}
+$('#wiz').innerHTML=`<div class="wz-top"><div><h2>بداية الشيفت</h2><p>${esc(new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'}))} · دخّل بيانات النهارده، والسيستم يرتّب الباقي.</p></div></div>
+<ol class="steps">${WS.map(([l,s2],i)=>`<li><button type="button" class="${i===st?'on':i<st?'ok':''}" data-a="wstep" data-id="${i}" ${i===st?'aria-current="step"':''}><i>${i<st?'✓':i+1}</i><span><b>${l}</b><small>${s2} · ${cnt[i]}</small></span></button></li>`).join('')}</ol>
+<div class="wz-card">${body}</div>
+<div class="wz-foot">${st>0?`<button class="b" type="button" data-a="wstep" data-id="${st-1}">السابق</button>`:''}<button class="b go" type="button" data-a="${st<3?'wstep':'wfinish'}" data-id="${st+1}">${st<3?'التالي':'ابدأ الشيفت ✓'}</button><span class="grow"></span><button class="skip" type="button" data-a="wskip">اقفل وارجع للوحة</button></div>`}
 
 /* ---------- dialogs ---------- */
 const dlg=$('#dlg'),dlgf=$('#dlgf');let onOk=null;
@@ -331,31 +402,69 @@ const timeSel=(name,cur,list)=>`<select name="${name}">${list.map(t=>`<option va
 const act={
 tab(id){ui.tab=id;savePrefs();render()},
 jump(id){const el=document.getElementById(id);if(el)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},
-seed(){const d=seed();commit([...Object.values(d.R).map(r=>({col:'rooms',id:r.id,data:r})),...Object.values(d.S).map(s=>({col:'stays',id:s.id,data:s}))],'اتحمّل الفندق التجريبي')},
-checkout(id){const s=S_(id);if(!s)return;modal('تشيك أوت – غرفة '+esc(s.room),`<p class="mt">${esc(s.name)} · كود الحجز ${esc(s.code)}</p><label class="ck"><input type="checkbox" name="key" checked> المفتاح اترجع</label><label class="ck"><input type="checkbox" name="mb"> محتاجين مراجعة الميني بار</label>`,'تأكيد التشيك أوت',fd=>{
+seed(){const d=seed();ui.wiz=null;commit([...Object.values(d.R).map(r=>({col:'rooms',id:r.id,data:r})),...Object.values(d.S).map(s=>({col:'stays',id:s.id,data:s})),{col:'meta',id:'shift',data:{day:today(),done:true,at:nowHM()}},{col:'meta',id:'hotel',data:{demo:true}}],'اتحمّل الفندق التجريبي')},
+setup(){const ids=Object.keys(rooms).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+modal('غرف الفندق',`<p class="help">اكتب أرقام كل غرف الفندق. ينفع تكتب مدى زي <b dir="ltr">101-112</b>، أو أرقام مفصولة بفاصلة.</p><label>أرقام الغرف<textarea name="t" rows="4" required dir="ltr" placeholder="101-112, 201-210, 301-310">${esc(ids.join(', '))}</textarea></label>
+${ids.length?'<p class="mt">الغرف اللي هتشيلها من هنا هتتشال، إلا لو فيها نزيل أو عليها وصول.</p>':''}`,'حفظ الغرف',fd=>{
+const list=[];for(const tok of String(fd.get('t')||'').split(/[\s,،;]+/)){if(!tok)continue;const m=tok.match(/^(\d+)-(\d+)$/);
+if(m){const a=+m[1],b=+m[2];if(b<a||b-a>300)continue;for(let n=a;n<=b;n++)list.push(String(n))}else if(/^[A-Za-z0-9]{1,8}$/.test(tok))list.push(tok)}
+const ids2=[...new Set(list)].slice(0,600);if(!ids2.length)return false;
+const used=new Set(Object.values(stays).filter(s=>s.stage==='inhouse'||s.stage==='arriving').map(s=>s.room)),ch=[];
+for(const id of ids2)if(!rooms[id])ch.push({col:'rooms',id,data:{id,type:'',floor:Math.floor(+id/100)||0,hk:'clean',by:'',note:'',maint:[]}});
+for(const id in rooms)if(!ids2.includes(id)&&!used.has(id))ch.push({col:'rooms',id,data:null});
+if(!ch.length)return;ui.wizSkip=false;if(!shiftDone()&&ui.wiz==null&&ui.role==='rec')ui.wiz=0;
+commit(ch,'غرف الفندق اتحفظت: '+ids2.length+' غرفة')})},
+wstep(id){ui.wiz=Math.max(0,Math.min(3,Number(id)||0));render();scrollTo({top:0})},
+wskip(){ui.wiz=null;ui.wizSkip=true;render()},
+wopen(){ui.wiz=0;ui.wizSkip=false;render();scrollTo({top:0})},
+wfinish(){ui.wiz=null;ui.wizSkip=false;ui.tab='dep';commit([{col:'meta',id:'shift',data:{day:today(),done:true,at:nowHM()}}],'الشيفت بدأ · البيانات وصلت للهاوس كيبنج')},
+cyc(id){const r=R_(id);if(!r||occMap()[id])return;const o=['clean','dirty','ooo'],i=o.indexOf(r.hk);r.hk=o[(i+1)%3];if(r.hk!=='cleaning')r.by='';commit([{col:'rooms',id,data:r}])},
+del(id){const s=stays[id];if(!s)return;commit([{col:'stays',id,data:null}],'اتشال: '+gn(s)+(s.room?' · غرفة '+s.room:''))},
+sedit(id){const s=stays[id];if(!s)return;act.sform(s.stage==='arriving'?'arr':s.depart<=today()?'dep':'inh',id)},
+sform(kind,id){const s=id?S_(id):null,t=today(),occ=occMap(),arr=arrMap();
+const T={dep:'تشيك أوت النهارده',inh:'إن هاوس',arr:'تشيك إن النهارده'}[kind];
+const opts=Object.values(rooms).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})).filter(r=>{const o=occ[r.id],a=arr[r.id],mine=s&&s.room===r.id;if(mine)return true;
+if(r.hk==='ooo')return false;if(kind==='arr')return!(o&&o.depart>t)&&!a;return!o&&!(kind==='inh'&&a)}).map(r=>{const o=occ[r.id];
+const l=o&&!(s&&o.id===s.id)?'عليها تشيك أوت النهارده':(kind==='arr'?(r.hk==='clean'?'فاضية جاهزة':'فاضية مش جاهزة'):'');return`<option value="${esc(r.id)}"${s&&s.room===r.id?' selected':''}>${esc(r.id)}${l?' · '+l:''}</option>`}).join('');
+if(!opts&&kind!=='arr'){modal('مفيش غرف متاحة','<p>كل الغرف عليها نزلاء أو مقفولة صيانة. راجع أرقام الغرف من "تعديل أرقام غرف الفندق".</p>');return}
+const v=(k,d)=>esc(s&&s[k]!=null&&s[k]!==''?s[k]:d);
+let dates='';
+if(kind==='dep')dates=`<div class="opts"><label>تاريخ الدخول<input name="a" type="date" max="${t}" value="${v('arrive',addDays(t,-1))}" required></label><label>خروج متأخر (إذن)${timeSel('late',s?s.late:'',['','13:00','14:00','15:00','16:00','18:00'])}</label></div><p class="mt">سيبها "—" لو الخروج عادي الساعة 12.</p>`;
+else if(kind==='inh')dates=`<div class="opts"><label>تاريخ الدخول<input name="a" type="date" max="${t}" value="${v('arrive',addDays(t,-1))}" required></label><label>تاريخ الخروج<input name="d" type="date" min="${addDays(t,1)}" value="${v('depart',addDays(t,2))}" required></label></div>`;
+else dates=`<div class="opts"><label>تاريخ الخروج<input name="d" type="date" min="${addDays(t,1)}" value="${v('depart',addDays(t,1))}" required></label><label>ميعاد الوصول<input name="eta" type="time" value="${v('eta','14:00')}"></label></div>`;
+modal((s?'تعديل – ':'إضافة – ')+T,`<label>الغرفة<select name="r"${kind==='arr'?'':' required'}>${kind==='arr'?'<option value="">بعدين</option>':''}${opts}</select></label>
+<div class="opts"><label>اسم النزيل (اختياري)<input name="n" maxlength="60" autocomplete="off" value="${v('name','')}"></label><label>كود الحجز (اختياري)<input name="code" maxlength="24" autocomplete="off" value="${v('code','')}"></label></div>
+${dates}<label>عدد الأفراد<input name="px" type="number" min="1" max="8" inputmode="numeric" value="${v('pax',2)}"></label>`,s?'حفظ':'أضف',fd=>{
+const room=String(fd.get('r')||''),o=Object.assign({src:'',phone:'',passports:[],clean:'',cleanAt:'',cleanNote:'',reqs:[],eta:'',late:''},s||{id:uid()});
+o.room=room;o.name=String(fd.get('n')||'').trim();o.code=String(fd.get('code')||'').trim();o.pax=Math.max(1,Math.min(8,parseInt(fd.get('px'))||1));
+if(kind==='arr'){o.stage='arriving';o.arrive=t;o.depart=String(fd.get('d')||addDays(t,1));o.eta=String(fd.get('eta')||'');if(o.depart<=t)return false}
+else{o.stage='inhouse';o.arrive=String(fd.get('a')||t);if(o.arrive>t)o.arrive=t;if(kind==='dep'){o.depart=t;o.late=String(fd.get('late')||'')}else{o.depart=String(fd.get('d')||'');if(o.depart<=t)return false;o.late=''}}
+if(kind!=='arr'&&!room)return false;
+commit([{col:'stays',id:o.id,data:o}],(s?'اتعدّل: ':'اتضاف: ')+(room?'غرفة '+room:gn(o)))})},
+checkout(id){const s=S_(id);if(!s)return;modal('تشيك أوت – غرفة '+esc(s.room),`<p class="mt">${esc(gn(s))} · كود الحجز ${esc(s.code)}</p><label class="ck"><input type="checkbox" name="key" checked> المفتاح اترجع</label><label class="ck"><input type="checkbox" name="mb"> محتاجين مراجعة الميني بار</label>`,'تأكيد التشيك أوت',fd=>{
 const r=R_(s.room);s.stage='out';s.outDay=today();s.outAt=nowHM();const ch=[{col:'stays',id,data:s}];
 if(r){r.hk='dirty';r.by='';if(fd.get('mb'))r.note='مراجعة الميني بار بعد التشيك أوت';ch.push({col:'rooms',id:r.id,data:r})}
 commit(ch,'تشيك أوت غرفة '+s.room+' · اتبعتت للهاوس كيبنج')})},
 checkin(id){const s=S_(id);if(!s)return;
 if(!s.room){act.move(id);return}
-const busy=occMap()[s.room];if(busy){modal('الغرفة لسه فيها نزيل',`<p>غرفة ${esc(s.room)} لسه فيها ${esc(busy.name)}. غيّر الغرفة الأول.</p>`);return}
+const busy=occMap()[s.room];if(busy){modal('الغرفة لسه فيها نزيل',`<p>غرفة ${esc(s.room)} لسه فيها ${esc(gn(busy))}. غيّر الغرفة الأول.</p>`);return}
 const r=rooms[s.room],n=Math.min(6,Math.max(1,parseInt(s.pax)||1));
 let pp='';for(let i=0;i<n;i++)pp+=`<label>رقم الباسبور${n>1?' – فرد '+(i+1):''}${i?' (اختياري)':''}<input name="pp${i}" maxlength="20" autocomplete="off" ${i?'':'required'} value="${esc(s.passports[i]||'')}"></label>`;
-modal('تشيك إن – غرفة '+esc(s.room),`<p class="mt">${esc(s.name)} · كود الحجز ${esc(s.code)} · ${esc(fmtDay(s.arrive))} لحد ${esc(fmtDay(s.depart))}</p>
+modal('تشيك إن – غرفة '+esc(s.room),`<p class="mt">${esc(gn(s))} · كود الحجز ${esc(s.code)} · ${esc(fmtDay(s.arrive))} لحد ${esc(fmtDay(s.depart))}</p>
 ${r&&r.hk!=='clean'?`<p class="warn">الغرفة حالتها "${esc(HK[r.hk])}". تقدر تكمّل، بس النزيل هيستنى.</p>`:''}
 <label>رقم التليفون<input name="ph" type="tel" inputmode="tel" required pattern="[+0-9 ]{7,20}" placeholder="+20 10 0000 0000" value="${esc(s.phone)}"></label>${pp}`,'تأكيد التشيك إن',fd=>{
 s.phone=String(fd.get('ph')).trim();s.passports=[];for(let i=0;i<n;i++){const v=String(fd.get('pp'+i)||'').trim();if(v)s.passports.push(v)}
-if(!s.passports.length)return false;s.stage='inhouse';s.inAt=nowHM();commit([{col:'stays',id,data:s}],'تشيك إن: '+s.name+' في غرفة '+s.room)})},
+if(!s.passports.length)return false;s.stage='inhouse';s.inAt=nowHM();commit([{col:'stays',id,data:s}],'تشيك إن: '+gn(s)+' في غرفة '+s.room)})},
 late(id){const s=S_(id);if(!s)return;modal('خروج متأخر – غرفة '+esc(s.room),`<label>الساعة${timeSel('t',s.late,['13:00','14:00','15:00','16:00','18:00'])}</label>`,'حفظ',fd=>{s.late=String(fd.get('t'));commit([{col:'stays',id,data:s}],'خروج متأخر الساعة '+s.late)})},
 extend(id){const s=S_(id);if(!s)return;modal('تمديد – غرفة '+esc(s.room),`<p class="mt">الخروج دلوقتي: ${esc(fmtDay(s.depart))}</p><label>عدد الليالي الزيادة<input name="n" type="number" min="1" max="30" value="1" inputmode="numeric" required></label>`,'مدّد',fd=>{const n=Math.max(1,Math.min(30,parseInt(fd.get('n'))||1));s.depart=addDays(s.depart>today()?s.depart:today(),n);s.late='';commit([{col:'stays',id,data:s}],'غرفة '+s.room+' اتمدّدت لحد '+fmtDay(s.depart))})},
-early(id){const s=S_(id);if(!s)return;modal('ماشي بدري؟',`<p>${esc(s.name)} هيتنقل لتشيك أوت النهارده بدل ${esc(fmtDay(s.depart))}.</p>`,'أيوه',()=>{s.depart=today();commit([{col:'stays',id,data:s}],'غرفة '+s.room+' اتنقلت لتشيك أوت النهارده')})},
-noshow(id){const s=S_(id);if(!s)return;modal('لم يحضر؟',`<p>${esc(s.name)} (كود ${esc(s.code)}) هيتشال من تشيك إن النهارده.</p>`,'أيوه',()=>{s.stage='noshow';commit([{col:'stays',id,data:s}],s.name+' اتسجل لم يحضر')})},
+early(id){const s=S_(id);if(!s)return;modal('ماشي بدري؟',`<p>${esc(gn(s))} هيتنقل لتشيك أوت النهارده بدل ${esc(fmtDay(s.depart))}.</p>`,'أيوه',()=>{s.depart=today();commit([{col:'stays',id,data:s}],'غرفة '+s.room+' اتنقلت لتشيك أوت النهارده')})},
+noshow(id){const s=S_(id);if(!s)return;modal('لم يحضر؟',`<p>${esc(gn(s))} (كود ${esc(s.code)}) هيتشال من تشيك إن النهارده.</p>`,'أيوه',()=>{s.stage='noshow';commit([{col:'stays',id,data:s}],gn(s)+' اتسجل لم يحضر')})},
 move(id){const s=S_(id);if(!s)return;const opts=roomOptions(s.room);
 if(!opts){modal('مفيش غرف فاضية','<p>كل الغرف مشغولة أو مقفولة صيانة دلوقتي.</p>');return}
-modal((s.room?'تغيير الغرفة – ':'اختار غرفة – ')+esc(s.name),`<label>الغرفة (الجاهزة الأول)<select name="r">${opts}</select></label>`,'تأكيد',fd=>{const nr=String(fd.get('r'));if(nr===s.room)return;const old=s.room;s.room=nr;const ch=[{col:'stays',id,data:s}];
-if(s.stage==='inhouse'&&old&&rooms[old]){const o=R_(old);o.hk='dirty';ch.push({col:'rooms',id:old,data:o})}commit(ch,s.name+' → غرفة '+nr)})},
+modal((s.room?'تغيير الغرفة – ':'اختار غرفة – ')+esc(gn(s)),`<label>الغرفة (الجاهزة الأول)<select name="r">${opts}</select></label>`,'تأكيد',fd=>{const nr=String(fd.get('r'));if(nr===s.room)return;const old=s.room;s.room=nr;const ch=[{col:'stays',id,data:s}];
+if(s.stage==='inhouse'&&old&&rooms[old]){const o=R_(old);o.hk='dirty';ch.push({col:'rooms',id:old,data:o})}commit(ch,gn(s)+' → غرفة '+nr)})},
 opts(id){const s=stays[id];if(!s)return;const b=(a,l,x,cls)=>`<button class="b ${cls||''}" type="button" data-a="${a}" data-id="${esc(x||id)}">${l}</button>`;
-modal('غرفة '+esc(s.room)+' · '+esc(s.name),`<h3>التنضيف</h3><div class="opts">${b('cleanYes','عايز تنضيف النهارده','',s.clean==='yes'?'on':'')}${b('cleanNo','مش عايز تنضيف النهارده','',s.clean==='no'?'off':'')}${b('cleanAt','النزيل حدد ميعاد التنضيف')}${b('cleanNote','ملاحظة على الديلي كلين')}</div>
+modal('غرفة '+esc(s.room)+' · '+esc(gn(s)),`<h3>التنضيف</h3><div class="opts">${b('cleanYes','عايز تنضيف النهارده','',s.clean==='yes'?'on':'')}${b('cleanNo','مش عايز تنضيف النهارده','',s.clean==='no'?'off':'')}${b('cleanAt','النزيل حدد ميعاد التنضيف')}${b('cleanNote','ملاحظة على الديلي كلين')}</div>
 <h3>طلبات ومشاكل</h3><div class="opts">${b('request','طلب حاجة')}${b('issue','عنده مشكلة (صيانة)',s.room)}</div>
 <h3 class="fd">الإقامة</h3><div class="opts fd">${b('extend','هيمدّ (تمديد)')}${b('early','ماشي بدري')}${b('move','نقل غرفة')}${b('guest','بيانات النزيل')}</div>`)},
 cleanToggle(id){const s=S_(id);if(!s)return;s.clean=s.clean==='no'?'yes':'no';if(s.clean==='no')s.cleanAt='';commit([{col:'stays',id,data:s}],'غرفة '+s.room+(s.clean==='no'?': مش عايز تنضيف النهارده':': عايز تنضيف النهارده'))},
@@ -367,7 +476,7 @@ cleanNote(id){const s=S_(id);if(!s)return;modal('ملاحظة على الديل�
 request(id){const s=S_(id);if(!s)return;modal('طلب – غرفة '+esc(s.room),`<label>الطلب<input name="t" maxlength="80" placeholder="مثلًا: فوط زيادة" required></label>
 <div class="chips">${['فوط زيادة','مية','سرير أطفال','مخدة زيادة','مستلزمات حمام','مكواة'].map(x=>`<button type="button" class="chip" data-fill="${x}">${x}</button>`).join('')}</div>`,'ابعت الطلب',fd=>{const t=String(fd.get('t')||'').trim();if(!t)return false;s.reqs=[...s.reqs,{t,done:false,at:nowHM()}];commit([{col:'stays',id,data:s}],'الطلب اتبعت للهاوس كيبنج')})},
 req(id,v){const s=S_(id);if(!s||!s.reqs[v])return;s.reqs[v].done=!s.reqs[v].done;commit([{col:'stays',id,data:s}],s.reqs[v].done?'الطلب اتنفذ':'الطلب اتفتح تاني')},
-guest(id){const s=stays[id];if(!s)return;modal('بيانات النزيل – غرفة '+esc(s.room),`<div class="dates" style="flex-direction:column"><span>الاسم <b>${esc(s.name)}</b></span><span>كود الحجز <b>${esc(s.code)}</b> · ${esc(s.src)}</span><span>التليفون <b dir="ltr">${esc(s.phone||'—')}</b></span><span>الباسبور <b dir="ltr">${esc(s.passports.join('، ')||'—')}</b></span><span>تشيك إن <b>${esc(s.inAt||'—')}</b></span></div>`)},
+guest(id){const s=stays[id];if(!s)return;modal('بيانات النزيل – غرفة '+esc(s.room),`<div class="dates" style="flex-direction:column"><span>الاسم <b>${esc(gn(s))}</b></span><span>كود الحجز <b>${esc(s.code)}</b> · ${esc(s.src)}</span><span>التليفون <b dir="ltr">${esc(s.phone||'—')}</b></span><span>الباسبور <b dir="ltr">${esc(s.passports.join('، ')||'—')}</b></span><span>تشيك إن <b>${esc(s.inAt||'—')}</b></span></div>`)},
 issue(id){const r=R_(id);if(!r)return;modal('بلاغ صيانة – غرفة '+esc(id),`<label>المشكلة<input name="t" maxlength="100" placeholder="مثلًا: التكييف مش بيبرد" required></label>
 <div class="chips">${['التكييف','السباكة','الكهربا','التلفزيون','القفل/الكارت','الواي فاي'].map(x=>`<button type="button" class="chip" data-fill="${x}">${x}</button>`).join('')}</div>
 <label class="ck"><input type="checkbox" name="ooo"> اقفل الغرفة للصيانة (لو فاضية)</label>`,'بلّغ الصيانة',fd=>{const t=String(fd.get('t')||'').trim();if(!t)return false;r.maint=[...r.maint,{t,at:nowHM(),done:false}];if(fd.get('ooo')&&!occMap()[id])r.hk='ooo';commit([{col:'rooms',id,data:r}],'البلاغ وصل للصيانة')})},
@@ -375,23 +484,18 @@ mdone(id,v){const r=R_(id);if(!r||!r.maint[v])return;r.maint[v].done=!r.maint[v]
 note(id){const r=R_(id);if(!r)return;modal('ملاحظة للهاوس كيبنج – غرفة '+esc(id),`<label>الملاحظة<textarea name="t" maxlength="160" rows="3">${esc(r.note)}</textarea></label>`,'حفظ',fd=>{r.note=String(fd.get('t')||'').trim();commit([{col:'rooms',id,data:r}],'الملاحظة اتحفظت')})},
 room(id){const r=rooms[id];if(!r)return;const s=occMap()[id],a=arrMap()[id];
 const ml=r.maint.map((m,i)=>`<button type="button" class="${m.done?'done':''}" data-a="mdone" data-id="${esc(id)}" data-v="${i}" data-keep="1"><span>${esc(m.t)}</span><span class="mt">${m.done?'اتحلّت '+esc(m.doneAt||''):'مفتوحة '+esc(m.at||'')}</span></button>`).reverse().join('');
-modal('غرفة '+esc(id)+' · '+esc(r.type),`<div class="chips">${hkChip(r)}${s?`<span class="chip">ساكنة: ${esc(s.name)} لحد ${esc(fmtDay(s.depart))}</span>`:'<span class="chip">فاضية</span>'}${a?`<span class="chip s-cleaning">وصول ${esc(a.name)} ${esc(a.eta||'')}</span>`:''}${s?cleanChips(s):''}</div>
+modal('غرفة '+esc(id)+' · '+esc(r.type),`<div class="chips">${hkChip(r)}${s?`<span class="chip">ساكنة: ${esc(gn(s))} لحد ${esc(fmtDay(s.depart))}</span>`:'<span class="chip">فاضية</span>'}${a?`<span class="chip s-cleaning">وصول ${esc(gn(a))} ${esc(a.eta||'')}</span>`:''}${s?cleanChips(s):''}</div>
 ${r.note?`<p class="warn">ملاحظة: ${esc(r.note)}</p>`:''}
 <h3>الهاوس كيبنج</h3><label>العاملة<select name="by"><option value="">—</option>${STAFF.map(n=>`<option${r.by===n?' selected':''}>${n}</option>`).join('')}</select></label>
 <div class="opts">${Object.entries(HK).map(([k,l])=>`<button class="b${r.hk===k?' on':''}" type="button" data-a="hk" data-id="${esc(id)}" data-v="${k}" aria-pressed="${r.hk===k}">${l}</button>`).join('')}<button class="b" type="button" data-a="note" data-id="${esc(id)}">ملاحظة</button></div>
 <h3>الصيانة</h3><div class="mlist">${ml||'<p class="mt">مفيش بلاغات على الغرفة دي.</p>'}</div>
 <button class="b" type="button" data-a="issue" data-id="${esc(id)}">+ بلاغ صيانة جديد</button>`)},
 hk(id,v){const r=R_(id);if(!r)return;const by=dlgf.querySelector('[name=by]');if(by)r.by=by.value;if(v==='cleaning'&&!r.by)r.by=STAFF[0];r.hk=v;commit([{col:'rooms',id,data:r}],'غرفة '+id+': '+HK[v])},
-newstay(){const opts=roomOptions('');
-modal('إضافة وصول النهارده',`<label>اسم النزيل<input name="n" maxlength="60" required autocomplete="off"></label>
-<div class="opts"><label>كود الحجز<input name="code" maxlength="20" autocomplete="off" placeholder="اختياري"></label><label>المصدر<select name="src">${SRC.map(x=>`<option>${x}</option>`).join('')}</select></label></div>
-<div class="opts"><label>الليالي<input name="nt" type="number" min="1" max="60" value="2" inputmode="numeric"></label><label>الأفراد<input name="px" type="number" min="1" max="6" value="2" inputmode="numeric"></label></div>
-<div class="opts"><label>ميعاد الوصول<input name="eta" type="time" value="14:00"></label><label>الغرفة<select name="r"><option value="">بعدين</option>${opts}</select></label></div>`,'أضف',fd=>{const n=String(fd.get('n')||'').trim();if(!n)return false;const id=uid(),t=today();
-const s={id,name:n,room:String(fd.get('r')||''),src:String(fd.get('src')),code:String(fd.get('code')||'').trim()||'W'+String(Date.now()).slice(-6),pax:Math.max(1,Math.min(6,parseInt(fd.get('px'))||1)),stage:'arriving',arrive:t,depart:addDays(t,Math.max(1,parseInt(fd.get('nt'))||1)),eta:String(fd.get('eta')||''),late:'',phone:'',passports:[],clean:'',cleanAt:'',cleanNote:'',reqs:[]};
-ui.tab='arr';commit([{col:'stays',id,data:s}],n+' اتضاف لتشيك إن النهارده')})},
+newstay(){ui.tab='arr';act.sform('arr')},
 log(){ui.unseen=0;render();modal('النشاط اللحظي',`<div class="log">${ui.log.map(l=>`<div><time>${esc(l.t)}</time><span>${esc(l.m)}</span></div>`).join('')||'<p class="mt">أي حاجة تتعمل من أي جهاز هتظهر هنا.</p>'}</div>
-<button class="b" type="button" data-a="reset">ارجع للبيانات التجريبية من الأول</button>`)},
-reset(){modal('ترجع للبداية؟','<p>كل التعديلات هتتمسح وترجع بيانات الفندق التجريبي بتاريخ النهارده.</p>','أيوه، ارجع',()=>{const d=seed(),ch=[];for(const id in stays)if(!d.S[id])ch.push({col:'stays',id,data:null});for(const id in rooms)if(!d.R[id])ch.push({col:'rooms',id,data:null});Object.values(d.R).forEach(r=>ch.push({col:'rooms',id:r.id,data:r}));Object.values(d.S).forEach(s=>ch.push({col:'stays',id:s.id,data:s}));apply(ch).then(ok=>ok&&toast('رجعت للبيانات التجريبية'))})}
+<div class="btns"><button class="b" type="button" data-a="setup">غرف الفندق</button><button class="b" type="button" data-a="reset">حمّل البيانات التجريبية</button><button class="b" type="button" data-a="wipe">امسح كل حاجة</button></div>`)},
+wipe(){modal('تمسح كل البيانات؟','<p>كل الغرف والحجوزات هتتمسح، وتبدأ من الأول بأرقام غرف فندقك.</p>','أيوه، امسح',()=>{const ch=[];for(const id in stays)ch.push({col:'stays',id,data:null});for(const id in rooms)ch.push({col:'rooms',id,data:null});for(const id in meta)ch.push({col:'meta',id,data:null});ui.wiz=null;apply(ch).then(ok=>ok&&toast('اتمسح كل حاجة'))})},
+reset(){modal('تحمّل البيانات التجريبية؟','<p>بياناتك الحالية هتتمسح، ويتحمّل فندق تجريبي بتاريخ النهارده.</p>','أيوه، ارجع',()=>{const d=seed(),ch=[];for(const id in stays)if(!d.S[id])ch.push({col:'stays',id,data:null});for(const id in rooms)if(!d.R[id])ch.push({col:'rooms',id,data:null});Object.values(d.R).forEach(r=>ch.push({col:'rooms',id:r.id,data:r}));Object.values(d.S).forEach(s=>ch.push({col:'stays',id:s.id,data:s}));ch.push({col:'meta',id:'shift',data:{day:today(),done:true,at:nowHM()}},{col:'meta',id:'hotel',data:{demo:true}});ui.wiz=null;apply(ch).then(ok=>ok&&toast('رجعت للبيانات التجريبية'))})}
 };
 document.addEventListener('click',e=>{
 const fill=e.target.closest('[data-fill]');if(fill){const i=dlgf.querySelector('[name=t]');if(i){i.value=fill.dataset.fill;i.focus()}return}
@@ -403,12 +507,13 @@ act[a](b.dataset.id,v)});
 const seg=$('#role'),segInd=seg.querySelector('.seg-ind');
 if(ui.role!=='hk')ui.role='rec';
 function paintRole(){seg.querySelectorAll('button[data-r]').forEach(b=>{const on=b.dataset.r===ui.role;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;if(on){segInd.style.left=b.offsetLeft+'px';segInd.style.width=b.offsetWidth+'px'}})}
-function setRole(r){if(r===ui.role)return;ui.role=r;if(r==='hk')ui.tab='rooms';savePrefs();paintRole();render()}
+function setRole(r){if(r===ui.role)return;ui.role=r;if(r==='hk'){ui.tab='rooms';ui.wiz=null}else ui.wizSkip=false;savePrefs();paintRole();render()}
 seg.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)setRole(b.dataset.r)});
 seg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();setRole(ui.role==='rec'?'hk':'rec');seg.querySelector('[aria-checked=true]').focus()});
 paintRole();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{paintRole();requestAnimationFrame(()=>seg.classList.add('ready'))});
 addEventListener('resize',paintRole);
 $('#newBtn').addEventListener('click',()=>act.newstay());
+$('#shiftBtn').addEventListener('click',()=>act.wopen());
 $('#logBtn').addEventListener('click',()=>act.log());
 
 /* ---------- toast + clock ---------- */
@@ -419,12 +524,12 @@ function tick(){$('#when').textContent=new Date().toLocaleDateString('ar-EG-u-nu
 tick();setInterval(tick,30000);
 
 /* ---------- boot: this device first, then shared live data ---------- */
-const d0=loadLocal();const d1=d0||seed();
-setState(Object.fromEntries(Object.entries(d1.R).map(([k,v])=>[k,normR(v,k)])),Object.fromEntries(Object.entries(d1.S).map(([k,v])=>[k,normS(v,k)])));if(!d0)saveLocal();
+const d1=loadLocal()||{R:{},S:{},M:{}};
+setState(Object.fromEntries(Object.entries(d1.R).map(([k,v])=>[k,normR(v,k)])),Object.fromEntries(Object.entries(d1.S).map(([k,v])=>[k,normS(v,k)])),d1.M||{});
 const live=$('#live');
-let lr=null,ls=null,cr=false,cs=false,timer=null;
-const go=()=>{if(!lr||!ls)return;if(mode!=='live'){mode='live';first=true}liveConfirmed=cr&&cs;if(liveConfirmed){clearTimeout(timer);live.textContent='متصل لحظيًا';live.classList.add('on')}setState(lr,ls)};
-const fail=()=>{clearTimeout(timer);live.classList.remove('on');live.textContent=mode==='live'?'الاتصال وقف':'شغال على الجهاز ده'};
+let lr=null,ls=null,lm=null,cr=false,cs=false,timer=null;
+const go=()=>{if(!lr||!ls)return;if(mode!=='live'){mode='live';first=true}liveConfirmed=cr&&cs;if(liveConfirmed){clearTimeout(timer);live.textContent='متصل لحظيًا';live.classList.add('on');settled=true}setState(lr,ls,lm||{})};
+const fail=()=>{clearTimeout(timer);if(!settled){settled=true;render()}live.classList.remove('on');live.textContent=mode==='live'?'الاتصال وقف':'شغال على الجهاز ده'};
 const startTimer=()=>{live.textContent='بيتصل…';timer=setTimeout(()=>{if(!liveConfirmed)live.textContent='مش قادر يتصل – شغال على الجهاز'},10000)};
 
 /* inside claude.ai: the artifact's shared database */
@@ -432,6 +537,7 @@ async function useClaude(db){
 remote={put:(c,id,d)=>db.doc(c+'/'+id).set(d),del:(c,id)=>db.doc(c+'/'+id).delete()};
 startTimer();
 db.collection('rooms').onSnapshot(snap=>{const m={};snap.docs.forEach(x=>{const v=x.data();if(v)m[x.id]=normR(v,x.id)});lr=m;if(!snap.metadata.fromCache)cr=true;go()},fail);
+db.collection('meta').onSnapshot(snap=>{const m={};snap.docs.forEach(x=>{const v=x.data();if(v)m[x.id]=v});lm=m;go()},()=>{});
 db.collection('stays').onSnapshot(snap=>{const m={};snap.docs.forEach(x=>{const v=x.data();if(v)m[x.id]=normS(v,x.id)});ls=m;if(!snap.metadata.fromCache)cs=true;go()},fail);
 }
 
@@ -440,14 +546,14 @@ async function useSupabase(cfg){
 startTimer();
 const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
 const sb=createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-const T='rf_docs',maps={rooms:{},stays:{}};
-const norm=(c,id,v)=>c==='rooms'?normR(v,id):normS(v,id);
-const publish=()=>{lr={...maps.rooms};ls={...maps.stays};go()};
+const T='rf_docs',maps={rooms:{},stays:{},meta:{}};
+const norm=(c,id,v)=>c==='rooms'?normR(v,id):c==='meta'?v:normS(v,id);
+const publish=()=>{lr={...maps.rooms};ls={...maps.stays};lm={...maps.meta};go()};
 remote={
 put:async(c,id,d)=>{const {error}=await sb.from(T).upsert({col:c,id,data:d});if(error)throw error},
 del:async(c,id)=>{const {error}=await sb.from(T).delete().eq('col',c).eq('id',id);if(error)throw error}};
 const load=async()=>{const {data,error}=await sb.from(T).select('col,id,data');if(error)throw error;
-maps.rooms={};maps.stays={};for(const r of data)if(maps[r.col]&&r.data)maps[r.col][r.id]=norm(r.col,r.id,r.data);cr=cs=true;publish()};
+maps.rooms={};maps.stays={};maps.meta={};for(const r of data)if(maps[r.col]&&r.data)maps[r.col][r.id]=norm(r.col,r.id,r.data);cr=cs=true;publish()};
 sb.channel('rf-live').on('postgres_changes',{event:'*',schema:'public',table:T},p=>{
 if(p.eventType==='DELETE'){const o=p.old||{};if(maps[o.col])delete maps[o.col][o.id]}
 else{const n=p.new;if(maps[n.col])maps[n.col][n.id]=norm(n.col,n.id,n.data)}
@@ -458,7 +564,7 @@ publish()}).subscribe(st=>{if(st==='SUBSCRIBED')load().catch(fail);else if(st===
 let dbx=null;try{dbx=await window.claude?.use?.('db')}catch(e){}
 try{
 if(dbx)await useClaude(dbx);
-else{const cfg=window.ROOMFLOW_CONFIG||{};if(cfg.supabaseUrl&&cfg.supabaseAnonKey)await useSupabase(cfg)}
+else{const cfg=window.ROOMFLOW_CONFIG||{};if(cfg.supabaseUrl&&cfg.supabaseAnonKey)await useSupabase(cfg);else{settled=true;render()}}
 }catch(e){fail()}
 })();
 }
