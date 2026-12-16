@@ -272,9 +272,9 @@ if(out.length){const t=nowHM();out.forEach(m=>ui.log.unshift({t,m}));ui.log=ui.l
 }
 
 /* ---------- storage ---------- */
-let bc=null;try{bc=new BroadcastChannel('rf-ops-2')}catch(e){}
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem('rf-data-v2')||'null');if(d&&d.R&&d.S){d.M=d.M||{};return d}}catch(e){}return null}
-function saveLocal(){try{localStorage.setItem('rf-data-v2',JSON.stringify({R:rooms,S:stays,M:meta}))}catch(e){}}
+let bc=null;try{bc=new BroadcastChannel('rf-ops-3')}catch(e){}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem('rf-data-v3')||'null');if(d&&d.R&&d.S){d.M=d.M||{};return d}}catch(e){}return null}
+function saveLocal(){try{localStorage.setItem('rf-data-v3',JSON.stringify({R:rooms,S:stays,M:meta}))}catch(e){}}
 if(bc)bc.onmessage=()=>{if(mode!=='local')return;const d=loadLocal();if(d)setState(d.R,d.S,d.M)};
 async function apply(list){
 if(mode==='live'){
