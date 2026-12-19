@@ -28,13 +28,13 @@
   ids.sort(function (a, b) { return (all[a].demo ? 1 : 0) - (all[b].demo ? 1 : 0); });
 
   var count = document.getElementById("clientsCount");
-  if (count) count.textContent = window.CLIENTS_ACTIVE ? String(window.CLIENTS_ACTIVE) : (ids.length === 1 ? "عميل واحد" : ids.length + " عملاء");
+  if (count) count.textContent = window.CLIENTS_ACTIVE ? String(window.CLIENTS_ACTIVE) : (D.isDe ? String(ids.length) : (ids.length === 1 ? "عميل واحد" : ids.length + " عملاء"));
   grid.innerHTML = ids.map(function (id) {
     var c = all[id], wn = weekNo(c), ph = phase(c, wn);
     var st = D.parseDate(c.startDate);
-    var status = c.badge ? c.badge : c.locked ? "عميل حالي" : c.demo ? "مثال للعرض" : (wn > 0 ? "الأسبوع " + wn : (st ? "بيبدأ " + D.fmtDay(st) : "قريب"));
+    var status = c.badge ? c.badge : c.locked ? D.L("عميل حالي", "Aktueller Kunde") : c.demo ? D.L("مثال للعرض", "Beispiel") : (wn > 0 ? D.L("الأسبوع ", "Woche ") + wn : (st ? D.L("بيبدأ ", "Start: ") + D.fmtDay(st) : D.L("قريب", "Bald")));
     var chips = [
-      c.age ? "🎂 " + esc(String(c.age)) + (/^\d+$/.test(String(c.age)) ? " سنة" : "") : "",
+      c.age ? "🎂 " + esc(String(c.age)) + (/^\d+$/.test(String(c.age)) ? D.L(" سنة", " Jahre") : "") : "",
       c.city ? "📍 " + esc(c.city) : "",
       c.job ? "💼 " + esc(c.job) : ""
     ].filter(Boolean);
@@ -45,9 +45,9 @@
       (c.level ? '<div class="cc-level" dir="ltr">' + esc(c.level) + (c.target ? " → " + esc(c.target) : "") + "</div>" : "") +
       (chips.length ? '<div class="cc-chips">' + chips.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "") +
       (c.goal ? '<p class="cc-goal">🎯 ' + esc(c.goal) + "</p>" : "") +
-      (ph ? '<div class="cc-phase"><span>المرحلة الحالية</span><b>' + esc(ph.title || "") + "</b></div>" : "") +
-      (c.locked ? '<p class="cc-lock">🔒 صفحة خاصة — بتفتح بالكود بتاعك بس</p>' : "") +
-      '<span class="cc-open">افتح البروفايل ←</span>' +
+      (ph ? '<div class="cc-phase"><span>' + D.L("المرحلة الحالية", "Aktuelle Phase") + '</span><b>' + esc(ph.title || "") + "</b></div>" : "") +
+      (c.locked ? '<p class="cc-lock">' + D.L("🔒 صفحة خاصة — بتفتح بالكود بتاعك بس", "🔒 Private Seite — nur mit deinem Code") + '</p>' : "") +
+      '<span class="cc-open">' + D.L("افتح البروفايل ←", "Profil öffnen →") + '</span>' +
       "</a>";
-  }).join("") || '<div class="empty-state">لسه مفيش عملاء.</div>';
+  }).join("") || '<div class="empty-state">' + D.L("لسه مفيش عملاء.", "Noch keine Kunden.") + '</div>';
 })();

@@ -906,3 +906,17 @@ section { position: relative; }
   .rv-r .rv-phone, .rv-l .rv-phone { transform: rotateY(0) rotateX(0); margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .rv-phone { transition: none; } }
+
+/* ---------- language switch (AR / DE) ---------- */
+.lang-sw { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid rgba(244,239,225,.28); background: rgba(244,239,225,.06); text-decoration: none; direction: ltr; flex: none; font: 700 .78rem/1 "Readex Pro", sans-serif; letter-spacing: .04em; transition: border-color .2s, background .2s; }
+.lang-sw span { padding: 7px 10px; border-radius: 999px; color: rgba(244,239,225,.7); transition: color .2s, background .2s; }
+.lang-sw span.on { background: var(--gold); color: var(--forest); }
+.lang-sw:hover { border-color: var(--gold); background: rgba(242,193,78,.12); }
+.lang-sw:hover span:not(.on) { color: #fff; }
+.lang-sw:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 960px) { .lang-sw { margin-inline-start: auto; } }
+[dir="ltr"] .progress > i { background: linear-gradient(90deg, var(--forest-4), #2fa676); }
+html[lang="de"] .nav-links a { white-space: nowrap; padding-inline: 10px; }
+html[lang="de"] .n-day.is-today .n-day-head h4::after { content: "Heute"; }
+html[lang="de"] .n-day.is-rest .n-day-head h4::after { content: "Pause"; }
+html[lang="de"] .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); hyphens: auto; }

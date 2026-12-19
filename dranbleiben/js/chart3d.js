@@ -57,7 +57,8 @@
   order.forEach(function (o) { var b = bar(o.x, o.y, o.c); b.h = o.h; bars.push(b); });
 
   // month labels along the front edge
-  var months = ["شهر ١", "شهر ٢", "شهر ٣", "شهر ٤", "شهر ٥", "شهر ٦"];
+  var IS_DE = document.documentElement.lang === "de";
+  var months = IS_DE ? ["M1", "M2", "M3", "M4", "M5", "M6"] : ["شهر ١", "شهر ٢", "شهر ٣", "شهر ٤", "شهر ٥", "شهر ٦"];
   months.forEach(function (m, k) {
     var p = P(k * GAP + W / 2, Y1 + 0.55, 0);
     el("text", { x: p[0], y: p[1] + 14, "text-anchor": "middle", "font-size": "12", fill: "#66746d", "font-family": "Readex Pro, sans-serif" }).textContent = m;
@@ -71,8 +72,8 @@
     var t = el("text", { x: p[0] + dx, y: p[1] + dy - 6, "text-anchor": "middle", "font-size": "13", "font-weight": "700", fill: color, stroke: "#fff", "stroke-width": 4, "paint-order": "stroke", "font-family": "Readex Pro, sans-serif" });
     t.textContent = txt;
   }
-  note(3 * GAP + W / 2, YR + D, red[3] + 0.1, 120, 66, "هنا أغلب الناس بتقف", "#c8453f");
-  note(5 * GAP + W / 2, YG + D / 2, green[5] + 0.1, -60, -8, "بتكمّل وبتكبر", "#0e5a3d");
+  note(3 * GAP + W / 2, YR + D, red[3] + 0.1, 120, 66, IS_DE ? "Hier hören die meisten auf" : "هنا أغلب الناس بتقف", "#c8453f");
+  note(5 * GAP + W / 2, YG + D / 2, green[5] + 0.1, -60, -8, IS_DE ? "Du bleibst dran und wächst" : "بتكمّل وبتكبر", "#0e5a3d");
 
   // grow animation
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

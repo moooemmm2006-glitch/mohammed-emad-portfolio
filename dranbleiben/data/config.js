@@ -9,6 +9,7 @@ window.DB_CONFIG = {
   tagline: "German Accountability Coaching",
 
   coachName: "محمد عماد",
+  coachNameDe: "Mohamed Emad",
   coachLevel: "B1",
 
   // رقم واتساب بالصيغة الدولية من غير + ولا مسافات
@@ -32,6 +33,9 @@ window.DB_CONFIG = {
 
   // الرسالة اللي بتتكتب لوحدها لما حد يدوس "ابدأ المتابعة"
   joinMessage: "أهلًا محمد 👋 شفت موقع Dranbleiben وحابب أبدأ المتابعة في الألماني. مستوايا حاليًا: ",
+
+  // نفس الرسالة للي جاي من النسخة الألماني من الموقع
+  joinMessageDe: "Hallo Mohamed 👋 Ich habe die Dranbleiben-Website gesehen und möchte mit dem Coaching für Deutsch starten. Mein aktuelles Niveau: ",
 
   // يوم بداية الأسبوع في التراكر: 0 = الأحد
   weekStartsOn: 0

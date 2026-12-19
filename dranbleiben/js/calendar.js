@@ -7,19 +7,20 @@
   if (!grid || !D) return;
   var MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   var AR_DIG = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
-  function ar(n) { return String(n).replace(/\d/g, function (d) { return AR_DIG[d]; }); }
+  var IS_DE = document.documentElement.lang === "de";
+  function ar(n) { if (IS_DE) return String(n); return String(n).replace(/\d/g, function (d) { return AR_DIG[d]; }); }
   var TODAY = D.today();
   var view = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
   var WEEK_START = (D.CFG && D.CFG.weekStartsOn) || 0;
   var REVIEW_DAY = (WEEK_START + 6) % 7;           // last day of the week (Saturday)
-  var joinHref = D.waLink((D.CFG && D.CFG.joinMessage) || "");
+  var joinHref = D.waLink((D.CFG && (IS_DE && D.CFG.joinMessageDe ? D.CFG.joinMessageDe : D.CFG.joinMessage)) || "");
 
   function render() {
     var y = view.getFullYear(), m = view.getMonth();
     var monthName;
-    try { monthName = view.toLocaleDateString("ar-EG", { month: "long", year: "numeric" }); } catch (e) { monthName = (m + 1) + "/" + y; }
+    try { monthName = view.toLocaleDateString(IS_DE ? "de-DE" : "ar-EG", { month: "long", year: "numeric" }); } catch (e) { monthName = (m + 1) + "/" + y; }
     document.getElementById("calMonth").textContent = monthName;
-    document.getElementById("calMonthDe").textContent = MONTHS_DE[m] + " " + y;
+    document.getElementById("calMonthDe").textContent = IS_DE ? "" : MONTHS_DE[m] + " " + y;
     var first = new Date(y, m, 1);
     var start = D.addDays(first, -((first.getDay() - WEEK_START + 7) % 7));
     var html = "";
@@ -36,11 +37,11 @@
       var label = (num === 1 ? '<span class="mname">' + MONTHS_DE[d.getMonth()].slice(0, 3) + "</span> " : "") + num;
       var body = "";
       if (diff === 0) {
-        body = '<a class="cal-start" href="' + joinHref + '" target="_blank" rel="noopener">ابدأ النهارده 🚀</a>';
+        body = '<a class="cal-start" href="' + joinHref + '" target="_blank" rel="noopener">' + (IS_DE ? "Heute starten 🚀" : "ابدأ النهارده 🚀") + '</a>';
       } else if (diff > 0 && diff < 90) {
-        if (diff === 29) body = '<span class="cal-ev ev-month">🏁 مراجعة شهرية</span>';
-        else if (d.getDay() === REVIEW_DAY) body = '<span class="cal-ev ev-review">🔁 مراجعة أسبوعية</span>';
-        else body = '<span class="cal-ev ev-day">يوم ' + ar(diff + 1) + "</span>";
+        if (diff === 29) body = '<span class="cal-ev ev-month">' + (IS_DE ? "🏁 Monatsreview" : "🏁 مراجعة شهرية") + '</span>';
+        else if (d.getDay() === REVIEW_DAY) body = '<span class="cal-ev ev-review">' + (IS_DE ? "🔁 Wochenreview" : "🔁 مراجعة أسبوعية") + '</span>';
+        else body = '<span class="cal-ev ev-day">' + (IS_DE ? "Tag " : "يوم ") + ar(diff + 1) + "</span>";
       }
       html += '<div class="' + cls.join(" ") + '"' + (diff === 0 ? ' aria-current="date"' : "") + '><span class="cal-num">' + label + "</span>" + body + "</div>";
     }
