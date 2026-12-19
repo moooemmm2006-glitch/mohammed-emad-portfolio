@@ -17,7 +17,11 @@
   if (ts && window.DBV) window.DBV.stairs(ts);
 
   // interactive demo (kept in memory only)
-  var tasks = [
+  var tasks = D.isDe ? [
+    { day: "Sonntag", items: [{ t: "Menschen A2 — Lektion 2", min: 40, tag: "Lesen" }, { t: "20 neue Wörter in Anki", min: 15, tag: "Wortschatz" }] },
+    { day: "Montag", items: [{ t: "Nicos Weg — Folge 2 + Shadowing", min: 30, tag: "Hören" }, { t: "Dativ — 15 Übungen", min: 30, tag: "Grammatik" }] },
+    { day: "Dienstag", items: [{ t: "2 Minuten Sprachaufnahme: Meine Familie", min: 20, tag: "Sprechen" }] }
+  ] : [
     { day: "الأحد", items: [{ t: "Menschen A2 — Lektion 2", min: 40, tag: "Lesen" }, { t: "٢٠ كلمة جديدة على Anki", min: 15, tag: "Wortschatz" }] },
     { day: "الاتنين", items: [{ t: "Nicos Weg — حلقة ٢ + Shadowing", min: 30, tag: "Hören" }, { t: "Dativ — ١٥ تمرين", min: 30, tag: "Grammatik" }] },
     { day: "التلات", items: [{ t: "تسجيل صوتي دقيقتين: Meine Familie", min: 20, tag: "Sprechen" }] }

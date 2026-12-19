@@ -49,7 +49,7 @@ window.DBV = (function () {
     }, { threshold: 0.25 });
     io.observe(node);
   }
-  function ar(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function ar(n) { if (document.documentElement.lang === "de") return String(n); return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
 
   /* ---------- isometric helpers ---------- */
   function iso(S, CX, CY) {
@@ -105,7 +105,7 @@ window.DBV = (function () {
       b.t = text(tops, tp[0], tp[1] - 10, b.st === "lock" ? "🔒" : Math.round((o.values[b.i] || 0) * 100) + "%", { size: 12, fill: b.st === "done" ? "#0e5a3d" : "#66746d", halo: true, weight: 700 });
       if (b.i === o.today) {
         var tp2 = I.P(b.i * GAP + W / 2, Dp / 2, b.h);
-        text(tops, tp2[0], tp2[1] - 28, "النهارده", { size: 11, fill: "#b98a1c", halo: true, weight: 700 });
+        text(tops, tp2[0], tp2[1] - 28, document.documentElement.lang === "de" ? "Heute" : "النهارده", { size: 11, fill: "#b98a1c", halo: true, weight: 700 });
       }
     });
     fit(svg, 10);
@@ -147,7 +147,7 @@ window.DBV = (function () {
     el("path", { d: "M0 -58 L34 -48 L0 -38 Z", fill: "#f2c14e" }, flag);
     text(flag, 0, -66, o.flag || "🏆", { size: 18 });
     var st = I.P(n * W - W / 2, Dp + 0.9, 0);
-    text(svg, st[0], st[1] + 10, "النهارده", { size: 13, fill: "#8fe0b5", weight: 700 });
+    text(svg, st[0], st[1] + 10, document.documentElement.lang === "de" ? "Heute" : "النهارده", { size: 13, fill: "#8fe0b5", weight: 700 });
     fit(svg, 14);
     whenVisible(svg, function () {
       animate(1400, function (t) {

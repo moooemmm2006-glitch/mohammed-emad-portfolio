@@ -2,7 +2,9 @@
 window.DB = (function () {
   "use strict";
   var CFG = window.DB_CONFIG || {};
-  var DAYS = ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"];
+  var IS_DE = document.documentElement.lang === "de";
+  function L(ar, de) { return IS_DE ? de : ar; }
+  var DAYS = IS_DE ? ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"] : ["الأحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت"];
   var DAYS_DE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
   var TAGS = ["Hören", "Lesen", "Schreiben", "Sprechen", "Grammatik", "Wortschatz", "Review"];
   var CHECK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.6l3 3 6.6-7.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -31,7 +33,7 @@ window.DB = (function () {
     return addDays(d, -diff);
   }
   function fmtDay(d) {
-    try { return d.toLocaleDateString("ar-EG", { day: "numeric", month: "long" }); }
+    try { return d.toLocaleDateString(IS_DE ? "de-DE" : "ar-EG", { day: "numeric", month: "long" }); }
     catch (e) { return iso(d); }
   }
   function dayName(d) { return DAYS[d.getDay()]; }
@@ -49,20 +51,20 @@ window.DB = (function () {
     if (task.min) meta += '<span class="tag tag-time">⏱ ' + esc(task.min) + " min</span>";
     if (task.tag) meta += '<span class="tag tag-' + esc(task.tag) + '">' + esc(task.tag) + "</span>";
     var overdue = opts.overdue && state === "todo"
-      ? '<span class="task-overdue">⏳ اليوم ده عدّى — خلّصتها؟ علّم عليها أو اكتب السبب</span>' : "";
+      ? '<span class="task-overdue">' + L("⏳ اليوم ده عدّى — خلّصتها؟ علّم عليها أو اكتب السبب", "⏳ Der Tag ist vorbei — erledigt? Abhaken oder Grund notieren") + '</span>' : "";
     return '' +
       '<div class="task" data-id="' + esc(id) + '" data-state="' + state + '">' +
-        '<button type="button" class="check" role="checkbox" aria-checked="' + (state === "done") + '" aria-label="خلّصت: ' + esc(task.t) + '">' + CHECK_SVG + "</button>" +
+        '<button type="button" class="check" role="checkbox" aria-checked="' + (state === "done") + '" aria-label="' + L("خلّصت: ", "Erledigt: ") + esc(task.t) + '">' + CHECK_SVG + "</button>" +
         '<div class="task-body">' +
           '<div class="task-text">' + esc(task.t) + "</div>" +
           (meta ? '<div class="task-meta">' + meta + "</div>" : "") +
           overdue +
           '<div class="reason-box">' +
-            '<label for="r-' + esc(id) + '">ليه ما اتعملتش؟ (بصراحة، مفيش لوم)</label>' +
-            '<input id="r-' + esc(id) + '" type="text" maxlength="240" placeholder="مثلًا: رجعت من الشغل متأخر ونمت…" value="' + esc(st && st.r) + '">' +
+            '<label for="r-' + esc(id) + '">' + L("ليه ما اتعملتش؟ (بصراحة، مفيش لوم)", "Warum nicht erledigt? (Ehrlich, ohne Vorwurf)") + '</label>' +
+            '<input id="r-' + esc(id) + '" type="text" maxlength="240" placeholder="' + L("مثلًا: رجعت من الشغل متأخر ونمت…", "z. B. spät von der Arbeit gekommen und eingeschlafen …") + '" value="' + esc(st && st.r) + '">' +
           "</div>" +
         "</div>" +
-        '<button type="button" class="miss-btn">' + (state === "missed" ? "↺ تراجع" : "ما اتعملتش") + "</button>" +
+        '<button type="button" class="miss-btn">' + (state === "missed" ? L("↺ تراجع", "↺ Rückgängig") : L("ما اتعملتش", "Nicht geschafft")) + "</button>" +
       "</div>";
   }
 
@@ -75,7 +77,7 @@ window.DB = (function () {
       var state = st.s || "todo";
       row.dataset.state = state;
       row.querySelector(".check").setAttribute("aria-checked", String(state === "done"));
-      row.querySelector(".miss-btn").textContent = state === "missed" ? "↺ تراجع" : "ما اتعملتش";
+      row.querySelector(".miss-btn").textContent = state === "missed" ? L("↺ تراجع", "↺ Rückgängig") : L("ما اتعملتش", "Nicht geschafft");
       var od = row.querySelector(".task-overdue");
       if (od) od.style.display = state === "todo" ? "" : "none";
     }
@@ -124,7 +126,7 @@ window.DB = (function () {
     doc = doc || document;
     doc.querySelectorAll("[data-brand]").forEach(function (el) { el.textContent = CFG.brand || el.textContent; });
     doc.querySelectorAll("[data-tagline]").forEach(function (el) { el.textContent = CFG.tagline || el.textContent; });
-    doc.querySelectorAll("[data-coach]").forEach(function (el) { el.textContent = CFG.coachName || el.textContent; });
+    doc.querySelectorAll("[data-coach]").forEach(function (el) { el.textContent = (IS_DE ? CFG.coachNameDe : CFG.coachName) || el.textContent; });
     doc.querySelectorAll("[data-price]").forEach(function (el) {
       var P = CFG.price || {};
       var v = el.dataset.price === "save" ? (P.monthFull && P.month ? P.monthFull - P.month : null) : P[el.dataset.price];
@@ -134,9 +136,9 @@ window.DB = (function () {
       }
       if (v != null) el.textContent = fmtNum(v);
     });
-    doc.querySelectorAll("[data-currency]").forEach(function (el) { el.textContent = (CFG.price && CFG.price.currency) || el.textContent; });
+    doc.querySelectorAll("[data-currency]").forEach(function (el) { el.textContent = IS_DE ? "EGP" : ((CFG.price && CFG.price.currency) || el.textContent); });
     doc.querySelectorAll("[data-wa]").forEach(function (el) {
-      el.href = waLink(el.dataset.wa === "join" ? CFG.joinMessage : el.dataset.wa);
+      el.href = waLink(el.dataset.wa === "join" ? (IS_DE && CFG.joinMessageDe ? CFG.joinMessageDe : CFG.joinMessage) : el.dataset.wa);
       el.target = "_blank"; el.rel = "noopener";
     });
     doc.querySelectorAll("[data-social]").forEach(function (el) {
@@ -198,7 +200,7 @@ window.DB = (function () {
   return {
     CFG: CFG, DAYS: DAYS, DAYS_DE: DAYS_DE, TAGS: TAGS, CHECK_SVG: CHECK_SVG,
     esc: esc, parseDate: parseDate, iso: iso, today: today, addDays: addDays, startOfWeek: startOfWeek,
-    fmtDay: fmtDay, dayName: dayName, normTask: normTask, taskHTML: taskHTML, bindTasks: bindTasks,
+    fmtDay: fmtDay, isDe: IS_DE, L: L, dayName: dayName, normTask: normTask, taskHTML: taskHTML, bindTasks: bindTasks,
     waLink: waLink, fmtNum: fmtNum, applyConfig: applyConfig, toast: toast, copy: copy,
     navToggle: navToggle, reveal: reveal
   };
