@@ -54,7 +54,7 @@
 <main id="top">
 
 <!-- ============================== HERO ============================== -->
-<section class="hero mat tg-hero">
+<section class="hero tg-noir tg-hero">
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><span class="dot"></span> تحدي جديد · <bdi dir="ltr">Ein Tag auf Deutsch</bdi></span>
@@ -77,18 +77,17 @@
       </div>
     </div>
 
-    <div class="hero-visual tg-visual" aria-hidden="true">
-      <span class="hero-note">Heute nur Deutsch!</span>
-      <div class="card chart3d" id="dayCard">
-        <div class="c3-head">
-          <b>دقايق الألماني في يومك</b>
-          <div class="c3-legend"><span class="g">يوم كامل بالألماني</span><span class="r">يوم عادي</span></div>
-        </div>
-        <div class="c3-stage"><svg id="day3d" viewBox="0 0 520 400" role="img" aria-label="رسم توضيحي ثلاثي الأبعاد: في اليوم العادي الألماني بياخد نص ساعة، وفي اليوم الكامل بيبقى في كل فترة من اليوم"></svg></div>
-        <span class="c3-note">* رسم توضيحي</span>
+    <div class="tg-hero-vis" aria-hidden="true">
+      <span class="tg-hand">Heute nur Deutsch!</span>
+      <div class="tg-teaser-stack tg-big">
+        <div class="tg-teaser-row"><b>07:00</b><span>☀️ Guten Morgen!</span><i>✓</i></div>
+        <div class="tg-teaser-row"><b>08:00</b><span>☕ Ich trinke Kaffee.</span><i>✓</i></div>
+        <div class="tg-teaser-row"><b>09:00</b><span>📖 Ich lerne Deutsch.</span><i>✓</i></div>
+        <div class="tg-teaser-row"><b>13:00</b><span>🍽️ Was esse ich heute?</span><i>✓</i></div>
+        <div class="tg-teaser-row"><b>17:00</b><span>👥 Wie war dein Tag?</span><i>✓</i></div>
+        <div class="tg-teaser-row todo"><b>23:00</b><span>🌙 Gute Nacht!</span><i></i></div>
       </div>
-      <span class="float-tag t1 chip" style="background:var(--gold-soft)">☀️ Guten Morgen</span>
-      <span class="float-tag t2 chip" style="background:var(--mint-soft)">🌙 Gute Nacht</span>
+      <span class="tg-stamp">0 × Arabisch</span>
     </div>
   </div>
 </section>
@@ -109,28 +108,25 @@
       <p class="lead">لما بتذاكر نص ساعة وترجع للعربي، مخك بيتعامل مع الألماني كأنه «مادة». لكن لما تقضي يوم كامل بيه، بيبدأ يدوّر على الكلمات لوحده ويركّب جمل من غير ما يترجم. هنا بتكتشف إيه اللي ناقصك بجد.</p>
     </div>
 
-    <div class="tg-compare">
-      <div class="card tg-col reveal">
-        <span class="tg-badge r">يوم عادي</span>
-        <div class="tg-ring" style="--p:2"><b>٣٠ د</b><span>ألماني</span></div>
-        <ul>
-          <li>✗ بتذاكر وترجع للعربي على طول</li>
-          <li>✗ بتترجم كل جملة في دماغك الأول</li>
-          <li>✗ الكلمات بتفضل في الكشكول</li>
-        </ul>
+    <div class="card tg-strips reveal" id="strips">
+      <div class="tg-strip-head"><span dir="rtl">٧ الصبح</span><span dir="rtl">١١ بالليل</span></div>
+      <div class="tg-strip-row">
+        <div class="tg-strip-lbl"><b>يوم عادي</b><span>ألماني <bdi>٣٠</bdi> دقيقة وبس</span></div>
+        <div class="tg-cells" data-on="1" data-at="2"></div>
+        <div class="tg-strip-num"><b data-count="0.5">٠</b><span>ساعة</span></div>
       </div>
-      <div class="tg-vs" aria-hidden="true">VS</div>
-      <div class="card tg-col good reveal">
-        <span class="tg-badge g">يوم كامل بالألماني</span>
-        <div class="tg-ring" style="--p:50"><b>٨+ س</b><span>ألماني</span></div>
-        <ul>
-          <li>✓ مخك بيفكّر بالألماني بدل ما يترجم</li>
-          <li>✓ بتكتشف الكلمات اللي محتاجها فعلًا</li>
-          <li>✓ لسانك بيتعوّد على الكلام من غير خوف</li>
-        </ul>
+      <div class="tg-strip-row hot">
+        <div class="tg-strip-lbl"><b>يوم كامل بالألماني</b><span>من الصحيان للنوم</span></div>
+        <div class="tg-cells" data-on="16" data-at="0"></div>
+        <div class="tg-strip-num"><b data-count="16">٠</b><span>ساعة</span></div>
+      </div>
+      <div class="tg-strip-x"><b>×٣٢</b><span>وقت ألماني أكتر في يوم واحد</span></div>
+      <div class="tg-pills">
+        <span>✗ بتترجم كل جملة في دماغك</span><span class="ok">✓ مخك بيفكّر بالألماني</span>
+        <span>✗ الكلمات بتفضل في الكشكول</span><span class="ok">✓ بتكتشف الكلمات اللي محتاجها فعلًا</span>
       </div>
     </div>
-    <p class="chart-note tg-note">* الأرقام توضيحية: نص ساعة في اليوم العادي مقابل يوم صاحي فيه حوالي ١٦ ساعة، نصهم على الأقل بالألماني.</p>
+    <p class="chart-note tg-note">* الأرقام توضيحية: كل مربع ساعة من يوم صاحي فيه حوالي ١٦ ساعة (من ٧ الصبح لـ ١١ بالليل).</p>
   </div>
 </section>
 
@@ -173,7 +169,7 @@
         <div class="card tg-meter">
           <svg viewBox="0 0 120 120" class="tg-gauge" aria-hidden="true">
             <circle cx="60" cy="60" r="50" fill="none" stroke="#e8e4d8" stroke-width="12"/>
-            <circle id="gaugeArc" cx="60" cy="60" r="50" fill="none" stroke="#138a55" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 314" transform="rotate(-90 60 60)"/>
+            <circle id="gaugeArc" cx="60" cy="60" r="50" fill="none" stroke="#f2c14e" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 314" transform="rotate(-90 60 60)"/>
           </svg>
           <div class="tg-meter-txt">
             <b id="pct">٠٪</b>
@@ -205,7 +201,7 @@
 <!-- ============================== QUOTE ============================== -->
 <section class="section" style="padding-bottom:40px">
   <div class="wrap">
-    <div class="card big-quote mat reveal">
+    <div class="card big-quote tg-noir reveal">
       <p lang="de" dir="ltr" class="tg-quote-de">„Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt."</p>
       <p class="tg-quote-ar">«حدود لغتي هي حدود عالمي»</p>
       <span class="hand">— Ludwig Wittgenstein</span>
@@ -234,7 +230,7 @@
 <!-- ============================== FINAL CTA ============================== -->
 <section class="section" style="padding-bottom:0">
   <div class="wrap">
-    <div class="card final mat reveal">
+    <div class="card final tg-noir reveal">
       <span class="hand-note n1">Ein Tag. Nur Deutsch.</span>
       <span class="hand-note n2">Du schaffst das ✓</span>
       <h2>يوم واحد بيوريك <span class="mark-mint">إنت وصلت لفين</span>.</h2>

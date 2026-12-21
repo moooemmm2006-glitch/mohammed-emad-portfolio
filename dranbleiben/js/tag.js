@@ -98,7 +98,7 @@
     var n = DAY.filter(function (_, i) { return state["t" + i]; }).length;
     var p = Math.round(n / DAY.length * 100);
     if (arc) arc.setAttribute("stroke-dasharray", (314 * p / 100).toFixed(1) + " 314");
-    if (arc) arc.setAttribute("stroke", p >= 100 ? "#e2aa2c" : "#138a55");
+    if (arc) arc.setAttribute("stroke", p >= 100 ? "#0b0b0a" : "#f2c14e");
     if (pctEl) pctEl.textContent = arNum(p) + "٪";
     if (lbl) {
       lbl.innerHTML = p === 0 ? 'لسه مابدأتش. <bdi lang="de" dir="ltr">Los geht\'s!</bdi>'
@@ -124,74 +124,36 @@
   if (reset) reset.addEventListener("click", function () { state = {}; save(); renderList(); update(); });
   renderList(); update();
 
-  /* ---------- 3D isometric chart: German minutes per part of the day ---------- */
-  var svg = document.getElementById("day3d");
-  if (!svg) return;
-  var NS = "http://www.w3.org/2000/svg";
-  var S = 34, CX = 372, CY = 150;
-  // hours of German per part of the day (illustrative)
-  var full = [1.6, 2.6, 3.6, 2.8, 3.2, 2.2];
-  var normal = [0, 0.15, 0.5, 0, 0, 0.1];
-  var parts = ["الصبح", "المذاكرة", "الضهر", "العصر", "بالليل", "قبل النوم"];
-  var W = 0.9, Dd = 0.9, GAP = 1.3, YG = 0, YR = 1.45;
-  var C = { g: ["#b5efcf", "#1fa36a", "#0e5a3d"], r: ["#f6c4bf", "#d6544d", "#8f2b27"] };
-  function P(x, y, z) { return [CX + (y - x) * 0.866 * S, CY + (x + y) * 0.5 * S - z * S]; }
-  function pts(a) { return a.map(function (p) { var q = P(p[0], p[1], p[2]); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "); }
-  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
-
-  var X0 = -0.45, X1 = 5 * GAP + W + 0.45, Y0 = -0.45, Y1 = YR + Dd + 0.55;
-  el("polygon", { points: pts([[X0, Y0, 0], [X1, Y0, 0], [X1, Y1, 0], [X0, Y1, 0]]), fill: "#f4f1e8", stroke: "#e2ddcf" });
-  el("polygon", { points: pts([[X0, Y1, 0], [X1, Y1, 0], [X1, Y1, -0.35], [X0, Y1, -0.35]]), fill: "#e6e0d0" });
-  el("polygon", { points: pts([[X1, Y0, 0], [X1, Y1, 0], [X1, Y1, -0.35], [X1, Y0, -0.35]]), fill: "#d8d1bf" });
-  for (var gx = 0; gx <= 8; gx++) { var xx = X0 + (X1 - X0) * gx / 8; el("polyline", { points: pts([[xx, Y0, 0], [xx, Y1, 0]]), stroke: "rgba(11,58,44,.08)", fill: "none" }); }
-  for (var gy = 0; gy <= 3; gy++) { var yy = Y0 + (Y1 - Y0) * gy / 3; el("polyline", { points: pts([[X0, yy, 0], [X1, yy, 0]]), stroke: "rgba(11,58,44,.08)", fill: "none" }); }
-
-  var bars = [], order = [];
-  for (var i = 0; i < 6; i++) {
-    order.push({ x: i * GAP, y: YG, h: full[i], c: C.g });
-    order.push({ x: i * GAP, y: YR, h: Math.max(normal[i], 0.04), c: C.r });
-  }
-  order.sort(function (a, b) { return (a.x + a.y) - (b.x + b.y); });
-  order.forEach(function (o) {
-    var g = el("g", {});
-    var f = [el("polygon", { fill: o.c[1] }, g), el("polygon", { fill: o.c[2] }, g), el("polygon", { fill: o.c[0] }, g)];
-    bars.push({ x0: o.x, y0: o.y, h: o.h, f: f });
-  });
-  function draw(b, h) {
-    var x0 = b.x0, y0 = b.y0, x1 = x0 + W, y1 = y0 + Dd;
-    b.f[0].setAttribute("points", pts([[x0, y1, 0], [x1, y1, 0], [x1, y1, h], [x0, y1, h]]));
-    b.f[1].setAttribute("points", pts([[x1, y0, 0], [x1, y1, 0], [x1, y1, h], [x1, y0, h]]));
-    b.f[2].setAttribute("points", pts([[x0, y0, h], [x1, y0, h], [x1, y1, h], [x0, y1, h]]));
-  }
-  parts.forEach(function (m, k) {
-    var p = P(k * GAP + W / 2, Y1 + 0.55, 0);
-    el("text", { x: p[0], y: p[1] + 14, "text-anchor": "middle", "font-size": "12", fill: "#66746d", "font-family": "Readex Pro, sans-serif" }).textContent = m;
-  });
-  function note(x, y, z, dx, dy, txt, color) {
-    var p = P(x, y, z);
-    el("line", { x1: p[0], y1: p[1], x2: p[0] + dx, y2: p[1] + dy, stroke: color, "stroke-width": 1.5, "stroke-dasharray": "3 3" });
-    el("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
-    el("text", { x: p[0] + dx, y: p[1] + dy - 6, "text-anchor": "middle", "font-size": "13", "font-weight": "700", fill: color, stroke: "#fff", "stroke-width": 4, "paint-order": "stroke", "font-family": "Readex Pro, sans-serif" }).textContent = txt;
-  }
-  note(1 * GAP + W / 2, YR + Dd, normal[1] + 0.1, 110, 70, "يوم عادي: نص ساعة وخلاص", "#c8453f");
-  note(2 * GAP + W / 2, YG + Dd / 2, full[2] + 0.1, -40, -14, "ألماني طول اليوم", "#0e5a3d");
-
-  function frame(t) { bars.forEach(function (b) { draw(b, b.h * t); }); }
-  frame(1);
-  try { var bb = svg.getBBox(), pad = 14; svg.setAttribute("viewBox", [bb.x - pad, bb.y - pad, bb.width + pad * 2, bb.height + pad * 2].map(function (n) { return n.toFixed(1); }).join(" ")); } catch (e) {}
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce) {
-    frame(0.02);
-    var start = null;
-    var tick = function (ts) { if (!start) start = ts; var p = Math.min(1, (ts - start) / 1400); frame(1 - Math.pow(1 - p, 3)); if (p < 1) requestAnimationFrame(tick); };
-    setTimeout(function () { requestAnimationFrame(tick); }, 350);
-  }
-  var card = document.getElementById("dayCard");
-  if (card && window.matchMedia("(hover: hover)").matches && !reduce) {
-    card.addEventListener("mousemove", function (e) {
-      var r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = "perspective(900px) rotateY(" + (px * 10).toFixed(2) + "deg) rotateX(" + (-py * 8).toFixed(2) + "deg)";
+  /* ---------- hour strips: a normal day vs a full German day ---------- */
+  var strips = document.getElementById("strips");
+  if (strips) {
+    strips.querySelectorAll(".tg-cells").forEach(function (row) {
+      var on = +row.getAttribute("data-on"), at = +row.getAttribute("data-at"), h = "";
+      for (var i = 0; i < 16; i++) {
+        var lit = i >= at && i < at + on;
+        h += '<i class="' + (lit ? "on" : "") + (lit && on === 1 ? " half" : "") + '" style="--d:' + (i * 0.06).toFixed(2) + 's"></i>';
+      }
+      row.innerHTML = h;
     });
-    card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    var nums = strips.querySelectorAll("[data-count]");
+    var run = function () {
+      strips.classList.add("go");
+      nums.forEach(function (n) {
+        var target = parseFloat(n.getAttribute("data-count")), t0 = null;
+        var step = function (ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / 1300), v = target * (1 - Math.pow(1 - p, 3));
+          n.textContent = arNum(target < 1 ? (Math.round(v * 10) / 10).toString().replace(".", "٫") : Math.round(v));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    };
+    var reduceM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceM || !("IntersectionObserver" in window)) { run(); }
+    else {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: .35 });
+      io.observe(strips);
+    }
   }
 })();
